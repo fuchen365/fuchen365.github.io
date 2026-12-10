@@ -208,7 +208,7 @@
     <input id="search" type="text" placeholder="搜索项目名、介绍、特点…" autocomplete="off">
   </div>
   <nav class="navs">
-    <a href="#roms">ROM</a><a href="#apps">APP</a><a href="#modules">模块</a>
+    <a href="#roms">ROM</a><a href="#apps">APP</a><a href="#modules">模块</a><a href="#archived">归档</a>
   </nav>
 </div></div>
 
@@ -307,8 +307,12 @@ function render(q=''){
   q=q.trim().toLowerCase();
   const main=document.getElementById('main');
   let shown=0, html='';
+  // 全站归档：从三大区统一抽出，集中到页面最末尾（不分区、按 star 降序）
+  const archivedAll=[];
+  SECTIONS.forEach(sec=>SITE_DATA[sec.key].forEach(a=>{if(a.archived)archivedAll.push(a)}));
+  archivedAll.sort((x,y)=>y.stars-x.stars);
   SECTIONS.forEach(sec=>{
-    const items=SITE_DATA[sec.key].filter(a=>!q||a.dataText.includes(q));
+    const items=SITE_DATA[sec.key].filter(a=>!a.archived && (!q||a.dataText.includes(q)));
     shown+=items.length;
     const groups={};
     items.forEach(a=>{(groups[a.sub]=groups[a.sub]||[]).push(a)});
@@ -328,6 +332,18 @@ function render(q=''){
       ${groupsHTML||'<div class="empty" style="display:block;padding:24px">该分类下没有匹配项目</div>'}
     </section>`;
   });
+  // 已归档 · 只读（全站最底部）
+  const archShown=archivedAll.filter(a=>!q||a.dataText.includes(q));
+  shown+=archShown.length;
+  if(archShown.length){
+    const cards=archShown.map(a=>cardHTML(a)).join('');
+    html+=`<section id="archived">
+      <div class="sec-head"><div class="ic">🔴</div><h2>已归档 · 只读</h2>
+        <span class="cnt">${archShown.length} 个</span></div>
+      <p class="sec-desc">作者已归档或停止维护的项目，按关注度统一放在页面末尾。</p>
+      <div class="cards">${cards}</div>
+    </section>`;
+  }
   main.innerHTML=html;
   document.getElementById('empty').style.display=(q&&shown===0)?'block':'none';
 }
@@ -338,7 +354,7 @@ Object.values(SITE_DATA).forEach(arr=>arr.forEach(a=>{
 // 固定锚点映射（基于完整数据的子分类顺序，搜索时不变）
 const SUB_ANCHORS={};
 SECTIONS.forEach(sec=>{
-  const subs=[]; SITE_DATA[sec.key].forEach(a=>{if(!subs.includes(a.sub))subs.push(a.sub)});
+  const subs=[]; SITE_DATA[sec.key].forEach(a=>{if(!a.archived && !subs.includes(a.sub))subs.push(a.sub)});
   SUB_ANCHORS[sec.key]={};
   subs.forEach((sub,i)=>SUB_ANCHORS[sec.key][sub]=`sub-${sec.key}-${i}`);
 });
@@ -349,11 +365,13 @@ SECTIONS.forEach(sec=>{
   SECTIONS.forEach(sec=>{
     const subs=Object.keys(SUB_ANCHORS[sec.key]);
     const chips=subs.map(sub=>{
-      const n=SITE_DATA[sec.key].filter(a=>a.sub===sub).length;
+      const n=SITE_DATA[sec.key].filter(a=>!a.archived && a.sub===sub).length;
       return `<a class="chip" href="#${SUB_ANCHORS[sec.key][sub]}">${esc(sub)}<em>${n}</em></a>`;
     }).join('');
     html+=`<div class="ci-group"><b>${esc(sec.title)}</b><span class="chips">${chips}</span></div>`;
   });
+  const archN=Object.values(SITE_DATA).reduce((n,arr)=>n+arr.filter(a=>a.archived).length,0);
+  html+=`<div class="ci-group"><b>🔴 已归档</b><span class="chips"><a class="chip" href="#archived">已归档 · 只读<em>${archN}</em></a></span></div>`;
   body.innerHTML=html;
 })();
 const total=SITE_DATA.roms.length+SITE_DATA.apps.length+SITE_DATA.modules.length;
