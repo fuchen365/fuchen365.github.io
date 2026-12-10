@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>fuchen365 · 开源项目收藏夹</title>
-<meta name="description" content="红米 Note 11 Pro ROM、收集的开源 APP、Magisk/KernelSU/LSPosed 模块 —— 逐个核实、分类整理的开源项目收藏夹">
+<title>fuchen365 GitHub Recommendation</title>
+<meta name="description" content="我在 GitHub 上搜索并发现的精品开源项目：红米 Note 11 Pro ROM、实用 APP、Magisk/KernelSU/LSPosed 模块 —— 逐个核实、精细分类整理">
 <style>
   /* ===== Material 3 / Google 风格 · 亮色 · 克制配色 ===== */
   :root{
@@ -120,6 +120,11 @@
   .fdroid:hover{text-decoration:underline}
   .meta .go{margin-left:auto;color:var(--primary);font-weight:600}
   .card:hover .meta .go{text-decoration:underline}
+  .meta .updated{color:var(--text-3)}
+  .archived-tag{font-size:11px;font-weight:600;color:#c5221f;background:#fce8e6;
+    border:1px solid #f3c4c0;border-radius:14px;padding:3px 11px;white-space:nowrap}
+  .card.archived{opacity:.88}
+  .card.archived:hover{opacity:1}
 
   /* ---- F-Droid 开源声明卡片 ---- */
   .notice-wrap{padding:28px 0 0}
@@ -182,7 +187,7 @@
 <div class="appbar"><div class="wrap">
   <div class="brand">
     <div class="logo">f</div>
-    <div class="txt"><b>fuchen365</b><small>开源项目收藏夹</small></div>
+    <div class="txt"><b>fuchen365</b><small>GitHub Recommendation</small></div>
   </div>
   <div class="spacer"></div>
   <div class="search">
@@ -195,9 +200,9 @@
 </div></div>
 
 <header class="hero"><div class="wrap">
-  <div class="eyebrow">Open Source Collection</div>
-  <h1>我的<span class="hl">开源项目</span>收藏夹</h1>
-  <p>红米 Note 11 Pro 玩机收藏：从 ROM、内核到日常 App，再到 root 模块 —— 逐个核实、分类整理，写清楚每一个是干什么的。</p>
+  <div class="eyebrow">fuchen365 · GitHub Recommendation</div>
+  <h1>我在 GitHub 上发现的<span class="hl">精品开源项目</span></h1>
+  <p>这是我自己在 GitHub 上搜索、筛选并发现的精品项目合集 —— 从红米 Note 11 Pro 的 ROM、内核，到日常实用的开源 App，再到 root 模块。逐个核实用途、精细分类，写清楚每一个是干什么的。</p>
   <div class="stats">
     <div class="stat primary"><b id="s-rom">0</b><span>ROM / 内核 / 刷机</span></div>
     <div class="stat primary"><b id="s-app">0</b><span>收集的 APP</span></div>
@@ -231,7 +236,7 @@
 <div class="empty" id="empty">没有匹配的项目，换个关键词试试。</div>
 
 <footer>
-  整理 by <b>fuchen365</b> · 共 <span id="f-total">0</span> 个开源项目 · 🟢 徽章代表可在 F-Droid 获取
+  fuchen365 GitHub Recommendation · 我在 GitHub 上搜索并发现的 <span id="f-total">0</span> 个精品开源项目 · 🟢 徽章代表可在 F-Droid 获取
 </footer>
 <div class="backtop" id="backtop" title="回到顶部">↑</div>
 
@@ -242,7 +247,7 @@ const LANG_COLOR={Kotlin:'#A97BFF',Java:'#b07219',C:'#555555','C++':'#f34b7d',Ty
   'C#':'#178600',HTML:'#e34c26',None:'#80868b'};
 const SECTIONS=[
   {id:'roms',key:'roms',ic:'📦',title:'红米 Note 11 Pro ROM',desc:'ROM 系统包、内核、设备树与刷机工具 —— 玩机所需都在这里。PixelOS / LineageOS / crDroid 为主推。'},
-  {id:'apps',key:'apps',ic:'📱',title:'收集的 APPS',desc:'日常在用的开源 App 与组件库，按功能细分为 20+ 个子类，每张卡片写清楚它是干什么的。主推：是语输入法；新收录：Miuix（澎湃风格 UI 组件库）。'},
+  {id:'apps',key:'apps',ic:'📱',title:'收集的 APPS',desc:'日常实用的开源 App 与组件库，按功能细分为 20+ 个子类，工具类优先、仍在更新的排前。主推：是语输入法；新收录：Miuix（澎湃风格 UI 组件库）。'},
   {id:'modules',key:'modules',ic:'🧩',title:'模块',desc:'Magisk / KernelSU / LSPosed / Xposed 模块与 root 方案。'}
 ];
 const esc=s=>String(s).replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -252,15 +257,17 @@ function cardHTML(a){
   const feats=a.feats.map(f=>`<span class="feat">${esc(f)}</span>`).join('');
   const rank=a.featured?`<span class="rank">★ 主推 ${a.featured}</span>`:'';
   const fd=a.fdroid?`<a class="fdroid" href="${esc(a.fdroid)}" target="_blank" rel="noopener">🟢 F-Droid</a>`:'';
-  return `<article class="card${a.featured?' featured':''}" data-text="${esc(a.dataText)}">
-    <div class="card-top"><h4><span class="ico">${a.featured?'★':'•'}</span>${esc(a.name)}</h4>${rank}</div>
+  const arch=a.archived?`<span class="archived-tag">已归档 · 只读</span>`:'';
+  const up=a.update?`<span class="updated">🕒 更新 ${esc(a.update)}</span>`:'';
+  return `<article class="card${a.featured?' featured':''}${a.archived?' archived':''}" data-text="${esc(a.dataText)}">
+    <div class="card-top"><h4><span class="ico">${a.featured?'★':'•'}</span>${esc(a.name)}</h4>${rank}${arch}</div>
     <div class="full"><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.full)}</a></div>
     <div class="intro">${esc(a.intro)}</div>
     <div class="feats">${feats}</div>
     <div class="meta">
       <span class="lang"><i style="background:${lc}"></i>${esc(a.lang)}</span>
       <span>★ ${a.stars}</span><span>⑂ ${a.forks}</span>
-      ${fd}
+      ${up}${fd}
       <a class="go" href="${esc(a.url)}" target="_blank" rel="noopener">查看仓库 →</a>
     </div>
   </article>`;
