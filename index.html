@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>fuchen365 GitHub Recommendation</title>
-<meta name="description" content="我在 GitHub 上搜索并发现的精品开源项目：红米 Note 11 Pro ROM、实用 APP、Magisk/KernelSU/LSPosed 模块 —— 逐个核实、精细分类整理">
+<meta name="description" content="给玩机朋友的开源项目清单：红米 Note 11 Pro ROM、实用开源 App、Magisk/KernelSU/LSPosed 模块，按用途分类整理">
 <style>
   /* ===== Material 3 / Google 风格 · 亮色 · 克制配色 ===== */
   :root{
@@ -103,17 +103,20 @@
   .card h4 .ico{width:30px;height:30px;border-radius:9px;background:var(--primary-ct);
     display:grid;place-items:center;font-size:15px;flex-shrink:0}
   .card.featured h4 .ico{background:var(--primary);color:#fff}
-  .rank{font-size:11px;font-weight:600;color:#fff;background:var(--primary);
-    border-radius:16px;padding:3px 12px;white-space:nowrap}
-  /* ---- 开发者方格卡片 ---- */
-  .devrow{margin:10px 0 12px 40px}
-  .dev{display:inline-flex;align-items:center;gap:8px;background:var(--surface-1);
-    border:1px solid var(--line);border-radius:10px;padding:5px 12px 5px 6px;transition:.16s}
+  /* ---- 仓库 / 组织 / 开发者 三列方格 ---- */
+  .devrow{margin:12px 0 14px 40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+  .dev{display:flex;align-items:center;gap:8px;background:var(--surface-1);
+    border:1px solid var(--line);border-radius:11px;padding:9px 11px;transition:.16s;min-width:0}
   .dev:hover{background:var(--primary-ct);border-color:var(--primary-ct-2);transform:translateY(-1px)}
-  .dev img{width:26px;height:26px;border-radius:7px;background:var(--surface-2);display:block}
-  .dev b{font-size:12.5px;color:var(--primary);font-weight:600}
-  .dev small{font-size:11px;color:var(--text-3)}
-  .dev .arr{color:var(--text-3);font-size:11px}
+  .dev img{width:28px;height:28px;border-radius:8px;background:var(--surface-2);display:block;flex-shrink:0}
+  .dev .dt{min-width:0;display:flex;flex-direction:column;gap:1px}
+  .dev small{font-size:10.5px;color:var(--text-3);line-height:1.3}
+  .dev b{font-size:12px;color:var(--primary);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dev .arr{color:var(--text-3);font-size:11px;margin-left:auto;flex-shrink:0}
+  .dev.maint{background:linear-gradient(100deg,#fff8e6,#fffdf7);border-color:#f2dfae}
+  .dev.maint img{border:2px solid #e8b955}
+  .dev.maint b{color:#a86a00}
+  @media(max-width:560px){.devrow{grid-template-columns:1fr}}
   .full{font-size:12.5px;color:var(--text-3);margin:8px 0 14px 40px;word-break:break-all}
   .full a:hover{color:var(--primary)}
   .intro{font-size:14.5px;color:var(--text-2);line-height:1.75;margin:0 0 16px 40px}
@@ -210,8 +213,8 @@
 
 <header class="hero"><div class="wrap">
   <div class="eyebrow">fuchen365 · GitHub Recommendation</div>
-  <h1>我在 GitHub 上发现的<span class="hl">精品开源项目</span></h1>
-  <p>这是我自己在 GitHub 上搜索、筛选并发现的精品项目合集 —— 从红米 Note 11 Pro 的 ROM、内核，到日常实用的开源 App，再到 root 模块。逐个核实用途、精细分类，写清楚每一个是干什么的。</p>
+  <h1>值得收藏的<span class="hl">精品开源项目</span></h1>
+  <p>一份给玩机朋友的开源项目清单：红米 Note 11 Pro 能刷的 ROM 和内核、好用的开源 App、Root 与 Magisk / KernelSU 模块。按用途分好类，每个都写清楚能干什么、有什么特点，方便按需取用。</p>
   <div class="stats">
     <div class="stat primary"><b id="s-flash">0</b><span>可刷入 ROM</span></div>
     <div class="stat primary"><b id="s-app">0</b><span>收集的 APP</span></div>
@@ -245,7 +248,7 @@
 <div class="empty" id="empty">没有匹配的项目，换个关键词试试。</div>
 
 <footer>
-  fuchen365 GitHub Recommendation · 我在 GitHub 上搜索并发现的 <span id="f-total">0</span> 个精品开源项目 · 🟢 徽章代表可在 F-Droid 获取
+  fuchen365 GitHub Recommendation · 共 <span id="f-total">0</span> 个开源项目 · 🟢 徽章代表可在 F-Droid 获取
 </footer>
 <div class="backtop" id="backtop" title="回到顶部">↑</div>
 
@@ -255,8 +258,8 @@ const LANG_COLOR={Kotlin:'#A97BFF',Java:'#b07219',C:'#555555','C++':'#f34b7d',Ty
   JavaScript:'#f1e05a',Rust:'#dea584',Dart:'#00B4AB',Shell:'#89e051',Python:'#3572A5',Makefile:'#427819',
   'C#':'#178600',HTML:'#e34c26',None:'#80868b'};
 const SECTIONS=[
-  {id:'roms',key:'roms',ic:'📦',title:'红米 Note 11 Pro ROM',desc:'真正能下载刷入的 ROM 只有 5 个（加上主推开发者的 2 个内核合成主推组）；其他开发者的 ROM/内核、编译素材、Recovery 各自单独归类，不混进 ROM 数字里。'},
-  {id:'apps',key:'apps',ic:'📱',title:'收集的 APPS',desc:'日常实用的开源 App 与组件库，按功能细分为 20+ 个子类，工具类优先、仍在更新的排前。主推：是语输入法；新收录：Miuix（澎湃风格 UI 组件库）。'},
+  {id:'roms',key:'roms',ic:'📦',title:'红米 Note 11 Pro ROM',desc:'真正能下载刷入的 ROM 是 5 个，连同开发者随附的内核放在一组；内核源码仓库（发行里没有刷机包）、其他开发者的 ROM、设备树/vendor、Recovery 各归各类，不混在一起凑数。'},
+  {id:'apps',key:'apps',ic:'📱',title:'收集的 APPS',desc:'按用途分成二十多类：输入法、工具、通讯、图库、音乐、天气等。图库首推 PickPic 与 MA Photos，仍在日常使用的排前面。'},
   {id:'modules',key:'modules',ic:'🧩',title:'模块',desc:'Magisk / KernelSU / LSPosed / Xposed 模块与 root 方案。'}
 ];
 const esc=s=>String(s).replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -264,13 +267,16 @@ const esc=s=>String(s).replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 function cardHTML(a){
   const lc=LANG_COLOR[a.lang]||'#80868b';
   const feats=a.feats.map(f=>`<span class="feat">${esc(f)}</span>`).join('');
-  const rank=a.featured?`<span class="rank">★ 主推 ${a.featured}</span>`:'';
   const fd=a.fdroid?`<a class="fdroid" href="${esc(a.fdroid)}" target="_blank" rel="noopener">🟢 F-Droid</a>`:'';
   const arch=a.archived?`<span class="archived-tag">已归档 · 只读</span>`:'';
   const up=a.update?`<span class="updated">🕒 更新 ${esc(a.update)}</span>`:'';
-  const owner=a.owner?`<div class="devrow"><a class="dev" href="https://github.com/${esc(a.owner)}" target="_blank" rel="noopener" title="打开 ${esc(a.owner)} 的 GitHub 主页"><img src="https://github.com/${esc(a.owner)}.png?size=52" loading="lazy" alt=""><small>开发者</small><b>${esc(a.owner)}</b><span class="arr">↗</span></a></div>`:'';
+  const who=a.maintainer||a.owner;
+  const repoCell=`<a class="dev" href="${esc(a.url)}" target="_blank" rel="noopener" title="打开仓库"><img src="https://github.com/${esc(a.owner)}.png?size=56" loading="lazy" alt=""><span class="dt"><small>仓库</small><b>${esc(a.name)}</b></span><span class="arr">↗</span></a>`;
+  const orgCell=`<a class="dev" href="https://github.com/${esc(a.owner)}" target="_blank" rel="noopener" title="打开 ${esc(a.owner)} 组织主页"><img src="https://github.com/${esc(a.owner)}.png?size=56" loading="lazy" alt=""><span class="dt"><small>组织</small><b>${esc(a.owner)}</b></span><span class="arr">↗</span></a>`;
+  const devCell=`<a class="dev${a.maintainer?' maint':''}" href="https://github.com/${esc(who)}" target="_blank" rel="noopener" title="打开 ${esc(who)} 的主页"><img src="https://github.com/${esc(who)}.png?size=56" loading="lazy" alt=""><span class="dt"><small>${a.maintainer?'维护者':'开发者'}</small><b>${esc(who)}</b></span><span class="arr">↗</span></a>`;
+  const owner=`<div class="devrow">${repoCell}${orgCell}${devCell}</div>`;
   return `<article class="card${a.featured?' featured':''}${a.archived?' archived':''}" data-text="${esc(a.dataText)}">
-    <div class="card-top"><h4><span class="ico">${a.featured?'★':'•'}</span>${esc(a.name)}</h4>${rank}${arch}</div>
+    <div class="card-top"><h4><span class="ico">${a.featured?'★':'•'}</span>${esc(a.name)}</h4>${arch}</div>
     ${owner}
     <div class="full"><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.full)}</a></div>
     <div class="intro">${esc(a.intro)}</div>
