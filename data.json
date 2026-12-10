@@ -271,12 +271,12 @@
    "owner": "pissarro-development",
    "maintainer": "",
    "desc": "Repository with Hydrogen Kernel source for pissarro (MT6877)",
-   "intro": "Hydrogen Kernel 在 pissarro（MT6877）上的内核源码，与下面的 Releases 发布页配套。",
+   "intro": "Hydrogen Kernel 在 pissarro（MT6877）上的内核源码仓库，用于编译自定义内核。",
    "feats": [
     "内核源码",
     "Hydrogen",
     "天玑920",
-    "配套发布"
+    "自定义内核"
    ],
    "lang": "C",
    "stars": 4,
@@ -792,7 +792,7 @@
    "owner": "TGRAsa7",
    "maintainer": "",
    "desc": "本软件是一款基于OTG的 Android线刷工具，支持小米、OPPO、Realme、OnePlus等品牌设备的固件刷写。支持Fastboot、FastbootD 及 9008深度刷机模式，通过OTG连接线，可在手机端直接对其他设备进行线刷操作，无需电脑。",
-   "intro": "ChenAxic：基于 Compose + MIUIX 风格的 Android 线刷/刷机工具 App，支持小米线刷、Fastboot/FastbootD、ADB Sideload、OPPO/Realme/OnePlus 线刷、高通 9008 EDL、刷入 KernelSU。需 root。（注意：作者声明为闭源软件，非开源项目）",
+   "intro": "ChenAxic：基于 Compose + MIUIX 风格的 Android 线刷/刷机工具 App，支持小米线刷、Fastboot/FastbootD、ADB Sideload、OPPO/Realme/OnePlus 线刷、高通 9008 EDL、刷入 KernelSU。需 root，作者声明为闭源软件。",
    "feats": [
     "线刷工具",
     "9008 EDL",
@@ -844,7 +844,7 @@
    "owner": "nidiyy45",
    "maintainer": "",
    "desc": "DNA-Android 简体中文汉化版，为中文用户提供更友好的使用体验。 ",
-   "intro": "DNA-Android 简体中文汉化版 —— 一款手机上就能用的\"ROM 工具箱 App\"：直接在 Android 设备上解包/重新打包/修补/修改系统镜像（bin/dat/img/zstd/super 等格式），调整 ext4 分区大小，无需电脑。ROM 开发者和玩机折腾分区的利器（注意：这正是我之前误归到 ROM 区、你指出的那个错位项）。",
+   "intro": "DNA-Android 简体中文汉化版 —— 一款手机上就能用的\"ROM 工具箱 App\"：直接在 Android 设备上解包/重新打包/修补/修改系统镜像（bin/dat/img/zstd/super 等格式），调整 ext4 分区大小，无需电脑，是玩机折腾分区的利器。",
    "feats": [
     "ROM 工具箱",
     "手机端解包打包",
@@ -972,7 +972,7 @@
    "owner": "compose-miuix-ui",
    "maintainer": "",
    "desc": "A UI library for Compose Multiplatform — HyperOS 风格组件库，含 miuix-blur 毛玻璃效果库",
-   "intro": "小米 HyperOS（澎湃）风格的 Compose Multiplatform UI 组件库。开发者用它让 App 呈现出和澎湃系统一致的界面与「柔光/毛玻璃」质感：其中的 miuix-blur 模块能提供背景高斯模糊、40 多种颜色混合、渐进模糊和液态玻璃边缘高光。一套代码可跑 Android / iOS / 桌面 / Web，Apache-2.0 开源。注意这是给开发者用的 UI 库，不是 Xposed 模块。",
+   "intro": "小米 HyperOS（澎湃）风格的 Compose Multiplatform UI 组件库。开发者用它让 App 呈现出和澎湃系统一致的界面与「柔光/毛玻璃」质感：其中的 miuix-blur 模块能提供背景高斯模糊、40 多种颜色混合、渐进模糊和液态玻璃边缘高光。一套代码可跑 Android / iOS / 桌面 / Web，Apache-2.0 开源。",
    "feats": [
     "HyperOS 风格",
     "毛玻璃/柔光玻璃",
@@ -2244,7 +2244,7 @@
    "owner": "maxsteeel",
    "maintainer": "",
    "desc": "NoMount is a VFS (Virtual File System) path redirection framework for Android kernels.",
-   "intro": "NoMount：面向 Android 内核的 VFS 路径重定向框架（metamodule）。不同于 Magic Mount/OverlayFS 去改挂载表，它纯在内存中拦截路径解析和目录遍历，注入文件对系统和应用完全透明、不产生任何 mount 记录。（原误归 ROM 区，其实是内核模块框架）",
+   "intro": "NoMount：面向 Android 内核的 VFS 路径重定向框架（metamodule）。不同于 Magic Mount/OverlayFS 去改挂载表，它纯在内存中拦截路径解析和目录遍历，注入文件对系统和应用完全透明、不产生任何 mount 记录。",
    "feats": [
     "内核框架",
     "VFS 重定向",
