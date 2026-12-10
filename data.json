@@ -242,6 +242,33 @@
    "flashable": false
   },
   {
+   "name": "skyward",
+   "full": "kirklin/skyward",
+   "owner": "kirklin",
+   "maintainer": "",
+   "desc": "An Android recovery written in Rust from scratch: decryption, installs and OTA updates, backup, WLAN, MTP, adb and fastbootd.",
+   "intro": "由 kirklin 用 Rust 从零编写的新一代 Android Recovery，可替代 TWRP。支持数据解密、刷入卡刷包与 OTA 在线更新、备份恢复、双系统、文件管理、终端、MTP/adb/fastbootd，并直接复用手机出厂固件自带的驱动与服务。",
+   "feats": [
+    "Rust 编写",
+    "TWRP 替代",
+    "数据解密",
+    "OTA 更新",
+    "备份恢复",
+    "双系统",
+    "MTP / adb"
+   ],
+   "lang": "Rust",
+   "stars": 714,
+   "forks": 300,
+   "url": "https://github.com/kirklin/skyward",
+   "fdroid": "",
+   "sub": "Recovery 刷机环境",
+   "featured": 0,
+   "update": "2026-12-06",
+   "archived": false,
+   "flashable": false
+  },
+  {
    "name": "recovery_device_xiaomi_pissarro",
    "full": "pjgowtham/recovery_device_xiaomi_pissarro",
    "owner": "pjgowtham",
