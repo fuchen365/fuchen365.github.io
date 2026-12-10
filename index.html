@@ -40,8 +40,8 @@
     backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line)}
   .appbar .wrap{height:64px;display:flex;align-items:center;gap:20px}
   .brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
-  .brand .logo{width:36px;height:36px;border-radius:50%;background:var(--primary);color:#fff;
-    display:grid;place-items:center;font-size:19px;font-weight:600;box-shadow:var(--e1)}
+  .brand .logo{width:36px;height:36px;border-radius:50%;object-fit:cover;background:var(--surface-2);
+    display:block;box-shadow:var(--e1);border:1px solid var(--line)}
   .brand .txt b{display:block;font-size:15px;font-weight:600;letter-spacing:-.2px;line-height:1.2}
   .brand .txt small{display:block;font-size:11px;color:var(--text-3)}
   .appbar .spacer{flex:1}
@@ -189,7 +189,7 @@
     .wrap{padding:0 16px}
     .appbar .wrap{height:58px;gap:10px}
     .brand{gap:8px}
-    .brand .logo{width:34px;height:34px;font-size:17px;border-radius:11px}
+    .brand .logo{width:34px;height:34px;border-radius:50%}
     .brand .txt b{font-size:14px}
     .brand .txt small{display:none}
     .search{width:auto;flex:1;max-width:none}
@@ -255,13 +255,13 @@
 
 <div class="appbar"><div class="wrap">
   <div class="brand">
-    <div class="logo">f</div>
+    <img class="logo" src="https://github.com/fuchen365.png?size=80" alt="fuchen365">
     <div class="txt"><b>fuchen365</b><small>GitHub Recommendation</small></div>
   </div>
   <div class="spacer"></div>
   <div class="search">
     <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14"/></svg>
-    <input id="search" type="text" placeholder="搜索项目名、介绍、特点…" autocomplete="off">
+    <input id="search" type="text" placeholder="搜索项目名、介绍、特点、开发者…" autocomplete="off">
   </div>
   <nav class="navs">
     <a href="#roms">ROM</a><a href="#apps">APP</a><a href="#modules">模块</a><a href="#archived">归档</a>
@@ -273,9 +273,9 @@
   <h1>值得收藏的<span class="hl">精品开源项目</span></h1>
   <p>一位红米 Note 11 Pro 用户、开源爱好者发现并收集整理的项目推荐：能刷的 ROM 与内核、好用的开源 App、Root 与 Magisk / KernelSU 模块。</p>
   <div class="stats">
-    <div class="stat primary"><b id="s-flash">0</b><span>可刷入 ROM</span></div>
-    <div class="stat primary"><b id="s-app">0</b><span>收集的 APP</span></div>
-    <div class="stat primary"><b id="s-mod">0</b><span>ROOT 模块</span></div>
+    <div class="stat primary"><b id="s-flash">0</b><span>ROM</span></div>
+    <div class="stat primary"><b id="s-app">0</b><span>APP</span></div>
+    <div class="stat primary"><b id="s-mod">0</b><span>模块</span></div>
   </div>
 </div></header>
 
@@ -404,7 +404,7 @@ function render(q=''){
 }
 
 Object.values(SITE_DATA).forEach(arr=>arr.forEach(a=>{
-  a.dataText=(a.name+' '+a.full+' '+a.desc+' '+a.intro+' '+a.feats.join(' ')+' '+a.sub).toLowerCase();
+  a.dataText=(a.name+' '+a.full+' '+a.desc+' '+a.intro+' '+a.feats.join(' ')+' '+a.sub+' '+a.owner+' '+(a.maintainer||'')+' '+(a.lang||'')).toLowerCase();
 }));
 // 固定锚点映射（基于完整数据的子分类顺序，搜索时不变）
 const SUB_ANCHORS={};
