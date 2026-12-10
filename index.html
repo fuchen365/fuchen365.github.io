@@ -260,6 +260,8 @@ const SECTIONS=[
   {id:'modules',key:'modules',ic:'🧩',title:'模块',desc:'Magisk / KernelSU / LSPosed / Xposed 模块与 root 方案。'}
 ];
 const esc=s=>String(s).replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// 干净的显示短名：去掉 -Releases / -Release 这类冗长后缀
+const shortName=a=>a.name.replace(/[-_]Releases?$/i,'');
 
 function cardHTML(a){
   const lc=LANG_COLOR[a.lang]||'#80868b';
@@ -268,14 +270,13 @@ function cardHTML(a){
   const arch=a.archived?`<span class="archived-tag">已归档 · 只读</span>`:'';
   const who=a.maintainer||a.owner;
   const relURL=`https://github.com/${esc(a.full)}/releases`;
-  // 左栏：项目名（进仓库主页）+ 开发者（进主页）
+  // 左栏：项目短名（进仓库主页）+ 开发者（进主页）
   const colL=`<div class="side col-l">
-    <a class="cell" href="${esc(a.url)}" target="_blank" rel="noopener" title="进入 ${esc(a.name)} 项目仓库主页"><small>项目仓库</small><b>${esc(a.name)} <span class="arr">↗</span></b></a>
+    <a class="cell" href="${esc(a.url)}" target="_blank" rel="noopener" title="进入 ${esc(a.name)} 项目仓库主页"><small>项目仓库</small><b>${esc(shortName(a))} <span class="arr">↗</span></b></a>
     <a class="cell${a.maintainer?' maint':''}" href="https://github.com/${esc(who)}" target="_blank" rel="noopener" title="进入 ${esc(who)} 的主页"><small>${a.maintainer?'维护者':'开发者'}</small><b>${esc(who)} <span class="arr">↗</span></b></a>
   </div>`;
   // 中栏：介绍 + 特点 + 数据
   const colM=`<div class="col-m">
-    <div class="full"><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.full)}</a></div>
     <div class="intro">${esc(a.intro)}</div>
     <div class="feats">${feats}</div>
     <div class="meta">
@@ -289,7 +290,7 @@ function cardHTML(a){
     <div class="cell upd"><small>更新日期</small><b>${a.update?esc(a.update):'—'}</b></div>
   </div>`;
   return `<article class="card${a.featured?' featured':''}${a.archived?' archived':''}" data-text="${esc(a.dataText)}">
-    <div class="card-top"><h4><span class="ico">${a.featured?'★':'•'}</span>${esc(a.name)}</h4>${arch}</div>
+    <div class="card-top"><h4><span class="ico">${a.featured?'★':'•'}</span>${esc(shortName(a))}</h4>${arch}</div>
     <div class="card-body">${colL}${colM}${colR}</div>
   </article>`;
 }
