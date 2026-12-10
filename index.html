@@ -105,6 +105,15 @@
   .card.featured h4 .ico{background:var(--primary);color:#fff}
   .rank{font-size:11px;font-weight:600;color:#fff;background:var(--primary);
     border-radius:16px;padding:3px 12px;white-space:nowrap}
+  /* ---- 开发者方格卡片 ---- */
+  .devrow{margin:10px 0 12px 40px}
+  .dev{display:inline-flex;align-items:center;gap:8px;background:var(--surface-1);
+    border:1px solid var(--line);border-radius:10px;padding:5px 12px 5px 6px;transition:.16s}
+  .dev:hover{background:var(--primary-ct);border-color:var(--primary-ct-2);transform:translateY(-1px)}
+  .dev img{width:26px;height:26px;border-radius:7px;background:var(--surface-2);display:block}
+  .dev b{font-size:12.5px;color:var(--primary);font-weight:600}
+  .dev small{font-size:11px;color:var(--text-3)}
+  .dev .arr{color:var(--text-3);font-size:11px}
   .full{font-size:12.5px;color:var(--text-3);margin:8px 0 14px 40px;word-break:break-all}
   .full a:hover{color:var(--primary)}
   .intro{font-size:14.5px;color:var(--text-2);line-height:1.75;margin:0 0 16px 40px}
@@ -176,7 +185,7 @@
     .stat b{font-size:25px}
     .sec-head h2{font-size:22px}
     .sec-desc{padding-left:0}
-    .full,.intro,.feats,.meta{margin-left:0}
+    .devrow,.full,.intro,.feats,.meta{margin-left:0}
     .card{padding:18px;border-radius:18px}
     .meta .go{margin-left:0}
   }
@@ -259,8 +268,10 @@ function cardHTML(a){
   const fd=a.fdroid?`<a class="fdroid" href="${esc(a.fdroid)}" target="_blank" rel="noopener">🟢 F-Droid</a>`:'';
   const arch=a.archived?`<span class="archived-tag">已归档 · 只读</span>`:'';
   const up=a.update?`<span class="updated">🕒 更新 ${esc(a.update)}</span>`:'';
+  const owner=a.owner?`<div class="devrow"><a class="dev" href="https://github.com/${esc(a.owner)}" target="_blank" rel="noopener" title="打开 ${esc(a.owner)} 的 GitHub 主页"><img src="https://github.com/${esc(a.owner)}.png?size=52" loading="lazy" alt=""><small>开发者</small><b>${esc(a.owner)}</b><span class="arr">↗</span></a></div>`:'';
   return `<article class="card${a.featured?' featured':''}${a.archived?' archived':''}" data-text="${esc(a.dataText)}">
     <div class="card-top"><h4><span class="ico">${a.featured?'★':'•'}</span>${esc(a.name)}</h4>${rank}${arch}</div>
+    ${owner}
     <div class="full"><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.full)}</a></div>
     <div class="intro">${esc(a.intro)}</div>
     <div class="feats">${feats}</div>
