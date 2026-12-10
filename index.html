@@ -140,6 +140,18 @@
   .notice .n-btn.alt:hover{background:#f0f8f2}
   .notice .btns{display:flex;gap:10px;flex-wrap:wrap}
 
+  /* ---- 分类索引导航 ---- */
+  .catidx{padding:34px 0 0}
+  .catidx .ci-title{font-size:13px;font-weight:600;color:var(--text-3);margin-bottom:14px;letter-spacing:.3px}
+  .catidx .ci-group{margin-bottom:16px}
+  .catidx .ci-group b{font-size:12px;color:var(--text-2);margin-right:12px;display:inline-block;min-width:70px}
+  .catidx .chips{display:inline-flex;flex-wrap:wrap;gap:8px;vertical-align:middle}
+  .catidx .chip{font-size:12px;color:var(--text-2);background:var(--surface-1);
+    border:1px solid var(--line);border-radius:16px;padding:6px 13px;transition:.15s;cursor:pointer}
+  .catidx .chip:hover{background:var(--primary-ct);color:var(--on-primary);border-color:var(--primary-ct-2)}
+  .catidx .chip em{font-style:normal;color:var(--text-3);margin-left:4px;font-size:11px}
+  .subgroup{scroll-margin-top:84px}
+
   .empty{text-align:center;color:var(--text-3);padding:60px;display:none}
   footer{text-align:center;color:var(--text-3);font-size:12.5px;padding:48px 20px 40px;
     background:var(--surface-1);border-top:1px solid var(--line);margin-top:40px}
@@ -210,6 +222,11 @@
   </div>
 </div></div>
 
+<div class="catidx"><div class="wrap">
+  <div class="ci-title">快速跳转 · 全部细分分类</div>
+  <div id="catidx-body"></div>
+</div></div>
+
 <main class="wrap" id="main"></main>
 <div class="empty" id="empty">没有匹配的项目，换个关键词试试。</div>
 
@@ -225,7 +242,7 @@ const LANG_COLOR={Kotlin:'#A97BFF',Java:'#b07219',C:'#555555','C++':'#f34b7d',Ty
   'C#':'#178600',HTML:'#e34c26',None:'#80868b'};
 const SECTIONS=[
   {id:'roms',key:'roms',ic:'📦',title:'红米 Note 11 Pro ROM',desc:'ROM 系统包、内核、设备树与刷机工具 —— 玩机所需都在这里。PixelOS / LineageOS / crDroid 为主推。'},
-  {id:'apps',key:'apps',ic:'📱',title:'收集的 APPS',desc:'日常在用的开源 App 与组件库，每张卡片写清楚它是干什么的、有什么特点。主推：是语输入法；新收录：Miuix（澎湃风格 UI 组件库）。'},
+  {id:'apps',key:'apps',ic:'📱',title:'收集的 APPS',desc:'日常在用的开源 App 与组件库，按功能细分为 20+ 个子类，每张卡片写清楚它是干什么的。主推：是语输入法；新收录：Miuix（澎湃风格 UI 组件库）。'},
   {id:'modules',key:'modules',ic:'🧩',title:'模块',desc:'Magisk / KernelSU / LSPosed / Xposed 模块与 root 方案。'}
 ];
 const esc=s=>String(s).replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -261,7 +278,8 @@ function render(q=''){
     let groupsHTML='';
     Object.keys(groups).forEach(sub=>{
       const cards=groups[sub].map(a=>cardHTML(a)).join('');
-      groupsHTML+=`<div class="subgroup">
+      const anchor=SUB_ANCHORS[sec.key][sub]||`sub-${sec.key}-${sub}`;
+      groupsHTML+=`<div class="subgroup" id="${anchor}">
         <div class="sub-head"><h3>${esc(sub)}</h3><span class="n">${groups[sub].length}</span><span class="line"></span></div>
         <div class="cards">${cards}</div>
       </div>`;
@@ -280,6 +298,27 @@ function render(q=''){
 Object.values(SITE_DATA).forEach(arr=>arr.forEach(a=>{
   a.dataText=(a.name+' '+a.full+' '+a.desc+' '+a.intro+' '+a.feats.join(' ')+' '+a.sub).toLowerCase();
 }));
+// 固定锚点映射（基于完整数据的子分类顺序，搜索时不变）
+const SUB_ANCHORS={};
+SECTIONS.forEach(sec=>{
+  const subs=[]; SITE_DATA[sec.key].forEach(a=>{if(!subs.includes(a.sub))subs.push(a.sub)});
+  SUB_ANCHORS[sec.key]={};
+  subs.forEach((sub,i)=>SUB_ANCHORS[sec.key][sub]=`sub-${sec.key}-${i}`);
+});
+// 生成分类索引
+(function(){
+  const body=document.getElementById('catidx-body');
+  let html='';
+  SECTIONS.forEach(sec=>{
+    const subs=Object.keys(SUB_ANCHORS[sec.key]);
+    const chips=subs.map(sub=>{
+      const n=SITE_DATA[sec.key].filter(a=>a.sub===sub).length;
+      return `<a class="chip" href="#${SUB_ANCHORS[sec.key][sub]}">${esc(sub)}<em>${n}</em></a>`;
+    }).join('');
+    html+=`<div class="ci-group"><b>${esc(sec.title)}</b><span class="chips">${chips}</span></div>`;
+  });
+  body.innerHTML=html;
+})();
 const total=SITE_DATA.roms.length+SITE_DATA.apps.length+SITE_DATA.modules.length;
 document.getElementById('s-rom').textContent=SITE_DATA.roms.length;
 document.getElementById('s-app').textContent=SITE_DATA.apps.length;
