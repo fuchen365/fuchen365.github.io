@@ -213,7 +213,7 @@
   <h1>我在 GitHub 上发现的<span class="hl">精品开源项目</span></h1>
   <p>这是我自己在 GitHub 上搜索、筛选并发现的精品项目合集 —— 从红米 Note 11 Pro 的 ROM、内核，到日常实用的开源 App，再到 root 模块。逐个核实用途、精细分类，写清楚每一个是干什么的。</p>
   <div class="stats">
-    <div class="stat primary"><b id="s-rom">0</b><span>ROM / 内核 / 刷机</span></div>
+    <div class="stat primary"><b id="s-flash">0</b><span>可刷入 ROM</span></div>
     <div class="stat primary"><b id="s-app">0</b><span>收集的 APP</span></div>
     <div class="stat primary"><b id="s-mod">0</b><span>ROOT 模块</span></div>
     <div class="stat"><b id="s-all">0</b><span>项目总数</span></div>
@@ -255,7 +255,7 @@ const LANG_COLOR={Kotlin:'#A97BFF',Java:'#b07219',C:'#555555','C++':'#f34b7d',Ty
   JavaScript:'#f1e05a',Rust:'#dea584',Dart:'#00B4AB',Shell:'#89e051',Python:'#3572A5',Makefile:'#427819',
   'C#':'#178600',HTML:'#e34c26',None:'#80868b'};
 const SECTIONS=[
-  {id:'roms',key:'roms',ic:'📦',title:'红米 Note 11 Pro ROM',desc:'ROM 系统包、内核、设备树与刷机工具 —— 玩机所需都在这里。PixelOS / LineageOS / crDroid 为主推。'},
+  {id:'roms',key:'roms',ic:'📦',title:'红米 Note 11 Pro ROM',desc:'真正能下载刷入的 ROM 只有 5 个（加上主推开发者的 2 个内核合成主推组）；其他开发者的 ROM/内核、编译素材、Recovery 各自单独归类，不混进 ROM 数字里。'},
   {id:'apps',key:'apps',ic:'📱',title:'收集的 APPS',desc:'日常实用的开源 App 与组件库，按功能细分为 20+ 个子类，工具类优先、仍在更新的排前。主推：是语输入法；新收录：Miuix（澎湃风格 UI 组件库）。'},
   {id:'modules',key:'modules',ic:'🧩',title:'模块',desc:'Magisk / KernelSU / LSPosed / Xposed 模块与 root 方案。'}
 ];
@@ -338,7 +338,7 @@ SECTIONS.forEach(sec=>{
   body.innerHTML=html;
 })();
 const total=SITE_DATA.roms.length+SITE_DATA.apps.length+SITE_DATA.modules.length;
-document.getElementById('s-rom').textContent=SITE_DATA.roms.length;
+document.getElementById('s-flash').textContent=SITE_DATA.roms.filter(a=>a.flashable).length;
 document.getElementById('s-app').textContent=SITE_DATA.apps.length;
 document.getElementById('s-mod').textContent=SITE_DATA.modules.length;
 document.getElementById('s-all').textContent=total;
