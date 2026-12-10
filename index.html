@@ -141,26 +141,34 @@
 
   /* ---- F-Droid 开源声明卡片 ---- */
   .notice-wrap{padding:28px 0 0}
-  .notice{display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+  .notice{display:grid;grid-template-columns:1fr auto;grid-template-areas:"head btns" "txt txt";
+    align-items:center;gap:12px 20px;
     background:linear-gradient(100deg,#eef7f0,#f6fbf7);border:1px solid #cfe6d6;
-    border-radius:20px;padding:18px 22px;box-shadow:var(--e1)}
-  .notice .n-ic{width:50px;height:50px;border-radius:14px;background:#188038;
+    border-radius:20px;padding:16px 22px;box-shadow:var(--e1)}
+  .notice .n-head{grid-area:head;display:flex;align-items:center;gap:11px;min-width:0}
+  .notice .n-ic{width:38px;height:38px;border-radius:11px;background:#188038;
     display:grid;place-items:center;flex-shrink:0}
-  .notice .n-ic svg{width:30px;height:30px;fill:#fff}
-  .notice .n-txt{flex:1;min-width:220px}
-  .notice .n-txt b{display:block;font-size:15px;color:#137333;font-weight:650;margin-bottom:3px}
+  .notice .n-ic svg{width:24px;height:24px;fill:#fff}
+  .notice .n-title{font-size:15px;color:#137333;font-weight:650;line-height:1.3}
+  .notice .n-txt{grid-area:txt}
   .notice .n-txt span{font-size:13px;color:var(--text-2);line-height:1.6}
   .notice .n-btn{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
     background:#188038;color:#fff;font-size:13px;font-weight:600;border-radius:20px;
-    padding:10px 18px;transition:.18s}
+    padding:9px 17px;transition:.18s}
   .notice .n-btn:hover{background:#137333;box-shadow:var(--e1)}
   .notice .n-btn.alt{background:#fff;color:#188038;border:1px solid #cfe6d6}
   .notice .n-btn.alt:hover{background:#f0f8f2}
-  .notice .btns{display:flex;gap:10px;flex-wrap:wrap}
+  .notice .btns{grid-area:btns;display:flex;gap:10px;flex-wrap:wrap}
 
   /* ---- 分类索引导航 ---- */
-  .catidx{padding:34px 0 0}
+  .catidx{padding:26px 0 0}
   .catidx .ci-title{font-size:13px;font-weight:600;color:var(--text-3);margin-bottom:14px;letter-spacing:.3px}
+  .ci-toggle{cursor:pointer;user-select:none}
+  .ci-toggle .caret{font-size:11px;display:inline-block;transition:transform .18s;margin-left:3px;color:var(--text-3)}
+  .catidx.open .ci-toggle .caret{transform:rotate(90deg)}
+  .catidx .ci-toggle:hover{color:var(--primary)}
+  #catidx-body{display:none}
+  .catidx.open #catidx-body{display:block}
   .catidx .ci-group{margin-bottom:16px}
   .catidx .ci-group b{font-size:12px;color:var(--text-2);margin-right:12px;display:inline-block;min-width:70px}
   .catidx .chips{display:inline-flex;flex-wrap:wrap;gap:8px;vertical-align:middle}
@@ -169,6 +177,68 @@
   .catidx .chip:hover{background:var(--primary-ct);color:var(--on-primary);border-color:var(--primary-ct-2)}
   .catidx .chip em{font-style:normal;color:var(--text-3);margin-left:4px;font-size:11px}
   .subgroup{scroll-margin-top:84px}
+
+  /* ---- 顶部精选速览 ---- */
+  .picks-wrap{padding:26px 0 0}
+  .picks-head{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+  .picks-head b{font-size:14px;font-weight:650;color:var(--text)}
+  .picks-head small{font-size:12px;color:var(--text-3)}
+  .picks{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;
+    padding:2px 2px 10px;scrollbar-width:thin}
+  .picks::-webkit-scrollbar{height:5px}
+  .picks::-webkit-scrollbar-thumb{background:var(--surface-3);border-radius:4px}
+  .pick{flex:0 0 210px;scroll-snap-align:start;background:var(--surface);border:1px solid var(--line);
+    border-radius:15px;padding:14px 15px;box-shadow:var(--e1);transition:.16s;min-width:0}
+  .pick:hover{border-color:var(--primary-ct-2);background:var(--primary-ct);transform:translateY(-2px)}
+  .pick .pn{display:flex;align-items:center;justify-content:space-between;gap:8px;
+    font-size:13.5px;font-weight:650;color:var(--primary);margin-bottom:6px}
+  .pick .pn em{font-style:normal;font-size:11px;font-weight:600;color:var(--text-3);white-space:nowrap}
+  .pick .pd{font-size:12px;color:var(--text-2);line-height:1.55;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  /* ---- 吸顶细分导航 ---- */
+  .jumpbar{position:sticky;top:64px;z-index:28;background:rgba(255,255,255,.95);
+    backdrop-filter:saturate(160%) blur(12px);border-bottom:1px solid var(--line)}
+  .jumpbar .wrap{padding-top:8px;padding-bottom:8px}
+  .jump-scroll{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none}
+  .jump-scroll::-webkit-scrollbar{display:none}
+  .jump-scroll a{flex:0 0 auto;font-size:12px;font-weight:500;color:var(--text-2);
+    background:var(--surface-1);border:1px solid var(--line);border-radius:16px;
+    padding:5px 12px;white-space:nowrap;transition:.15s}
+  .jump-scroll a:hover{background:var(--primary-ct);color:var(--on-primary);border-color:var(--primary-ct-2)}
+  /* ---- 大类手风琴折叠 ---- */
+  .acc .sec-body{display:none}
+  .acc.open .sec-body{display:block}
+  .sec-toggle{cursor:pointer;user-select:none}
+  .sec-toggle .caret{font-size:13px;color:var(--text-3);transition:transform .18s;display:inline-block;margin-left:-4px}
+  .acc.open .sec-toggle .caret{transform:rotate(90deg)}
+  .sec-toggle:hover h2{color:var(--primary)}
+  /* ---- 控制按钮 ---- */
+  .tools{float:right;display:inline-flex;gap:8px}
+  .tool{font-size:12px;font-weight:500;font-family:inherit;color:var(--text-2);
+    background:var(--surface-1);border:1px solid var(--line);border-radius:16px;
+    padding:5px 12px;cursor:pointer;transition:.15s}
+  .tool:hover{background:var(--primary-ct);color:var(--on-primary);border-color:var(--primary-ct-2)}
+  /* ---- 紧凑模式 ---- */
+  body.compact .card{padding:12px 15px;border-radius:14px}
+  body.compact .card h4{font-size:15.5px}
+  body.compact .card h4 .ico{width:24px;height:24px;font-size:12px;border-radius:7px}
+  body.compact .card-body{margin-top:8px;gap:10px}
+  body.compact .cell{padding:7px 9px;border-radius:9px}
+  body.compact .cell b{font-size:11.5px}
+  body.compact .cell small{font-size:9px}
+  body.compact .col-m .intro{font-size:12.5px;line-height:1.55;margin-bottom:7px}
+  body.compact .feat{font-size:11px;padding:2px 9px}
+  body.compact .col-m .feats{gap:5px;margin-bottom:7px}
+  body.compact .col-m .meta{padding-top:7px;font-size:11px}
+  body.compact .cards{gap:8px}
+  body.compact .subgroup{margin-bottom:26px}
+  @media(max-width:620px){
+    .picks-wrap{padding-top:20px}
+    .pick{flex-basis:180px;padding:12px}
+    .jumpbar{top:58px}
+    .tools{float:none;display:flex;margin-top:10px}
+    .ci-title{display:block}
+  }
 
   .empty{text-align:center;color:var(--text-3);padding:60px;display:none}
   footer{text-align:center;color:var(--text-3);font-size:12.5px;padding:48px 20px 40px;
@@ -230,14 +300,12 @@
     .archived-tag{font-size:10px;padding:3px 9px}
     /* F-Droid 声明 */
     .notice-wrap{padding-top:22px}
-    .notice{padding:16px;gap:12px;border-radius:17px}
-    .notice .n-ic{width:44px;height:44px;border-radius:12px}
-    .notice .n-ic svg{width:26px;height:26px}
-    .notice .n-txt{min-width:100%;order:2}
-    .notice .n-txt b{font-size:14px}
+    .notice{padding:15px 16px;gap:11px;border-radius:17px;grid-template-columns:1fr;grid-template-areas:"head" "txt" "btns"}
+    .notice .n-ic{width:34px;height:34px;border-radius:10px}
+    .notice .n-ic svg{width:22px;height:22px}
+    .notice .n-title{font-size:14px}
     .notice .n-txt span{font-size:12.5px}
-    .notice .n-ic{order:1}
-    .notice .btns{order:3;width:100%}
+    .notice .btns{width:100%}
     .notice .n-btn{flex:1;justify-content:center;font-size:12.5px;padding:10px 12px}
     /* 分类索引 */
     .catidx{padding-top:26px}
@@ -261,7 +329,7 @@
   <div class="spacer"></div>
   <div class="search">
     <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14"/></svg>
-    <input id="search" type="text" placeholder="搜索项目名、介绍、特点、开发者…" autocomplete="off">
+    <input id="search" type="text" placeholder="搜索项目" autocomplete="off">
   </div>
   <nav class="navs">
     <a href="#roms">ROM</a><a href="#apps">APP</a><a href="#modules">模块</a><a href="#archived">归档</a>
@@ -279,13 +347,20 @@
   </div>
 </div></header>
 
+<div class="picks-wrap"><div class="wrap">
+  <div class="picks-head"><b>⚡ 精选速览</b><small>没耐心？先看这些，横向滑动查看更多 →</small></div>
+  <div class="picks" id="picks"></div>
+</div></div>
+
 <div class="notice-wrap"><div class="wrap">
   <div class="notice">
-    <div class="n-ic">
-      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5L6.5 12l1.41-1.41L11 13.67l5.09-5.09L17.5 10l-6.5 6.5z"/></svg>
+    <div class="n-head">
+      <div class="n-ic">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5L6.5 12l1.41-1.41L11 13.67l5.09-5.09L17.5 10l-6.5 6.5z"/></svg>
+      </div>
+      <b class="n-title">开源软件声明 · Open Source Notice</b>
     </div>
     <div class="n-txt">
-      <b>开源软件声明 · Open Source Notice</b>
       <span>本站收录的项目均为自由及开源软件（FOSS），其中 <b id="n-fd">0</b> 个可直接在 F-Droid 获取。F-Droid 是不依赖 Google Play、无需注册开发者账号即可分发的开源应用商店。</span>
     </div>
     <div class="btns">
@@ -295,8 +370,15 @@
   </div>
 </div></div>
 
-<div class="catidx"><div class="wrap">
-  <div class="ci-title">快速跳转 · 全部细分分类</div>
+<div class="jumpbar"><div class="wrap"><div class="jump-scroll" id="jumpbar"></div></div></div>
+
+<div class="catidx" id="catidx"><div class="wrap">
+  <div class="ci-title"><span class="ci-toggle" id="ci-toggle">快速跳转 · 全部细分分类<span class="caret">▶</span></span>
+    <span class="tools">
+      <button class="tool" id="btn-compact">▤ 紧凑模式</button>
+      <button class="tool" id="btn-expand">⊕ 展开全部</button>
+    </span>
+  </div>
   <div id="catidx-body"></div>
 </div></div>
 
@@ -375,16 +457,20 @@ function render(q=''){
     Object.keys(groups).forEach(sub=>{
       const cards=groups[sub].map(a=>cardHTML(a)).join('');
       const anchor=SUB_ANCHORS[sec.key][sub]||`sub-${sec.key}-${sub}`;
+      const n=groups[sub].length;
       groupsHTML+=`<div class="subgroup" id="${anchor}">
-        <div class="sub-head"><h3>${esc(sub)}</h3><span class="n">${groups[sub].length}</span><span class="line"></span></div>
+        <div class="sub-head"><h3>${esc(sub)}</h3><span class="n">${n}</span><span class="line"></span></div>
         <div class="cards">${cards}</div>
       </div>`;
     });
-    if(!q || items.length) html+=`<section id="${sec.id}">
-      <div class="sec-head"><div class="ic">${sec.ic}</div><h2>${esc(sec.title)}</h2>
-        <span class="cnt">${items.length} 个</span></div>
-      <p class="sec-desc">${esc(sec.desc)}</p>
-      ${groupsHTML||'<div class="empty" style="display:block;padding:24px">该分类下没有匹配项目</div>'}
+    const open=!!q || openSections.has(sec.id);
+    if(!q || items.length) html+=`<section id="${sec.id}" class="acc${open?' open':''}">
+      <div class="sec-head sec-toggle" data-sec="${sec.id}"><div class="ic">${sec.ic}</div><h2>${esc(sec.title)}</h2>
+        <span class="cnt">${items.length} 个</span><span class="caret">▶</span></div>
+      <div class="sec-body">
+        <p class="sec-desc">${esc(sec.desc)}</p>
+        ${groupsHTML||'<div class="empty" style="display:block;padding:24px">该分类下没有匹配项目</div>'}
+      </div>
     </section>`;
   });
   // 已归档 · 只读（全站最底部）
@@ -392,11 +478,14 @@ function render(q=''){
   shown+=archShown.length;
   if(archShown.length){
     const cards=archShown.map(a=>cardHTML(a)).join('');
-    html+=`<section id="archived">
-      <div class="sec-head"><div class="ic">🔴</div><h2>已归档 · 只读</h2>
-        <span class="cnt">${archShown.length} 个</span></div>
-      <p class="sec-desc">作者已归档或停止维护的项目。</p>
-      <div class="cards">${cards}</div>
+    const open=!!q;
+    html+=`<section id="archived" class="acc${open?' open':''}">
+      <div class="sec-head sec-toggle" data-sec="archived"><div class="ic">🔴</div><h2>已归档 · 只读</h2>
+        <span class="cnt">${archShown.length} 个</span><span class="caret">▶</span></div>
+      <div class="sec-body">
+        <p class="sec-desc">作者已归档或停止维护的项目。</p>
+        <div class="cards">${cards}</div>
+      </div>
     </section>`;
   }
   main.innerHTML=html;
@@ -434,8 +523,76 @@ document.getElementById('s-app').textContent=SITE_DATA.apps.length;
 document.getElementById('s-mod').textContent=SITE_DATA.modules.length;
 document.getElementById('n-fd').textContent=Object.values(SITE_DATA).reduce((n,arr)=>n+arr.filter(a=>a.fdroid).length,0);
 
+// ===== 精选速览：推荐优先，再按 star 取前 8 =====
+(function(){
+  const pool=[];
+  SECTIONS.forEach(sec=>SITE_DATA[sec.key].forEach(a=>{if(!a.archived)pool.push(a)}));
+  pool.sort((x,y)=>(y.featured-x.featured)||(y.stars-x.stars));
+  const picks=pool.slice(0,8).map(a=>`<a class="pick" href="${esc(a.url)}" target="_blank" rel="noopener">
+    <span class="pn">${esc(shortName(a))}<em>★ ${a.stars}</em></span>
+    <span class="pd">${esc(a.intro)}</span>
+  </a>`).join('');
+  document.getElementById('picks').innerHTML=picks;
+})();
+// ===== 吸顶细分导航 =====
+(function(){
+  let html='';
+  SECTIONS.forEach(sec=>{
+    Object.keys(SUB_ANCHORS[sec.key]).forEach(sub=>{
+      html+=`<a href="#${SUB_ANCHORS[sec.key][sub]}">${esc(sub)}</a>`;
+    });
+  });
+  html+=`<a href="#archived">🔴 归档</a>`;
+  document.getElementById('jumpbar').innerHTML=html;
+})();
+
+// 默认只展开 ROM 区，其余大类与归档收起
+const openSections=new Set(['roms']);
+// 点击大类标题条：展开 / 收起（委托，兼容重新渲染）
+document.addEventListener('click',e=>{
+  const t=e.target.closest('.sec-toggle'); if(!t)return;
+  const id=t.dataset.sec, sec=t.closest('section');
+  if(openSections.has(id)){openSections.delete(id);sec.classList.remove('open');}
+  else{openSections.add(id);sec.classList.add('open');}
+  syncExpandBtn();
+});
+function syncExpandBtn(){
+  const all=['roms','apps','modules'];
+  const allOpen=all.every(id=>openSections.has(id));
+  document.getElementById('btn-expand').textContent=allOpen?'⊖ 收起全部':'⊕ 展开全部';
+}
+// 分类索引：点标题展开/收起
+document.getElementById('ci-toggle').addEventListener('click',()=>{
+  document.getElementById('catidx').classList.toggle('open');
+});
+// 紧凑模式开关
+document.getElementById('btn-compact').addEventListener('click',e=>{
+  const on=document.body.classList.toggle('compact');
+  e.currentTarget.textContent=on?'▤ 舒适模式':'▤ 紧凑模式';
+});
+// 展开全部 / 收起全部（仅三大主类，归档不参与）
+document.getElementById('btn-expand').addEventListener('click',()=>{
+  const all=['roms','apps','modules'];
+  const allOpen=all.every(id=>openSections.has(id));
+  all.forEach(id=>allOpen?openSections.delete(id):openSections.add(id));
+  syncExpandBtn();
+  render(searchEl.value);
+});
+// 点击顶部/吸顶导航锚点：自动展开目标所属的大类
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]'); if(!a)return;
+  let id=a.getAttribute('href').slice(1);
+  if(!id)return;
+  const target=document.getElementById(id); if(!target)return;
+  const sec=target.closest('section');
+  if(sec && sec.id && !openSections.has(sec.id)){
+    openSections.add(sec.id); sec.classList.add('open'); syncExpandBtn();
+  }
+});
+
+const searchEl=document.getElementById('search');
 let timer;
-document.getElementById('search').addEventListener('input',e=>{
+searchEl.addEventListener('input',e=>{
   clearTimeout(timer);timer=setTimeout(()=>render(e.target.value),120);
 });
 const bt=document.getElementById('backtop');
