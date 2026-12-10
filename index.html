@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>fuchen365 GitHub Recommendation</title>
-<meta name="description" content="给玩机朋友的开源项目清单：红米 Note 11 Pro ROM、实用开源 App、Magisk/KernelSU/LSPosed 模块，按用途分类整理">
+<meta name="description" content="红米 Note 11 Pro 用户、开源爱好者发现并收集整理的精品开源项目推荐：ROM、开源 App、Magisk/KernelSU/LSPosed 模块">
 <style>
   /* ===== Material 3 / Google 风格 · 亮色 · 克制配色 ===== */
   :root{
@@ -104,7 +104,7 @@
     display:grid;place-items:center;font-size:15px;flex-shrink:0}
   .card.featured h4 .ico{background:var(--primary);color:#fff}
   /* ---- 仓库 / 组织 / 开发者 三列方格 ---- */
-  .devrow{margin:12px 0 14px 40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+  .devrow{margin:12px 0 14px 40px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
   .dev{display:flex;align-items:center;gap:8px;background:var(--surface-1);
     border:1px solid var(--line);border-radius:11px;padding:9px 11px;transition:.16s;min-width:0}
   .dev:hover{background:var(--primary-ct);border-color:var(--primary-ct-2);transform:translateY(-1px)}
@@ -116,7 +116,12 @@
   .dev.maint{background:linear-gradient(100deg,#fff8e6,#fffdf7);border-color:#f2dfae}
   .dev.maint img{border:2px solid #e8b955}
   .dev.maint b{color:#a86a00}
-  @media(max-width:560px){.devrow{grid-template-columns:1fr}}
+  /* 第四列 · 更新日期 */
+  .dev.upd{background:var(--surface-2)}
+  .dev.upd img{width:20px;height:20px;border-radius:6px}
+  .dev.upd b{font-size:11.5px;color:var(--text-2);letter-spacing:-.2px}
+  .dev.upd .arr{display:none}
+  @media(max-width:560px){.devrow{grid-template-columns:repeat(2,minmax(0,1fr))}}
   .full{font-size:12.5px;color:var(--text-3);margin:8px 0 14px 40px;word-break:break-all}
   .full a:hover{color:var(--primary)}
   .intro{font-size:14.5px;color:var(--text-2);line-height:1.75;margin:0 0 16px 40px}
@@ -214,7 +219,7 @@
 <header class="hero"><div class="wrap">
   <div class="eyebrow">fuchen365 · GitHub Recommendation</div>
   <h1>值得收藏的<span class="hl">精品开源项目</span></h1>
-  <p>一份给玩机朋友的开源项目清单：红米 Note 11 Pro 能刷的 ROM 和内核、好用的开源 App、Root 与 Magisk / KernelSU 模块。按用途分好类，每个都写清楚能干什么、有什么特点，方便按需取用。</p>
+  <p>一位红米 Note 11 Pro 用户、开源爱好者发现并收集整理的项目推荐：能刷的 ROM 与内核、好用的开源 App、Root 与 Magisk / KernelSU 模块。按用途分好类，每个都写清楚能干什么、有什么特点。</p>
   <div class="stats">
     <div class="stat primary"><b id="s-flash">0</b><span>可刷入 ROM</span></div>
     <div class="stat primary"><b id="s-app">0</b><span>收集的 APP</span></div>
@@ -269,12 +274,12 @@ function cardHTML(a){
   const feats=a.feats.map(f=>`<span class="feat">${esc(f)}</span>`).join('');
   const fd=a.fdroid?`<a class="fdroid" href="${esc(a.fdroid)}" target="_blank" rel="noopener">🟢 F-Droid</a>`:'';
   const arch=a.archived?`<span class="archived-tag">已归档 · 只读</span>`:'';
-  const up=a.update?`<span class="updated">🕒 更新 ${esc(a.update)}</span>`:'';
   const who=a.maintainer||a.owner;
   const repoCell=`<a class="dev" href="${esc(a.url)}" target="_blank" rel="noopener" title="打开仓库"><img src="https://github.com/${esc(a.owner)}.png?size=56" loading="lazy" alt=""><span class="dt"><small>仓库</small><b>${esc(a.name)}</b></span><span class="arr">↗</span></a>`;
   const orgCell=`<a class="dev" href="https://github.com/${esc(a.owner)}" target="_blank" rel="noopener" title="打开 ${esc(a.owner)} 组织主页"><img src="https://github.com/${esc(a.owner)}.png?size=56" loading="lazy" alt=""><span class="dt"><small>组织</small><b>${esc(a.owner)}</b></span><span class="arr">↗</span></a>`;
   const devCell=`<a class="dev${a.maintainer?' maint':''}" href="https://github.com/${esc(who)}" target="_blank" rel="noopener" title="打开 ${esc(who)} 的主页"><img src="https://github.com/${esc(who)}.png?size=56" loading="lazy" alt=""><span class="dt"><small>${a.maintainer?'维护者':'开发者'}</small><b>${esc(who)}</b></span><span class="arr">↗</span></a>`;
-  const owner=`<div class="devrow">${repoCell}${orgCell}${devCell}</div>`;
+  const updCell=`<div class="dev upd"><span class="dt"><small>更新</small><b>${a.update?esc(a.update):'—'}</b></span></div>`;
+  const owner=`<div class="devrow">${repoCell}${orgCell}${devCell}${updCell}</div>`;
   return `<article class="card${a.featured?' featured':''}${a.archived?' archived':''}" data-text="${esc(a.dataText)}">
     <div class="card-top"><h4><span class="ico">${a.featured?'★':'•'}</span>${esc(a.name)}</h4>${arch}</div>
     ${owner}
@@ -284,7 +289,7 @@ function cardHTML(a){
     <div class="meta">
       <span class="lang"><i style="background:${lc}"></i>${esc(a.lang)}</span>
       <span>★ ${a.stars}</span><span>⑂ ${a.forks}</span>
-      ${up}${fd}
+      ${fd}
       <a class="go" href="${esc(a.url)}" target="_blank" rel="noopener">查看仓库 →</a>
     </div>
   </article>`;
