@@ -263,7 +263,7 @@ const LANG_COLOR={Kotlin:'#A97BFF',Java:'#b07219',C:'#555555','C++':'#f34b7d',Ty
   JavaScript:'#f1e05a',Rust:'#dea584',Dart:'#00B4AB',Shell:'#89e051',Python:'#3572A5',Makefile:'#427819',
   'C#':'#178600',HTML:'#e34c26',None:'#80868b'};
 const SECTIONS=[
-  {id:'roms',key:'roms',ic:'📦',title:'红米 Note 11 Pro ROM',desc:'真正能下载刷入的 ROM 是 5 个，连同开发者随附的内核放在一组；内核源码仓库、其他开发者的 ROM、设备树/vendor、Recovery 单独归类。'},
+  {id:'roms',key:'roms',ic:'📦',title:'红米 Note 11 Pro ROM',desc:'红米 Note 11 Pro 可用的类原生 ROM、自定义内核与相关移植资源。'},
   {id:'apps',key:'apps',ic:'📱',title:'收集的 APPS',desc:'输入法、工具、通讯、图库、音乐、天气等日常实用的开源 App。'},
   {id:'modules',key:'modules',ic:'🧩',title:'模块',desc:'Magisk / KernelSU / LSPosed / Xposed 模块与 root 方案。'}
 ];
@@ -340,7 +340,7 @@ function render(q=''){
     html+=`<section id="archived">
       <div class="sec-head"><div class="ic">🔴</div><h2>已归档 · 只读</h2>
         <span class="cnt">${archShown.length} 个</span></div>
-      <p class="sec-desc">作者已归档或停止维护的项目，按关注度统一放在页面末尾。</p>
+      <p class="sec-desc">作者已归档或停止维护的项目。</p>
       <div class="cards">${cards}</div>
     </section>`;
   }
