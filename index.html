@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>fuchen365 · ROM / APP / Module 收藏精选</title>
+<meta name="description" content="红米 Note 11 Pro ROM、收集的 APP、Magisk/KernelSU/LSPosed 模块 —— 精心整理的开源项目收藏列表">
+<style>
+  :root{
+    --bg:#0d1117; --bg2:#161b22; --card:#161b22; --card-h:#1c2430;
+    --line:#30363d; --txt:#e6edf3; --sub:#8b949e; --faint:#6e7681;
+    --rom:#ff7b72; --rom-bg:rgba(255,123,114,.12);
+    --app:#3fb950; --app-bg:rgba(63,185,80,.12);
+    --mod:#bc8cff; --mod-bg:rgba(188,140,255,.12);
+    --accent:#58a6ff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+
+  header.hero{padding:66px 0 44px;text-align:center;position:relative;overflow:hidden;
+    border-bottom:1px solid var(--line);
+    background:radial-gradient(ellipse 700px 300px at 50% -10%,rgba(88,166,255,.13),transparent 70%)}
+  .hero .badge{display:inline-block;font-size:12px;color:var(--accent);
+    border:1px solid rgba(88,166,255,.35);border-radius:20px;padding:4px 14px;margin-bottom:16px;letter-spacing:.5px}
+  .hero h1{font-size:clamp(27px,6vw,44px);font-weight:750;letter-spacing:-1px}
+  .hero h1 span{background:linear-gradient(90deg,var(--rom),var(--app),var(--mod));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--sub);max-width:640px;margin:14px auto 0;font-size:15px}
+  .stats{display:flex;justify-content:center;gap:34px;margin-top:28px;flex-wrap:wrap}
+  .stat b{display:block;font-size:25px;font-weight:700}
+  .stat span{font-size:12px;color:var(--faint)}
+  .stat.rom b{color:var(--rom)} .stat.app b{color:var(--app)} .stat.mod b{color:var(--mod)}
+
+  .toolbar{position:sticky;top:0;z-index:20;background:rgba(13,17,23,.92);
+    backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:11px 0}
+  .toolbar .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .search{flex:1;min-width:180px;background:var(--bg2);border:1px solid var(--line);
+    border-radius:8px;padding:9px 14px;color:var(--txt);font-size:14px;outline:none}
+  .search:focus{border-color:var(--accent)}
+  .navs{display:flex;gap:6px}
+  .navs a{font-size:13px;padding:7px 12px;border-radius:7px;color:var(--sub);transition:.15s;white-space:nowrap}
+  .navs a:hover{color:var(--txt);background:var(--bg2)}
+
+  section{padding:50px 0 6px}
+  .sec-head{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+  .sec-head .ic{width:44px;height:44px;border-radius:11px;display:grid;place-items:center;font-size:22px;flex-shrink:0}
+  .sec-head h2{font-size:25px;font-weight:700;letter-spacing:-.3px}
+  .sec-head .cnt{margin-left:auto;font-size:12px;color:var(--sub);
+    border:1px solid var(--line);border-radius:20px;padding:3px 12px}
+  .sec-desc{color:var(--sub);font-size:14px;margin:6px 0 22px;padding-left:58px}
+  #roms .ic{background:var(--rom-bg)} #roms h2{color:var(--rom)}
+  #apps .ic{background:var(--app-bg)} #apps h2{color:var(--app)}
+  #modules .ic{background:var(--mod-bg)} #modules h2{color:var(--mod)}
+
+  .subgroup{margin-bottom:30px}
+  .sub-head{display:flex;align-items:center;gap:10px;margin:0 0 13px 2px}
+  .sub-head .bar{width:3px;height:16px;border-radius:2px}
+  .sub-head h3{font-size:15px;font-weight:650;color:var(--txt)}
+  .sub-head .n{font-size:11px;color:var(--faint);background:var(--bg2);
+    border:1px solid var(--line);border-radius:12px;padding:1px 9px}
+  #roms .sub-head .bar{background:var(--rom)} #apps .sub-head .bar{background:var(--app)} #modules .sub-head .bar{background:var(--mod)}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:11px;
+    padding:17px;display:flex;flex-direction:column;transition:.18s;position:relative;overflow:hidden}
+  .card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;opacity:0;transition:.18s}
+  #roms .card:before{background:var(--rom)} #apps .card:before{background:var(--app)} #modules .card:before{background:var(--mod)}
+  .card:hover{background:var(--card-h);transform:translateY(-3px);border-color:#484f58}
+  .card:hover:before{opacity:1}
+  .card h4{font-size:15px;font-weight:650;display:flex;align-items:center;gap:8px;margin-bottom:3px}
+  .card h4 .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+  #roms .dot{background:var(--rom)} #apps .dot{background:var(--app)} #modules .dot{background:var(--mod)}
+  .card .full{font-size:11px;color:var(--faint);margin-bottom:9px;word-break:break-all}
+  .card .desc{font-size:13px;color:var(--sub);flex:1;margin-bottom:13px;line-height:1.55}
+  .feats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:13px}
+  .feat{font-size:11px;padding:2px 9px;border-radius:5px;
+    background:rgba(88,166,255,.1);color:#79c0ff;border:1px solid rgba(88,166,255,.18)}
+  #roms .feat{background:var(--rom-bg);color:var(--rom);border-color:rgba(255,123,114,.25)}
+  #apps .feat{background:var(--app-bg);color:var(--app);border-color:rgba(63,185,80,.25)}
+  #modules .feat{background:var(--mod-bg);color:var(--mod);border-color:rgba(188,140,255,.25)}
+  .meta{display:flex;align-items:center;gap:13px;font-size:11px;color:var(--faint);
+    border-top:1px solid var(--line);padding-top:10px}
+  .meta .lang{display:flex;align-items:center;gap:5px}
+  .meta .lang i{width:9px;height:9px;border-radius:50%;display:inline-block}
+  .meta a{margin-left:auto;color:var(--accent);font-size:12px;font-weight:600}
+  .meta a:hover{text-decoration:underline}
+
+  .empty{text-align:center;color:var(--faint);padding:50px;display:none}
+  footer{text-align:center;color:var(--faint);font-size:12px;padding:46px 20px 36px;
+    border-top:1px solid var(--line);margin-top:44px}
+  .backtop{position:fixed;right:22px;bottom:22px;width:42px;height:42px;border-radius:50%;
+    background:var(--bg2);border:1px solid var(--line);color:var(--sub);display:grid;place-items:center;
+    cursor:pointer;opacity:0;transition:.2s;z-index:30;font-size:18px}
+  .backtop.show{opacity:1} .backtop:hover{color:var(--txt);border-color:var(--accent)}
+</style>
+</head>
+<body>
+
+<header class="hero"><div class="wrap">
+  <div class="badge">CURATED OPEN-SOURCE COLLECTION</div>
+  <h1>ROM · APP · <span>Module</span> 收藏精选</h1>
+  <p>一个红米 Note 11 Pro 玩家的开源收藏夹。从 ROM 到日常 App，再到 root 模块，每一份都亲自筛过、分好类。</p>
+  <div class="stats">
+    <div class="stat rom"><b id="s-rom">0</b><span>ROM / 内核 / 刷机</span></div>
+    <div class="stat app"><b id="s-app">0</b><span>收集的 APP</span></div>
+    <div class="stat mod"><b id="s-mod">0</b><span>ROOT 模块</span></div>
+    <div class="stat"><b id="s-all">0</b><span>项目总数</span></div>
+  </div>
+</div></header>
+
+<div class="toolbar"><div class="wrap">
+  <input id="search" class="search" type="text" placeholder="搜索项目名、描述、特点标签…">
+  <nav class="navs">
+    <a href="#roms">▣ ROM</a><a href="#apps">▣ APP</a><a href="#modules">▣ Module</a>
+  </nav>
+</div></div>
+
+<main class="wrap" id="main"></main>
+<div class="empty" id="empty">没有匹配的项目，换个关键词试试。</div>
+
+<footer>整理 by <b style="color:var(--txt)">fuchen365</b> · 共 <span id="f-total">0</span> 个开源项目 · 点卡片右上角链接直达仓库</footer>
+<div class="backtop" id="backtop" title="回到顶部">↑</div>
+
+<script src="data.js"></script>
+<script>
+const LANG_COLOR={Kotlin:'#A97BFF',Java:'#b07219',C:'#555555','C++':'#f34b7d',TypeScript:'#3178c6',
+  JavaScript:'#f1e05a',Rust:'#dea584',Dart:'#00B4AB',Shell:'#89e051',Python:'#3572A5',Makefile:'#427819','C#':'#178600'};
+const SECTIONS=[
+  {id:'roms',key:'roms',ic:'📦',title:'红米 Note 11 Pro ROM',desc:'ROM 系统包、内核、设备树与刷机工具 —— 玩机所需都在这里。'},
+  {id:'apps',key:'apps',ic:'📱',title:'收集的 APPS',desc:'日常在用的开源 App 收藏，看特点标签就知道它离不离线、要不要联网登账号。'},
+  {id:'modules',key:'modules',ic:'🧩',title:'模块',desc:'Magisk / KernelSU / LSPosed / Xposed 模块与 root 方案。'}
+];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function cardHTML(a,secId){
+  const lc=LANG_COLOR[a.lang]||'#8b949e';
+  const feats=a.features.map(f=>`<span class="feat">${esc(f)}</span>`).join('');
+  return `<a class="card" href="${esc(a.url)}" target="_blank" rel="noopener" data-text="${esc(a.dataText)}">
+    <h4><span class="dot"></span>${esc(a.name)}</h4>
+    <div class="full">${esc(a.full)}</div>
+    <div class="desc">${esc(a.desc)}</div>
+    <div class="feats">${feats}</div>
+    <div class="meta">
+      <span class="lang"><i style="background:${lc}"></i>${esc(a.lang)}</span>
+      <span>★ ${a.stars}</span><span>⑂ ${a.forks}</span>
+      <span style="margin-left:auto;color:var(--accent);font-size:12px;font-weight:600">查看 →</span>
+    </div>
+  </a>`;
+}
+
+function render(q=''){
+  q=q.trim().toLowerCase();
+  const main=document.getElementById('main');
+  let shown=0, html='';
+  SECTIONS.forEach(sec=>{
+    const items=SITE_DATA[sec.key].filter(a=>!q||a.dataText.includes(q));
+    shown+=items.length;
+    // 按子分类分组
+    const groups={};
+    items.forEach(a=>{(groups[a.sub]=groups[a.sub]||[]).push(a)});
+    let groupsHTML='';
+    Object.keys(groups).forEach(sub=>{
+      const cards=groups[sub].map(a=>cardHTML(a,sec.id)).join('');
+      groupsHTML+=`<div class="subgroup">
+        <div class="sub-head"><span class="bar"></span><h3>${esc(sub)}</h3><span class="n">${groups[sub].length}</span></div>
+        <div class="grid">${cards}</div>
+      </div>`;
+    });
+    if(!q || items.length) html+=`<section id="${sec.id}">
+      <div class="sec-head"><div class="ic">${sec.ic}</div><h2>${esc(sec.title)}</h2>
+        <span class="cnt">${items.length} 个</span></div>
+      <p class="sec-desc">${esc(sec.desc)}</p>
+      ${groupsHTML||'<div class="empty" style="display:block;padding:24px">该分类下没有匹配项目</div>'}
+    </section>`;
+  });
+  main.innerHTML=html;
+  document.getElementById('empty').style.display=(q&&shown===0)?'block':'none';
+}
+
+Object.values(SITE_DATA).forEach(arr=>arr.forEach(a=>{
+  a.dataText=(a.name+' '+a.full+' '+a.desc+' '+a.features.join(' ')+' '+a.sub).toLowerCase();
+}));
+const total=SITE_DATA.roms.length+SITE_DATA.apps.length+SITE_DATA.modules.length;
+document.getElementById('s-rom').textContent=SITE_DATA.roms.length;
+document.getElementById('s-app').textContent=SITE_DATA.apps.length;
+document.getElementById('s-mod').textContent=SITE_DATA.modules.length;
+document.getElementById('s-all').textContent=total;
+document.getElementById('f-total').textContent=total;
+
+let timer;
+document.getElementById('search').addEventListener('input',e=>{
+  clearTimeout(timer);timer=setTimeout(()=>render(e.target.value),120);
+});
+const bt=document.getElementById('backtop');
+window.addEventListener('scroll',()=>bt.classList.toggle('show',window.scrollY>400));
+bt.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+render();
+</script>
+</body>
+</html>
