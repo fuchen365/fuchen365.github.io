@@ -8,7 +8,7 @@
 <style>
   /* ===== Material 3 / Google 风格 · 亮色 · 克制配色 ===== */
   :root{
-    --bg:#ffffff;
+    --bg:#f1f3f4;
     --surface:#ffffff;
     --surface-1:#f8f9fa;   /* 浅灰surface */
     --surface-2:#f1f3f4;   /* chip / 搜索框 */
@@ -33,7 +33,7 @@
     font-family:'Google Sans','Product Sans',-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Roboto,sans-serif;
     line-height:1.6;-webkit-font-smoothing:antialiased;font-size:15px}
   a{color:inherit;text-decoration:none}
-  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+  .wrap{max-width:1320px;margin:0 auto;padding:0 24px}
 
   /* ---- 顶部 App Bar ---- */
   .appbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);
@@ -178,6 +178,8 @@
   .catidx .chip em{font-style:normal;color:var(--text-3);margin-left:4px;font-size:11px}
   .subgroup{scroll-margin-top:84px}
 
+  /* ---- 头部统一白底，主体浅灰 ---- */
+  .picks-wrap,.notice-wrap,.catidx{background:#fff}
   /* ---- 顶部精选速览 ---- */
   .picks-wrap{padding:26px 0 0}
   .picks-head{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
