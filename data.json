@@ -814,6 +814,32 @@
    "flashable": false
   },
   {
+   "name": "DNA-desktop",
+   "full": "lanweikayu/DNA-desktop",
+   "owner": "lanweikayu",
+   "maintainer": "",
+   "desc": "Android ROM Unpack, Repack & Edit Linux Desktop Workbench (Avalonia UI / .NET 10 + x86_64 Toolchain)",
+   "intro": "DNA-Android 的 Linux 桌面工作台，面向 ROM 开发者，基于 Avalonia UI（.NET 10）+ x86_64 原生工具链，装后终端输入 DNA 启动。图形化完成镜像解包/打包/编辑：支持 payload.bin、dat/br、img（sparse/ext4/erofs/f2fs/super/kernel）、super 智能分槽，导出权限配置，ext4/erofs/f2fs 合成与格式互转、boot/kernel 重打包，内置带安全沙箱的文件管理器与编辑预览工具。",
+   "feats": [
+    "ROM 桌面工作台",
+    "Linux x86_64",
+    "Avalonia/.NET",
+    "镜像解包打包",
+    "super 分槽",
+    "文件管理器"
+   ],
+   "lang": "Python",
+   "stars": 1,
+   "forks": 0,
+   "url": "https://github.com/lanweikayu/DNA-desktop",
+   "fdroid": "",
+   "sub": "刷机与调试工具",
+   "featured": 1,
+   "update": "2026-12-05",
+   "archived": false,
+   "flashable": false
+  },
+  {
    "name": "ChenAxic",
    "full": "TGRAsa7/ChenAxic",
    "owner": "TGRAsa7",
