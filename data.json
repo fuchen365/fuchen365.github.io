@@ -537,32 +537,6 @@
    "flashable": false
   },
   {
-   "name": "Sime",
-   "full": "Ismantic/Sime",
-   "owner": "Ismantic",
-   "maintainer": "ismantic-dev",
-   "desc": "Shiyu Chinese Pinyin Input Method",
-   "intro": "【推荐】是语输入法引擎（SimeApp 的核心）：C++20 编写的本地中文输入引擎，含解码器、词典、语言模型与训练流水线。支持中英混合整句解码、上下文联想、用户学习、繁简转换，mmap 加载模型，完全端上运行。",
-   "feats": [
-    "推荐",
-    "C++20 引擎",
-    "端上推理",
-    "中英混输",
-    "用户学习",
-    "开源模型"
-   ],
-   "lang": "C++",
-   "stars": 47,
-   "forks": 4,
-   "url": "https://github.com/Ismantic/Sime",
-   "fdroid": "",
-   "sub": "输入法",
-   "featured": 2,
-   "update": "2026-08-17",
-   "archived": false,
-   "flashable": false
-  },
-  {
    "name": "Keyboard",
    "full": "FossifyOrg/Keyboard",
    "owner": "FossifyOrg",
@@ -588,6 +562,32 @@
    "flashable": false
   },
   {
+   "name": "Sime",
+   "full": "Ismantic/Sime",
+   "owner": "Ismantic",
+   "maintainer": "ismantic-dev",
+   "desc": "Shiyu Chinese Pinyin Input Method",
+   "intro": "【推荐】是语输入法引擎（SimeApp 的核心）：C++20 编写的本地中文输入引擎，含解码器、词典、语言模型与训练流水线。支持中英混合整句解码、上下文联想、用户学习、繁简转换，mmap 加载模型，完全端上运行。",
+   "feats": [
+    "推荐",
+    "C++20 引擎",
+    "端上推理",
+    "中英混输",
+    "用户学习",
+    "开源模型"
+   ],
+   "lang": "C++",
+   "stars": 47,
+   "forks": 4,
+   "url": "https://github.com/Ismantic/Sime",
+   "fdroid": "",
+   "sub": "输入法",
+   "featured": 0,
+   "update": "2026-08-17",
+   "archived": false,
+   "flashable": false
+  },
+  {
    "name": "InstallerX-Revived",
    "full": "wxxsfxyzm/InstallerX-Revived",
    "owner": "wxxsfxyzm",
@@ -607,7 +607,7 @@
    "url": "https://github.com/wxxsfxyzm/InstallerX-Revived",
    "fdroid": "",
    "sub": "APK 安装器",
-   "featured": 0,
+   "featured": 2,
    "update": "2026-12-09",
    "archived": false,
    "flashable": false
