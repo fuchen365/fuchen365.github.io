@@ -50,7 +50,9 @@
   .appbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);
     backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line)}
   .appbar .wrap{height:64px;display:flex;align-items:center;gap:20px}
-  .brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
+  .brand{display:flex;align-items:center;gap:11px;flex-shrink:0;text-decoration:none;transition:opacity .18s}
+  .brand:hover{opacity:.72}
+  .brand:hover .txt b{color:var(--primary)}
   .brand .logo{width:36px;height:36px;border-radius:50%;object-fit:cover;background:var(--surface-2);
     display:block;box-shadow:var(--e1);border:1px solid var(--line)}
   .brand .txt b{display:block;font-size:15px;font-weight:600;letter-spacing:-.2px;line-height:1.2}
@@ -340,10 +342,10 @@
 <body>
 
 <div class="appbar"><div class="wrap">
-  <div class="brand">
+  <a class="brand" href="https://github.com/fuchen365" target="_blank" rel="noopener" title="访问我的 GitHub 主页">
     <img class="logo" src="https://github.com/fuchen365.png?size=80" alt="fuchen365">
     <div class="txt"><b>fuchen365</b><small>GitHub Recommendation</small></div>
-  </div>
+  </a>
   <div class="spacer"></div>
   <div class="search">
     <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14"/></svg>
