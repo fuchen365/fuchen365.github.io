@@ -1801,29 +1801,6 @@
    "flashable": false
   },
   {
-   "name": "GKUICanvas",
-   "full": "gx-bangsong/GKUICanvas",
-   "owner": "gx-bangsong",
-   "maintainer": "",
-   "desc": "基于lineageOS的最新图像编辑工具，作为GKUI相册的最新编辑器实现",
-   "intro": "基于 LineageOS 图像编辑工具改造，作为 GKUI 相册配套的最新图像编辑器。",
-   "feats": [
-    "GKUI 移植",
-    "图像编辑",
-    "相册配套"
-   ],
-   "lang": "—",
-   "stars": 1,
-   "forks": 0,
-   "url": "https://github.com/gx-bangsong/GKUICanvas",
-   "fdroid": "",
-   "sub": "GKUI 图库 / 图像工具",
-   "featured": 0,
-   "update": "2026-10-23",
-   "archived": false,
-   "flashable": false
-  },
-  {
    "name": "GKUICalendar",
    "full": "gx-bangsong/GKUICalendar",
    "owner": "gx-bangsong",
@@ -2019,30 +1996,6 @@
    "flashable": false
   },
   {
-   "name": "android_packages_services_OmniJaws",
-   "full": "gx-bangsong/android_packages_services_OmniJaws",
-   "owner": "gx-bangsong",
-   "maintainer": "",
-   "desc": "GKUIWeather",
-   "intro": "GKUI 天气的后台服务（OmniJaws）：从 OpenWeatherMap / Yahoo 拉取天气数据，供锁屏和天气 App 使用。",
-   "feats": [
-    "GKUI 移植",
-    "天气服务",
-    "OmniJaws",
-    "锁屏天气"
-   ],
-   "lang": "—",
-   "stars": 1,
-   "forks": 0,
-   "url": "https://github.com/gx-bangsong/android_packages_services_OmniJaws",
-   "fdroid": "",
-   "sub": "GKUI 系统应用移植",
-   "featured": 0,
-   "update": "2026-10-17",
-   "archived": false,
-   "flashable": false
-  },
-  {
    "name": "degoogle",
    "full": "tycrek/degoogle",
    "owner": "tycrek",
@@ -2165,30 +2118,6 @@
    "sub": "KernelSU 系 root",
    "featured": 0,
    "update": "2026-12-10",
-   "archived": false,
-   "flashable": false
-  },
-  {
-   "name": "KernelSU",
-   "full": "KOWX712/KernelSU",
-   "owner": "KOWX712",
-   "maintainer": "",
-   "desc": "personal fork",
-   "intro": "KOWX712 维护的 KernelSU 个人分支（personal fork），跟随上游并加入自己的调整。",
-   "feats": [
-    "Root 方案",
-    "KernelSU 分支",
-    "个人 fork",
-    "内核级"
-   ],
-   "lang": "Kotlin",
-   "stars": 240,
-   "forks": 48,
-   "url": "https://github.com/KOWX712/KernelSU",
-   "fdroid": "",
-   "sub": "KernelSU 系 root",
-   "featured": 0,
-   "update": "2026-12-08",
    "archived": false,
    "flashable": false
   },
@@ -2463,30 +2392,6 @@
    "sub": "多任务与分屏",
    "featured": 0,
    "update": "2026-07-27",
-   "archived": false,
-   "flashable": false
-  },
-  {
-   "name": "freeform_update",
-   "full": "gx-bangsong/freeform_update",
-   "owner": "gx-bangsong",
-   "maintainer": "",
-   "desc": "eswd custom Mi-freeform update",
-   "intro": "米窗（Mi-FreeForm）更新版：基于官方 Mi-FreeForm 二改的小窗/自由窗口模块，需配合 Xposed 框架稳定运行，在类原生系统上实现小米式自由窗口。",
-   "feats": [
-    "自由窗口",
-    "米窗二改",
-    "Xposed",
-    "类原生适配"
-   ],
-   "lang": "Kotlin",
-   "stars": 1,
-   "forks": 0,
-   "url": "https://github.com/gx-bangsong/freeform_update",
-   "fdroid": "",
-   "sub": "多任务与分屏",
-   "featured": 0,
-   "update": "2026-10-18",
    "archived": false,
    "flashable": false
   },
