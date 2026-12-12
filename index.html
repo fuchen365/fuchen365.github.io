@@ -618,6 +618,11 @@ searchEl.addEventListener('input',e=>{
 const bt=document.getElementById('backtop');
 window.addEventListener('scroll',()=>bt.classList.toggle('show',window.scrollY>400));
 bt.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+// 从外部链接（如 GitHub README 徽章）带 #roms/#apps/#modules 进入时，预先展开对应大类
+(function(){
+  const h=decodeURIComponent(location.hash||'').replace(/^#/,'');
+  if(['roms','apps','modules'].includes(h)) openSections.add(h);
+})();
 render();
 </script>
 </body>
