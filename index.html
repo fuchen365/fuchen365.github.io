@@ -78,7 +78,11 @@
   .hero p{color:var(--text-2);max-width:620px;margin:20px auto 0;font-size:16px;line-height:1.7}
   .stats{display:flex;justify-content:center;gap:16px;margin-top:38px;flex-wrap:wrap}
   .stat{background:var(--surface);border:1px solid var(--line);border-radius:18px;
-    padding:18px 28px;min-width:130px;box-shadow:var(--e1)}
+    padding:18px 28px;min-width:130px;box-shadow:var(--e1);text-decoration:none;
+    position:relative;transition:transform .18s,box-shadow .18s,border-color .18s}
+  .stat:hover{transform:translateY(-3px);box-shadow:var(--e2);border-color:var(--primary-ct-2)}
+  .stat:active{transform:translateY(-1px)}
+  .stat span::after{content:' ↗';color:var(--primary);font-size:12px;opacity:.65}
   .stat b{display:block;font-size:30px;font-weight:700;letter-spacing:-1px;color:var(--text)}
   .stat.primary b{color:var(--primary)}
   .stat span{font-size:12px;color:var(--text-3);margin-top:2px;display:block}
@@ -355,9 +359,9 @@
   <h1>值得收藏的<span class="hl">精品开源项目</span></h1>
   <p>一位红米 Note 11 Pro 用户、开源爱好者发现并收集整理的项目推荐：能刷的 ROM 与内核、好用的开源 App、Root 与 Magisk / KernelSU 模块。</p>
   <div class="stats">
-    <div class="stat primary"><b id="s-flash">0</b><span>ROM</span></div>
-    <div class="stat primary"><b id="s-app">0</b><span>APP</span></div>
-    <div class="stat primary"><b id="s-mod">0</b><span>模块</span></div>
+    <a class="stat primary" href="#roms" title="跳转到 ROM 分类"><b id="s-flash">0</b><span>ROM</span></a>
+    <a class="stat primary" href="#apps" title="跳转到 APP 分类"><b id="s-app">0</b><span>APP</span></a>
+    <a class="stat primary" href="#modules" title="跳转到模块分类"><b id="s-mod">0</b><span>模块</span></a>
   </div>
 </div></header>
 
