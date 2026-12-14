@@ -541,6 +541,33 @@
  ],
  "apps": [
   {
+   "name": "AppManager",
+   "full": "MuntashirAkon/AppManager",
+   "owner": "MuntashirAkon",
+   "maintainer": "",
+   "desc": "A full-featured package manager and viewer for Android",
+   "intro": "功能最全的 Android 包管理器与应用分析器：可冻结/停用应用与组件、管理权限、查看签名与证书、分析追踪器和库依赖、批量备份 APK、导出应用数据，支持 root 与 Shizuku 免 root 高级功能。",
+   "feats": [
+    "F-Droid",
+    "应用管理",
+    "冻结/停用",
+    "权限与组件",
+    "追踪器分析",
+    "root/Shizuku"
+   ],
+   "lang": "Java",
+   "stars": 9931,
+   "forks": 547,
+   "url": "https://github.com/MuntashirAkon/AppManager",
+   "fdroid": "https://f-droid.org/packages/io.github.muntashirakon.AppManager",
+   "sub": "应用管理与分析",
+   "featured": 0,
+   "update": "2026-09-04",
+   "archived": false,
+   "flashable": false,
+   "sourcebuild": false
+  },
+  {
    "name": "SimeApp",
    "full": "Ismantic/SimeApp",
    "owner": "Ismantic",
