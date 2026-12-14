@@ -7,7 +7,7 @@
 从 ROM 到日常 App，再到 root 模块 —— 这里是我亲自筛选、分类整理的开源项目收藏夹。
 
 [![ROM](https://img.shields.io/badge/ROM-22-ff7b72?style=for-the-badge)](https://github.com/fuchen365/fuchen365.github.io)
-[![APP](https://img.shields.io/badge/APP-57-3fb950?style=for-the-badge)](https://github.com/fuchen365/fuchen365.github.io)
+[![APP](https://img.shields.io/badge/APP-58-3fb950?style=for-the-badge)](https://github.com/fuchen365/fuchen365.github.io)
 [![Module](https://img.shields.io/badge/Module-28-bc8cff?style=for-the-badge)](https://github.com/fuchen365/fuchen365.github.io)
 
 <a href="https://fuchen365.github.io" target="_blank"><b>🌐 打开我的收藏主页（卡片式网页）</b></a>
@@ -39,7 +39,7 @@
 
 ---
 
-## 📱 收集的 APPS（57）
+## 📱 收集的 APPS（58）
 
 > 日常在用的开源 App —— 离线、隐私、无广告，一眼看清特点
 
@@ -49,8 +49,8 @@
 **影音娱乐（9）**
 - [MonsterMusic](https://github.com/ZTFtrue/MonsterMusic) · [latentjam（AI 音乐）](https://github.com/Nikita-sud/latentjam) · [锤子音乐复刻](https://github.com/ODDSTEP/SmartisanMusic-Revived) · [Fossify Gallery](https://github.com/FossifyOrg/Gallery) · [ReFra](https://github.com/IacobIonut01/ReFra) · [PickPic（AI 整理）](https://github.com/1Beyond1/PickPic) · [PoLang（AI 图库）](https://github.com/littleseven/polang) · [Microphone](https://github.com/bitplane/Microphone) · [嗓音训练工具](https://github.com/theforeveriris/simple-voice-tools-for-trans) · [SudokuYou](https://github.com/Galaxy-rio/SudokuYou)
 
-**系统工具（10）**
-- [OTP Helper](https://github.com/jd1378/otphelper) · [LibChecker](https://github.com/LibChecker/LibChecker) · [z2term（免 root 终端）](https://github.com/orgsonai/z2term) · [Droidlog（日志分析）](https://github.com/starf233-2/Droidlog) · [ObtainX](https://github.com/bikram-agarwal/ObtainX) · [启航 GitHub 下载器](https://github.com/xiangyang122485/Qihang) · [InstallerX Revived](https://github.com/wxxsfxyzm/InstallerX-Revived) · [githup（GitHub 客户端）](https://github.com/Buwrt/githup) · [Modern Apps](https://github.com/vayun-mathur/Modern-Apps) · [ActivityManager](https://github.com/sdex/ActivityManager)
+**系统工具（11）**
+- [OTP Helper](https://github.com/jd1378/otphelper) · [AppManager（应用管理）](https://github.com/MuntashirAkon/AppManager) · [LibChecker](https://github.com/LibChecker/LibChecker) · [z2term（免 root 终端）](https://github.com/orgsonai/z2term) · [Droidlog（日志分析）](https://github.com/starf233-2/Droidlog) · [ObtainX](https://github.com/bikram-agarwal/ObtainX) · [启航 GitHub 下载器](https://github.com/xiangyang122485/Qihang) · [InstallerX Revived](https://github.com/wxxsfxyzm/InstallerX-Revived) · [githup（GitHub 客户端）](https://github.com/Buwrt/githup) · [Modern Apps](https://github.com/vayun-mathur/Modern-Apps) · [ActivityManager](https://github.com/sdex/ActivityManager)
 
 **通讯与输入（4）**
 - [an1ndra Messages（离线短信）](https://github.com/an1ndra/Messages) · [Fossify Keyboard](https://github.com/FossifyOrg/Keyboard) · [Sime 拼音输入法](https://github.com/Ismantic/Sime) · [SimeApp](https://github.com/Ismantic/SimeApp)
