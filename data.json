@@ -4165,6 +4165,31 @@
    "sourcebuild": false
   },
   {
+   "name": "PongoOS",
+   "full": "checkra1n/PongoOS",
+   "owner": "checkra1n",
+   "maintainer": "",
+   "desc": "pongoOS",
+   "intro": "Apple 设备的前引导执行环境：基于 checkra1n，在系统启动前加载自己的模块与 payload，常用来做 boot 链与内核加载的实验；给 iPhone 硬件上运行自定义代码时可以参照。",
+   "feats": [
+    "前引导环境",
+    "checkra1n",
+    "pongoOS 模块",
+    "boot 链"
+   ],
+   "lang": "C",
+   "stars": 2806,
+   "forks": 501,
+   "url": "https://github.com/checkra1n/PongoOS",
+   "fdroid": "",
+   "sub": "XNU 与 iOS 兼容层",
+   "featured": 0,
+   "update": "2025-07-03",
+   "archived": false,
+   "flashable": false,
+   "sourcebuild": false
+  },
+  {
    "name": "android_device_mediatek_mt6877-common",
    "full": "Likhithsai2580/android_device_mediatek_mt6877-common",
    "owner": "Likhithsai2580",
@@ -4730,6 +4755,31 @@
    "sourcebuild": false
   },
   {
+   "name": "KPatch-Next-Module",
+   "full": "KernelSU-Next/KPatch-Next-Module",
+   "owner": "KernelSU-Next",
+   "maintainer": "",
+   "desc": "Standalone implementation of KPM support for Magisk/KernelSU",
+   "intro": "KPatch-Next 的独立模块版：把 KPM 能力打成 Magisk / KernelSU 模块，用自带脚本 patch 内核镜像并加载 KPM 二进制；不想整套换 APatch 时可用它单独获得 KPM。",
+   "feats": [
+    "KPM 模块",
+    "Magisk / KernelSU",
+    "内核 patch",
+    "独立模块"
+   ],
+   "lang": "JavaScript",
+   "stars": 556,
+   "forks": 109,
+   "url": "https://github.com/KernelSU-Next/KPatch-Next-Module",
+   "fdroid": "",
+   "sub": "内核构建与 root 工具",
+   "featured": 0,
+   "update": "2026-03-05",
+   "archived": false,
+   "flashable": false,
+   "sourcebuild": false
+  },
+  {
    "name": "MIO-KITCHEN-SOURCE",
    "full": "ColdWindScholar/MIO-KITCHEN-SOURCE",
    "owner": "ColdWindScholar",
@@ -4986,6 +5036,31 @@
    "sourcebuild": false
   },
   {
+   "name": "lpunpack_and_lpmake",
+   "full": "LonelyFool/lpunpack_and_lpmake",
+   "owner": "LonelyFool",
+   "maintainer": "",
+   "desc": "android super.img tools",
+   "intro": "lpmake / lpunpack 的 AOSP 源码构建版：除了从 super.img 抽分区，还能按分区表把 system / vendor / product 反向打包回 super，改完分区后封包用得上。",
+   "feats": [
+    "lpmake",
+    "lpunpack",
+    "super.img",
+    "反向打包"
+   ],
+   "lang": "C++",
+   "stars": 164,
+   "forks": 95,
+   "url": "https://github.com/LonelyFool/lpunpack_and_lpmake",
+   "fdroid": "",
+   "sub": "镜像解包、打包与签名",
+   "featured": 0,
+   "update": "2023-07-23",
+   "archived": false,
+   "flashable": false,
+   "sourcebuild": false
+  },
+  {
    "name": "XMAPort",
    "full": "NorthStarK-Lvy/XMAPort",
    "owner": "NorthStarK-Lvy",
@@ -5203,6 +5278,56 @@
    "sub": "HyperOS 一键移植脚本",
    "featured": 0,
    "update": "2026-12-08",
+   "archived": false,
+   "flashable": false,
+   "sourcebuild": false
+  },
+  {
+   "name": "Rosemary-Porter",
+   "full": "ArshamEbr/Rosemary-Porter",
+   "owner": "ArshamEbr",
+   "maintainer": "",
+   "desc": "Easily port your MIUI or HyperOS based ROMs on Linux with this fully automated script.",
+   "intro": "Linux 上的一键 MIUI / HyperOS 移植脚本（Pyro-Porter）：解包底包、替换应用与配置再重打包，README 有逐步操作说明；只支持 recovery 包，不支持 fastboot 包。",
+   "feats": [
+    "一键移植",
+    "Linux",
+    "recovery 包",
+    "逐步说明"
+   ],
+   "lang": "Python",
+   "stars": 10,
+   "forks": 2,
+   "url": "https://github.com/ArshamEbr/Rosemary-Porter",
+   "fdroid": "",
+   "sub": "HyperOS 一键移植脚本",
+   "featured": 0,
+   "update": "2025-08-12",
+   "archived": false,
+   "flashable": false,
+   "sourcebuild": false
+  },
+  {
+   "name": "Porting-HyperOS-Marble",
+   "full": "yudharn/Porting-HyperOS-Marble",
+   "owner": "yudharn",
+   "maintainer": "",
+   "desc": "Porting Rom HyperOS 3/4 A16-17 (32-64Bit/64Bit Only) For Poco F5 - Marble",
+   "intro": "POCO F5（marble）的 HyperOS 3/4 移植 GitHub Actions 工作流：填 ROM 链接一键云端跑完打包，产出 OrangeFox 可刷的 zip，目录结构按 xiaomi.eu 组织；作者标注为测试阶段，跨 Android 版本有变砖或功能缺失的风险。",
+   "feats": [
+    "GitHub Actions",
+    "HyperOS 3 / 4",
+    "Android 16–17",
+    "OrangeFox zip"
+   ],
+   "lang": "Shell",
+   "stars": 4,
+   "forks": 6,
+   "url": "https://github.com/yudharn/Porting-HyperOS-Marble",
+   "fdroid": "",
+   "sub": "HyperOS 一键移植脚本",
+   "featured": 0,
+   "update": "2026-12-25",
    "archived": false,
    "flashable": false,
    "sourcebuild": false
