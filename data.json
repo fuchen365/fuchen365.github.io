@@ -19,12 +19,11 @@
    "url": "https://github.com/MDYY1/kernel_xiaomi_mt6877",
    "fdroid": "",
    "sub": "pissarro（天玑920）内核",
-   "featured": 5,
+   "featured": 0,
    "update": "2026-01-24",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false,
-   "pick_name": "MT6877 内核"
+   "sourcebuild": false
   },
   {
    "name": "android_kernel_xiaomi_pissarro_rely",
@@ -46,12 +45,11 @@
    "url": "https://github.com/Rely-xcy/android_kernel_xiaomi_pissarro_rely",
    "fdroid": "",
    "sub": "pissarro（天玑920）内核",
-   "featured": 4,
+   "featured": 0,
    "update": "2026-12-12",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false,
-   "pick_name": "Rely 内核"
+   "sourcebuild": false
   },
   {
    "name": "android_kernel_xiaomi_pissarro-hydrogen",
@@ -2535,11 +2533,12 @@
    "url": "https://github.com/pissarro-development/crDroid-Releases",
    "fdroid": "",
    "sub": "pissarro 类原生 ROM",
-   "featured": 0,
+   "featured": 2,
    "update": "2026-12-08",
    "archived": false,
    "flashable": true,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "pick_name": "crDroid ROM"
   },
   {
    "name": "LineageOS-Releases",
@@ -2561,11 +2560,12 @@
    "url": "https://github.com/pissarro-development/LineageOS-Releases",
    "fdroid": "",
    "sub": "pissarro 类原生 ROM",
-   "featured": 0,
+   "featured": 3,
    "update": "2026-12-08",
    "archived": false,
    "flashable": true,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "pick_name": "LineageOS ROM"
   },
   {
    "name": "aosp_pissarro",
@@ -2636,11 +2636,12 @@
    "url": "https://github.com/pissarro-development/AxionOS-Releases",
    "fdroid": "",
    "sub": "pissarro 类原生 ROM",
-   "featured": 0,
+   "featured": 4,
    "update": "2026-12-08",
    "archived": false,
    "flashable": true,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "pick_name": "AxionOS ROM"
   },
   {
    "name": "PixelOS-Releases",
@@ -2812,12 +2813,11 @@
    "url": "https://github.com/AbzRaider/kernel_xiaomi_pissarro",
    "fdroid": "",
    "sub": "pissarro 自定义内核",
-   "featured": 3,
+   "featured": 0,
    "update": "2024-08-30",
    "archived": false,
    "flashable": false,
-   "sourcebuild": true,
-   "pick_name": "Azrael 内核"
+   "sourcebuild": true
   },
   {
    "name": "android_kernel_xiaomi_pissarro-hydrogen",
@@ -2839,12 +2839,11 @@
    "url": "https://github.com/pissarro-development/android_kernel_xiaomi_pissarro-hydrogen",
    "fdroid": "",
    "sub": "pissarro 自定义内核",
-   "featured": 2,
+   "featured": 0,
    "update": "2026-11-08",
    "archived": false,
    "flashable": false,
-   "sourcebuild": true,
-   "pick_name": "Hydrogen 源码"
+   "sourcebuild": true
   },
   {
    "name": "pissarro_kernel",
@@ -2968,11 +2967,12 @@
    "url": "https://github.com/as6l/pissarro-skyward",
    "fdroid": "",
    "sub": "Recovery 与刷机",
-   "featured": 0,
+   "featured": 5,
    "update": "2026-12-18",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "pick_name": "Skyward 恢复"
   },
   {
    "name": "ofrp-pissarro",
