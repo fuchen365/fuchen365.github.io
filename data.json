@@ -23,7 +23,9 @@
    "update": "2026-01-24",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/MDYY1/kernel_xiaomi_mt6877"
   },
   {
    "name": "android_kernel_xiaomi_pissarro_rely",
@@ -49,7 +51,9 @@
    "update": "2026-12-12",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/Rely-xcy/android_kernel_xiaomi_pissarro_rely"
   },
   {
    "name": "android_kernel_xiaomi_pissarro-hydrogen",
@@ -74,7 +78,9 @@
    "update": "2026-10-31",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/wosnxn123/android_kernel_xiaomi_pissarro-hydrogen"
   },
   {
    "name": "android_kernel_xiaomi_pissarro_stock",
@@ -99,7 +105,9 @@
    "update": "2026-12-14",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/Rely-xcy/android_kernel_xiaomi_pissarro_stock"
   },
   {
    "name": "realme_9pro-plus_narzo50pro-5g-AndroidT-kernel-source",
@@ -124,7 +132,9 @@
    "update": "2023-01-31",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/realme-kernel-opensource/realme_9pro-plus_narzo50pro-5g-AndroidT-kernel-source"
   },
   {
    "name": "realme-mt6877-4.14-to-4.19-changes",
@@ -149,7 +159,9 @@
    "update": "2023-12-16",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/Kartik-91/realme-mt6877-4.14-to-4.19-changes"
   },
   {
    "name": "kernel_realme_mt6877",
@@ -174,7 +186,9 @@
    "update": "2024-04-24",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/AbzRaider/kernel_realme_mt6877"
   },
   {
    "name": "android_kernel_xiaomi_mt6877",
@@ -199,7 +213,9 @@
    "update": "2025-03-23",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/xiaomi-mediatek-devs/android_kernel_xiaomi_mt6877"
   },
   {
    "name": "realme_10pro-plus-AndroidT-kernel-source",
@@ -224,7 +240,9 @@
    "update": "2023-01-31",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/realme-kernel-opensource/realme_10pro-plus-AndroidT-kernel-source"
   },
   {
    "name": "realme_11pro_11pro-plus-AndroidT-kernel-source",
@@ -249,7 +267,9 @@
    "update": "2023-08-14",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/realme-kernel-opensource/realme_11pro_11pro-plus-AndroidT-kernel-source"
   },
   {
    "name": "kernel_xiaomi_mt6877",
@@ -273,7 +293,9 @@
    "update": "2026-12-06",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/rubyx-prjkt/kernel_xiaomi_mt6877"
   },
   {
    "name": "moonwake_kernel_xiaomi_ruby",
@@ -323,7 +345,9 @@
    "update": "2024-01-02",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/Error-106/android_kernel_xiaomi_ruby_exp"
   },
   {
    "name": "android_kernel_OPPO_PEQM00",
@@ -348,7 +372,9 @@
    "update": "2025-06-23",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/dabao1955/android_kernel_OPPO_PEQM00"
   },
   {
    "name": "android_kernel_samsung_a34x",
@@ -365,7 +391,7 @@
     "GKI"
    ],
    "lang": "C",
-   "stars": 18,
+   "stars": 19,
    "forks": 14,
    "url": "https://github.com/Fede2782/android_kernel_samsung_a34x",
    "fdroid": "",
@@ -390,7 +416,7 @@
     "Android 17"
    ],
    "lang": "C",
-   "stars": 4,
+   "stars": 5,
    "forks": 5,
    "url": "https://github.com/RubyxLabs/android_kernel_xiaomi_mt6877",
    "fdroid": "",
@@ -399,7 +425,9 @@
    "update": "2026-12-22",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/RubyxLabs/android_kernel_xiaomi_mt6877"
   },
   {
    "name": "android_device_realme_RMX3771",
@@ -424,7 +452,9 @@
    "update": "2026-10-06",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/Likhithsai2580/android_device_realme_RMX3771"
   },
   {
    "name": "peqm00-gki66-kernel",
@@ -441,7 +471,7 @@
     "MT6877"
    ],
    "lang": "—",
-   "stars": 2,
+   "stars": 3,
    "forks": 0,
    "url": "https://github.com/wdsj2066/peqm00-gki66-kernel",
    "fdroid": "",
@@ -450,7 +480,9 @@
    "update": "2026-12-22",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/wdsj2066/peqm00-gki66-kernel"
   },
   {
    "name": "susfs-rmx3771-mt6877",
@@ -467,7 +499,7 @@
     "CRC 处理"
    ],
    "lang": "Shell",
-   "stars": 1,
+   "stars": 2,
    "forks": 0,
    "url": "https://github.com/Likhithsai2580/susfs-rmx3771-mt6877",
    "fdroid": "",
@@ -476,7 +508,9 @@
    "update": "2026-10-19",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/Likhithsai2580/susfs-rmx3771-mt6877"
   },
   {
    "name": "kernel_daria_zahedan",
@@ -493,7 +527,7 @@
     "AnyKernel3"
    ],
    "lang": "Shell",
-   "stars": 0,
+   "stars": 1,
    "forks": 0,
    "url": "https://github.com/blue-boy-questions/kernel_daria_zahedan",
    "fdroid": "",
@@ -519,7 +553,7 @@
     "Droidspaces"
    ],
    "lang": "C",
-   "stars": 0,
+   "stars": 1,
    "forks": 0,
    "url": "https://github.com/criollojoel10/ruby-gki",
    "fdroid": "",
@@ -528,7 +562,9 @@
    "update": "2026-10-22",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/criollojoel10/ruby-gki"
   },
   {
    "name": "Tsukuyomi-Kernel",
@@ -545,7 +581,7 @@
     "省电"
    ],
    "lang": "C",
-   "stars": 0,
+   "stars": 1,
    "forks": 0,
    "url": "https://github.com/Shade1994/Tsukuyomi-Kernel",
    "fdroid": "",
@@ -554,7 +590,9 @@
    "update": "2026-12-08",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/Shade1994/Tsukuyomi-Kernel"
   },
   {
    "name": "Xiaomi_Kernel_OpenSource",
@@ -570,7 +608,7 @@
     "MTK / 高通"
    ],
    "lang": "—",
-   "stars": 10031,
+   "stars": 10032,
    "forks": 4216,
    "url": "https://github.com/MiCode/Xiaomi_Kernel_OpenSource",
    "fdroid": "",
@@ -579,7 +617,9 @@
    "update": "2026-12-22",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/MiCode/Xiaomi_Kernel_OpenSource"
   },
   {
    "name": "android_kernel_volla_mt6877",
@@ -596,7 +636,7 @@
     "MT6877TT"
    ],
    "lang": "C",
-   "stars": 4,
+   "stars": 5,
    "forks": 2,
    "url": "https://github.com/HelloVolla/android_kernel_volla_mt6877",
    "fdroid": "",
@@ -605,7 +645,9 @@
    "update": "2026-08-04",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/HelloVolla/android_kernel_volla_mt6877"
   },
   {
    "name": "android_kernel_oneplus_mt6877",
@@ -630,7 +672,9 @@
    "update": "2025-03-18",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/OnePlusOSS/android_kernel_oneplus_mt6877"
   },
   {
    "name": "android_kernel_oppo_mt6877",
@@ -646,7 +690,7 @@
     "Reno7 SE 5G"
    ],
    "lang": "C",
-   "stars": 12,
+   "stars": 13,
    "forks": 15,
    "url": "https://github.com/oppo-source/android_kernel_oppo_mt6877",
    "fdroid": "",
@@ -655,7 +699,9 @@
    "update": "2026-07-22",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/oppo-source/android_kernel_oppo_mt6877"
   },
   {
    "name": "android_kernel_xinran_oppo_mt6877",
@@ -671,7 +717,7 @@
     "可独立构建"
    ],
    "lang": "C",
-   "stars": 0,
+   "stars": 1,
    "forks": 1,
    "url": "https://github.com/Winkmoon/android_kernel_xinran_oppo_mt6877",
    "fdroid": "",
@@ -680,7 +726,9 @@
    "update": "2026-10-13",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/Winkmoon/android_kernel_xinran_oppo_mt6877"
   },
   {
    "name": "bl8000-linux-kernel",
@@ -696,7 +744,7 @@
     "WIP"
    ],
    "lang": "C",
-   "stars": 0,
+   "stars": 1,
    "forks": 0,
    "url": "https://github.com/TheThomasAmdreson/bl8000-linux-kernel",
    "fdroid": "",
@@ -705,7 +753,9 @@
    "update": "2026-12-17",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/TheThomasAmdreson/bl8000-linux-kernel"
   },
   {
    "name": "kernel_devicetree",
@@ -721,7 +771,7 @@
     "按机型分支"
    ],
    "lang": "—",
-   "stars": 141,
+   "stars": 142,
    "forks": 63,
    "url": "https://github.com/MiCode/kernel_devicetree",
    "fdroid": "",
@@ -730,7 +780,9 @@
    "update": "2026-12-15",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/MiCode/kernel_devicetree"
   },
   {
    "name": "android_device_xiaomi_pissarro",
@@ -755,7 +807,9 @@
    "update": "2023-10-06",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/xyzuniverse/android_device_xiaomi_pissarro"
   },
   {
    "name": "TWRP_RMX3392_device_tree",
@@ -798,7 +852,7 @@
     "vendor_boot recovery"
    ],
    "lang": "Makefile",
-   "stars": 0,
+   "stars": 1,
    "forks": 0,
    "url": "https://github.com/blue-boy-questions/orangefox_device_volla_algiz",
    "fdroid": "",
@@ -833,7 +887,9 @@
    "update": "2026-04-18",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/LosSantosPro/android_device_rainx_theloop"
   },
   {
    "name": "android_device_mediatek_mt6877-common",
@@ -849,7 +905,7 @@
     "BoardConfig / fstab"
    ],
    "lang": "Makefile",
-   "stars": 1,
+   "stars": 2,
    "forks": 0,
    "url": "https://github.com/Likhithsai2580/android_device_mediatek_mt6877-common",
    "fdroid": "",
@@ -858,7 +914,9 @@
    "update": "2026-10-06",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/Likhithsai2580/android_device_mediatek_mt6877-common"
   },
   {
    "name": "orangefox_device_lava_LXX505",
@@ -875,7 +933,7 @@
     "recovery-in-boot"
    ],
    "lang": "C",
-   "stars": 0,
+   "stars": 1,
    "forks": 0,
    "url": "https://github.com/Ray-Senpai07/orangefox_device_lava_LXX505",
    "fdroid": "",
@@ -901,7 +959,7 @@
     "4.14.186"
    ],
    "lang": "Shell",
-   "stars": 0,
+   "stars": 1,
    "forks": 0,
    "url": "https://github.com/ShazuxD/redmi_pissarro_dump",
    "fdroid": "",
@@ -910,7 +968,9 @@
    "update": "2026-12-23",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/ShazuxD/redmi_pissarro_dump"
   },
   {
    "name": "redmi_ruby_dump",
@@ -936,7 +996,9 @@
    "update": "2023-11-27",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/DeltaDumps/redmi_ruby_dump"
   },
   {
    "name": "pissarro-kernel",
@@ -962,7 +1024,9 @@
    "update": "2026-11-29",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/Ac1d1x/pissarro-kernel"
   },
   {
    "name": "ruby-linux-mainline",
@@ -979,7 +1043,7 @@
     "bring-up"
    ],
    "lang": "Shell",
-   "stars": 3,
+   "stars": 4,
    "forks": 1,
    "url": "https://github.com/lky005/ruby-linux-mainline",
    "fdroid": "",
@@ -1014,7 +1078,9 @@
    "update": "2026-04-25",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/LosSantosPro/arm-trusted-firmware-mt6877"
   },
   {
    "name": "mtkclient",
@@ -1031,7 +1097,7 @@
     "V6 协议"
    ],
    "lang": "Python",
-   "stars": 1776,
+   "stars": 1778,
    "forks": 378,
    "url": "https://github.com/bkerler/mtkclient",
    "fdroid": "",
@@ -1058,8 +1124,8 @@
     "CLI + TUI"
    ],
    "lang": "Rust",
-   "stars": 576,
-   "forks": 126,
+   "stars": 577,
+   "forks": 127,
    "url": "https://github.com/shomykohai/penumbra",
    "fdroid": "",
    "sub": "MTK 刷写、解锁与救砖",
@@ -1083,7 +1149,7 @@
     "Android 11–14"
    ],
    "lang": "Python",
-   "stars": 190,
+   "stars": 191,
    "forks": 48,
    "url": "https://github.com/Shocked-Cat/oppo-mtk-fastboot-unlock",
    "fdroid": "",
@@ -1092,7 +1158,9 @@
    "update": "2026-12-20",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/Shocked-Cat/oppo-mtk-fastboot-unlock"
   },
   {
    "name": "xiaomi-hyperos-bootloader-unlock",
@@ -1109,7 +1177,7 @@
     "兼容性对照"
    ],
    "lang": "Python",
-   "stars": 109,
+   "stars": 110,
    "forks": 16,
    "url": "https://github.com/Jz8Root/xiaomi-hyperos-bootloader-unlock",
    "fdroid": "",
@@ -1134,7 +1202,7 @@
     "payload 集合"
    ],
    "lang": "C",
-   "stars": 76,
+   "stars": 77,
    "forks": 22,
    "url": "https://github.com/shomykohai/mtk-payloads",
    "fdroid": "",
@@ -1143,7 +1211,9 @@
    "update": "2026-12-07",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/shomykohai/mtk-payloads"
   },
   {
    "name": "umbrage",
@@ -1160,7 +1230,7 @@
     "模板仓库"
    ],
    "lang": "QML",
-   "stars": 75,
+   "stars": 76,
    "forks": 9,
    "url": "https://github.com/progzone122/umbrage",
    "fdroid": "",
@@ -1194,7 +1264,9 @@
    "update": "2021-12-27",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/mfdl/MTKAuthBypassQT"
   },
   {
    "name": "Package_Qualcomm_EDL",
@@ -1223,7 +1295,8 @@
    "sourcebuild": false,
    "host": "gitee",
    "owner_url": "https://gitee.com/geekflashtool",
-   "rel_url": "https://gitee.com/geekflashtool/package_qualcomm_edl/releases"
+   "rel_url": "https://gitee.com/geekflashtool/package_qualcomm_edl",
+   "no_release": true
   },
   {
    "name": "Package_MTK_EDL",
@@ -1252,7 +1325,8 @@
    "sourcebuild": false,
    "host": "gitee",
    "owner_url": "https://gitee.com/geekflashtool",
-   "rel_url": "https://gitee.com/geekflashtool/package_mtk_edl/releases"
+   "rel_url": "https://gitee.com/geekflashtool/package_mtk_edl",
+   "no_release": true
   },
   {
    "name": "Package_SPRD_U2S",
@@ -1281,7 +1355,8 @@
    "sourcebuild": false,
    "host": "gitee",
    "owner_url": "https://gitee.com/geekflashtool",
-   "rel_url": "https://gitee.com/geekflashtool/package_sprd_u2s/releases"
+   "rel_url": "https://gitee.com/geekflashtool/package_sprd_u2s",
+   "no_release": true
   },
   {
    "name": "GeekFlashCore",
@@ -1311,7 +1386,8 @@
    "sourcebuild": false,
    "host": "gitee",
    "owner_url": "https://gitee.com/geekflashtool",
-   "rel_url": "https://gitee.com/geekflashtool/GeekFlashCore/releases"
+   "rel_url": "https://gitee.com/geekflashtool/GeekFlashCore",
+   "no_release": true
   },
   {
    "name": "OplusDigestUtils",
@@ -1340,7 +1416,8 @@
    "sourcebuild": false,
    "host": "gitee",
    "owner_url": "https://gitee.com/geekflashtool",
-   "rel_url": "https://gitee.com/geekflashtool/OplusDigestUtils/releases"
+   "rel_url": "https://gitee.com/geekflashtool/OplusDigestUtils",
+   "no_release": true
   },
   {
    "name": "QualcommImageUtils",
@@ -1369,7 +1446,8 @@
    "sourcebuild": false,
    "host": "gitee",
    "owner_url": "https://gitee.com/geekflashtool",
-   "rel_url": "https://gitee.com/geekflashtool/QualcommImageUtils/releases"
+   "rel_url": "https://gitee.com/geekflashtool/QualcommImageUtils",
+   "no_release": true
   },
   {
    "name": "MtkPt",
@@ -1397,7 +1475,8 @@
    "sourcebuild": false,
    "host": "gitee",
    "owner_url": "https://gitee.com/geekflashtool",
-   "rel_url": "https://gitee.com/geekflashtool/mtk-pt/releases"
+   "rel_url": "https://gitee.com/geekflashtool/mtk-pt",
+   "no_release": true
   },
   {
    "name": "Baseband-guard",
@@ -1414,7 +1493,7 @@
     "GPL-2.0"
    ],
    "lang": "C",
-   "stars": 307,
+   "stars": 309,
    "forks": 109,
    "url": "https://github.com/vc-teahouse/Baseband-guard",
    "fdroid": "",
@@ -1440,8 +1519,8 @@
     "预构建内核"
    ],
    "lang": "—",
-   "stars": 1849,
-   "forks": 6453,
+   "stars": 1850,
+   "forks": 6454,
    "url": "https://github.com/WildKernels/GKI_KernelSU_SUSFS",
    "fdroid": "",
    "sub": "内核构建与 root 工具",
@@ -1466,7 +1545,7 @@
     "root 兼容"
    ],
    "lang": "Shell",
-   "stars": 1498,
+   "stars": 1499,
    "forks": 1820,
    "url": "https://github.com/osm0sis/AnyKernel3",
    "fdroid": "",
@@ -1475,7 +1554,9 @@
    "update": "2026-10-27",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/osm0sis/AnyKernel3"
   },
   {
    "name": "anykernel3",
@@ -1492,7 +1573,7 @@
     "Shell"
    ],
    "lang": "Shell",
-   "stars": 1,
+   "stars": 2,
    "forks": 0,
    "url": "https://github.com/pissarro-development/anykernel3",
    "fdroid": "",
@@ -1501,7 +1582,9 @@
    "update": "2026-10-24",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/pissarro-development/anykernel3"
   },
   {
    "name": "scripts",
@@ -1517,7 +1600,7 @@
     "ROM / 内核构建"
    ],
    "lang": "Shell",
-   "stars": 660,
+   "stars": 661,
    "forks": 494,
    "url": "https://github.com/akhilnarang/scripts",
    "fdroid": "",
@@ -1526,7 +1609,9 @@
    "update": "2026-12-20",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/akhilnarang/scripts"
   },
   {
    "name": "susfs4ksu-for-lkm",
@@ -1543,7 +1628,7 @@
     "GKI / CFI"
    ],
    "lang": "C",
-   "stars": 569,
+   "stars": 570,
    "forks": 79,
    "url": "https://github.com/inforcqb/susfs4ksu-for-lkm",
    "fdroid": "",
@@ -1619,7 +1704,7 @@
     "内核打补丁"
    ],
    "lang": "C",
-   "stars": 186,
+   "stars": 187,
    "forks": 46,
    "url": "https://github.com/KernelSU-Next/KPatch-Next",
    "fdroid": "",
@@ -1670,7 +1755,7 @@
     "C"
    ],
    "lang": "C",
-   "stars": 28569,
+   "stars": 28570,
    "forks": 2791,
    "url": "https://github.com/meta/zstd",
    "fdroid": "",
@@ -1696,7 +1781,7 @@
     "sha256 校验"
    ],
    "lang": "Go",
-   "stars": 3698,
+   "stars": 3699,
    "forks": 302,
    "url": "https://github.com/ssut/payload-dumper-go",
    "fdroid": "",
@@ -1731,7 +1816,9 @@
    "update": "2025-04-18",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/vm03/payload_dumper"
   },
   {
    "name": "Android-Image-Kitchen",
@@ -1756,7 +1843,9 @@
    "update": "2023-04-04",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/osm0sis/Android-Image-Kitchen"
   },
   {
    "name": "avbroot",
@@ -1772,7 +1861,7 @@
     "镜像子命令"
    ],
    "lang": "Rust",
-   "stars": 1016,
+   "stars": 1017,
    "forks": 85,
    "url": "https://github.com/chenxiaolong/avbroot",
    "fdroid": "",
@@ -1807,7 +1896,9 @@
    "update": "2025-12-26",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/xpirt/sdat2img"
   },
   {
    "name": "MIO-KITCHEN-SOURCE",
@@ -1848,7 +1939,7 @@
     "分区整理"
    ],
    "lang": "Shell",
-   "stars": 255,
+   "stars": 256,
    "forks": 130,
    "url": "https://github.com/DumprX/DumprX",
    "fdroid": "",
@@ -1857,7 +1948,9 @@
    "update": "2026-12-07",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/DumprX/DumprX"
   },
   {
    "name": "lpunpack",
@@ -1883,7 +1976,9 @@
    "update": "2025-03-02",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/unix3dgforce/lpunpack"
   },
   {
    "name": "erofs-tools",
@@ -1900,7 +1995,7 @@
     "system_ext"
    ],
    "lang": "C++",
-   "stars": 192,
+   "stars": 193,
    "forks": 52,
    "url": "https://github.com/sekaiacg/erofs-tools",
    "fdroid": "",
@@ -1934,7 +2029,9 @@
    "update": "2023-07-23",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/LonelyFool/lpunpack_and_lpmake"
   },
   {
    "name": "DNA-Android",
@@ -1977,7 +2074,7 @@
    ],
    "lang": "Python",
    "stars": 45,
-   "forks": 43,
+   "forks": 44,
    "url": "https://github.com/NorthStarK-Lvy/XMAPort",
    "fdroid": "",
    "sub": "HyperOS 一键移植脚本",
@@ -2009,7 +2106,9 @@
    "update": "2023-09-30",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/ljc-fight/miui_port"
   },
   {
    "name": "hyperos_port",
@@ -2034,7 +2133,9 @@
    "update": "2024-12-16",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/toraidl/hyperos_port"
   },
   {
    "name": "OnePlus15-Port-Script",
@@ -2050,7 +2151,7 @@
     "按模块拆分"
    ],
    "lang": "Shell",
-   "stars": 18,
+   "stars": 19,
    "forks": 9,
    "url": "https://github.com/yangFenTuoZi/OnePlus15-Port-Script",
    "fdroid": "",
@@ -2059,7 +2160,9 @@
    "update": "2026-08-30",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/yangFenTuoZi/OnePlus15-Port-Script"
   },
   {
    "name": "hyperos_port_tiny",
@@ -2099,7 +2202,7 @@
     "反复出包"
    ],
    "lang": "Shell",
-   "stars": 13,
+   "stars": 14,
    "forks": 12,
    "url": "https://github.com/imHawthorne/Build_local_HyperOS",
    "fdroid": "",
@@ -2108,7 +2211,9 @@
    "update": "2026-12-08",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/imHawthorne/Build_local_HyperOS"
   },
   {
    "name": "Rosemary-Porter",
@@ -2133,7 +2238,9 @@
    "update": "2025-08-12",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/ArshamEbr/Rosemary-Porter"
   },
   {
    "name": "hyperos4-houji-port-builder",
@@ -2158,7 +2265,9 @@
    "update": "2026-08-21",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/SonyDew/hyperos4-houji-port-builder"
   },
   {
    "name": "Porting-HyperOS-Marble",
@@ -2174,7 +2283,7 @@
     "OrangeFox zip"
    ],
    "lang": "Shell",
-   "stars": 4,
+   "stars": 5,
    "forks": 6,
    "url": "https://github.com/yudharn/Porting-HyperOS-Marble",
    "fdroid": "",
@@ -2183,7 +2292,9 @@
    "update": "2026-12-25",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/yudharn/Porting-HyperOS-Marble"
   },
   {
    "name": "HyperOS-Auto-Port-Plugin",
@@ -2232,7 +2343,9 @@
    "update": "2025-11-13",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/wuabai/hyperos_port"
   },
   {
    "name": "HyperOS-Port-Python",
@@ -2273,7 +2386,7 @@
     "构建配方"
    ],
    "lang": "C",
-   "stars": 10,
+   "stars": 11,
    "forks": 5,
    "url": "https://github.com/lky005/ruby-ios-bringup",
    "fdroid": "",
@@ -2282,7 +2395,9 @@
    "update": "2026-11-29",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/lky005/ruby-ios-bringup"
   },
   {
    "name": "hackios-ruby",
@@ -2307,7 +2422,9 @@
    "update": "2026-12-01",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/SergShast2010/hackios-ruby"
   },
   {
    "name": "IOS-for-Merlinx",
@@ -2324,7 +2441,7 @@
     "启动文档"
    ],
    "lang": "C",
-   "stars": 6,
+   "stars": 7,
    "forks": 4,
    "url": "https://github.com/Yousef13710/IOS-for-Merlinx",
    "fdroid": "",
@@ -2333,7 +2450,9 @@
    "update": "2026-11-19",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/Yousef13710/IOS-for-Merlinx"
   },
   {
    "name": "touchHLE",
@@ -2350,7 +2469,7 @@
     "无需固件"
    ],
    "lang": "Rust",
-   "stars": 4150,
+   "stars": 4152,
    "forks": 495,
    "url": "https://github.com/touchHLE/touchHLE",
    "fdroid": "",
@@ -2374,8 +2493,8 @@
     "跨平台"
    ],
    "lang": "C",
-   "stars": 3230,
-   "forks": 600,
+   "stars": 3231,
+   "forks": 599,
    "url": "https://github.com/oosexgang/hakios-xnu-kernel",
    "fdroid": "",
    "sub": "XNU 与 iOS 兼容层",
@@ -2383,7 +2502,9 @@
    "update": "2026-12-23",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/oosexgang/hakios-xnu-kernel"
   },
   {
    "name": "PongoOS",
@@ -2433,7 +2554,9 @@
    "update": "2017-10-05",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/darwin-on-arm/xnu"
   },
   {
    "name": "hackios-redmi-k90-annibale",
@@ -2450,7 +2573,7 @@
     "安装说明"
    ],
    "lang": "Python",
-   "stars": 378,
+   "stars": 379,
    "forks": 39,
    "url": "https://github.com/iola1999/hackios-redmi-k90-annibale",
    "fdroid": "",
@@ -2476,7 +2599,7 @@
     "自备 IPSW"
    ],
    "lang": "C",
-   "stars": 183,
+   "stars": 184,
    "forks": 11,
    "url": "https://github.com/dipa-studio/ioswine",
    "fdroid": "",
@@ -2509,7 +2632,9 @@
    "update": "2024-02-02",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/SteveZMTstudios/mtk-garbage-porttool"
   }
  ],
  "roms": [
@@ -2716,7 +2841,9 @@
    "update": "2024-07-20",
    "archived": true,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/pissarro-dev/device_xiaomi_pissarro"
   },
   {
    "name": "vendor_xiaomi_pissarro",
@@ -2740,7 +2867,9 @@
    "update": "2024-07-10",
    "archived": true,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/pissarro-dev/vendor_xiaomi_pissarro"
   },
   {
    "name": "vendor_xiaomi_miuicamera-pissarro",
@@ -2765,7 +2894,9 @@
    "update": "2024-03-19",
    "archived": true,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/pissarro-dev/vendor_xiaomi_miuicamera-pissarro"
   },
   {
    "name": "HydrogenKernel-Releases",
@@ -2843,7 +2974,9 @@
    "update": "2026-11-08",
    "archived": false,
    "flashable": false,
-   "sourcebuild": true
+   "sourcebuild": true,
+   "no_release": true,
+   "rel_url": "https://github.com/pissarro-development/android_kernel_xiaomi_pissarro-hydrogen"
   },
   {
    "name": "pissarro_kernel",
@@ -2868,7 +3001,9 @@
    "update": "2026-08-03",
    "archived": false,
    "flashable": false,
-   "sourcebuild": true
+   "sourcebuild": true,
+   "no_release": true,
+   "rel_url": "https://github.com/sujithmax/pissarro_kernel"
   },
   {
    "name": "kernel_xiaomi_mt6877",
@@ -2893,7 +3028,9 @@
    "update": "2025-07-02",
    "archived": true,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/pissarro-dev/kernel_xiaomi_mt6877"
   },
   {
    "name": "recovery_device_xiaomi_pissarro",
@@ -2919,7 +3056,9 @@
    "update": "2022-02-02",
    "archived": false,
    "flashable": false,
-   "sourcebuild": true
+   "sourcebuild": true,
+   "no_release": true,
+   "rel_url": "https://github.com/pjgowtham/recovery_device_xiaomi_pissarro"
   },
   {
    "name": "recovery_xiaomi_pissarro",
@@ -3069,7 +3208,7 @@
    ],
    "lang": "Rust",
    "stars": 785,
-   "forks": 337,
+   "forks": 338,
    "url": "https://github.com/kirklin/skyward",
    "fdroid": "",
    "sub": "Recovery 与刷机",
@@ -3104,7 +3243,9 @@
    "update": "2026-12-25",
    "archived": false,
    "flashable": false,
-   "sourcebuild": true
+   "sourcebuild": true,
+   "no_release": true,
+   "rel_url": "https://github.com/AviumUI/android_manifests"
   },
   {
    "name": "uwuAOSP",
@@ -3131,7 +3272,9 @@
    "update": "2026-12-24",
    "archived": false,
    "flashable": false,
-   "sourcebuild": true
+   "sourcebuild": true,
+   "no_release": true,
+   "rel_url": "https://github.com/uwuAOSP/platform_manifests"
   },
   {
    "name": "kernel_xiaomi_mt6893",
@@ -3157,7 +3300,9 @@
    "update": "2026-07-05",
    "archived": false,
    "flashable": false,
-   "sourcebuild": true
+   "sourcebuild": true,
+   "no_release": true,
+   "rel_url": "https://github.com/xiaomi-mt6893-dev/kernel_xiaomi_mt6893"
   },
   {
    "name": "redmi-note-11-pro-postmarketos-server",
@@ -3183,7 +3328,9 @@
    "update": "2026-09-29",
    "archived": false,
    "flashable": false,
-   "sourcebuild": true
+   "sourcebuild": true,
+   "no_release": true,
+   "rel_url": "https://github.com/Nxages/redmi-note-11-pro-postmarketos-server"
   },
   {
    "name": "ArkOS",
@@ -3209,7 +3356,9 @@
    "update": "2026-10-06",
    "archived": false,
    "flashable": false,
-   "sourcebuild": true
+   "sourcebuild": true,
+   "no_release": true,
+   "rel_url": "https://github.com/ArkUI-Project/ArkOS"
   },
   {
    "name": "projectmaxos",
@@ -3234,7 +3383,9 @@
    "update": "2026-11-01",
    "archived": false,
    "flashable": false,
-   "sourcebuild": true
+   "sourcebuild": true,
+   "no_release": true,
+   "rel_url": "https://github.com/sujithmax/projectmaxos"
   }
  ],
  "apps": [
@@ -3389,10 +3540,10 @@
     "root/Shizuku"
    ],
    "lang": "Java",
-   "stars": 10061,
+   "stars": 10062,
    "forks": 553,
    "url": "https://github.com/MuntashirAkon/AppManager",
-   "fdroid": "https://f-droid.org/packages/io.github.muntashirakon.AppManager",
+   "fdroid": "https://f-droid.org/packages/io.github.muntashirakon.AppManager/",
    "sub": "应用管理与分析",
    "featured": 0,
    "update": "2026-11-03",
@@ -3415,7 +3566,7 @@
     "隐私审计"
    ],
    "lang": "Kotlin",
-   "stars": 7445,
+   "stars": 7446,
    "forks": 447,
    "url": "https://github.com/LibChecker/LibChecker",
    "fdroid": "https://f-droid.org/packages/com.absinthe.libchecker/",
@@ -3467,7 +3618,7 @@
     "社区续作"
    ],
    "lang": "Kotlin",
-   "stars": 8220,
+   "stars": 8222,
    "forks": 312,
    "url": "https://github.com/wxxsfxyzm/InstallerX-Revived",
    "fdroid": "",
@@ -3493,7 +3644,7 @@
     "免商店"
    ],
    "lang": "Dart",
-   "stars": 1983,
+   "stars": 1984,
    "forks": 56,
    "url": "https://github.com/bikram-agarwal/ObtainX",
    "fdroid": "https://f-droid.org/packages/dev.bikram.obtainx/",
@@ -3551,7 +3702,7 @@
    "fdroid": "https://f-droid.org/packages/fr.hellpc.mirror/",
    "sub": "备份与同步",
    "featured": 0,
-   "update": "2026-12-08",
+   "update": "2026-12-13",
    "archived": false,
    "flashable": false,
    "sourcebuild": false
@@ -3604,7 +3755,7 @@
    "fdroid": "https://f-droid.org/packages/com.cryptosafe.app/",
    "sub": "加密与隐写",
    "featured": 0,
-   "update": "2026-08-11",
+   "update": "2026-08-13",
    "archived": false,
    "flashable": false,
    "sourcebuild": false
@@ -3763,7 +3914,7 @@
    "fdroid": "https://f-droid.org/packages/io.github.jd1378.otphelper/",
    "sub": "通讯与短信",
    "featured": 0,
-   "update": "2026-11-01",
+   "update": "2026-11-04",
    "archived": false,
    "flashable": false,
    "sourcebuild": false
@@ -3904,7 +4055,6 @@
    "desc": "基于Etar日历的开源项目，并添加轮班排班、农历显示、生理期、限行订阅、日期跳转、日期推算等本土化功能",
    "intro": "基于 Etar 日历改造的 GKUI 日历，加入轮班排班、农历显示、生理期、限行订阅、日期跳转和推算等本土化功能。",
    "feats": [
-    "F-Droid",
     "GKUI 移植",
     "日历",
     "农历",
@@ -3915,7 +4065,7 @@
    "stars": 15,
    "forks": 1,
    "url": "https://github.com/gx-bangsong/GKUICalendar",
-   "fdroid": "https://f-droid.org/packages/ws.xsoh.etar/",
+   "fdroid": "",
    "sub": "日历",
    "featured": 0,
    "update": "2026-12-25",
@@ -3964,7 +4114,7 @@
     "现代重写"
    ],
    "lang": "Kotlin",
-   "stars": 166,
+   "stars": 167,
    "forks": 6,
    "url": "https://github.com/Mangi-11/SmartisanClock-Revived",
    "fdroid": "",
@@ -4015,7 +4165,7 @@
     "Jetpack Compose"
    ],
    "lang": "Kotlin",
-   "stars": 318,
+   "stars": 319,
    "forks": 16,
    "url": "https://github.com/Mangi-11/SmartisanWeather-Revived",
    "fdroid": "",
@@ -4118,66 +4268,13 @@
     "离线可用"
    ],
    "lang": "Kotlin",
-   "stars": 4077,
-   "forks": 369,
+   "stars": 4078,
+   "forks": 370,
    "url": "https://github.com/FossifyOrg/Gallery",
    "fdroid": "",
    "sub": "图库与相册",
    "featured": 0,
    "update": "2026-12-25",
-   "archived": false,
-   "flashable": false,
-   "sourcebuild": false
-  },
-  {
-   "name": "ReFra",
-   "full": "IacobIonut01/ReFra",
-   "owner": "IacobIonut01",
-   "maintainer": "",
-   "desc": "Media Gallery app for Android made with Jetpack Compose",
-   "intro": "用 Jetpack Compose 编写的现代 Android 图库，目标是做\"大家想要的图库\"，纯 FOSS 开源，无追踪。",
-   "feats": [
-    "F-Droid",
-    "图库相册",
-    "Jetpack Compose",
-    "FOSS 开源",
-    "无追踪"
-   ],
-   "lang": "Kotlin",
-   "stars": 3188,
-   "forks": 225,
-   "url": "https://github.com/IacobIonut01/ReFra",
-   "fdroid": "https://f-droid.org/packages/com.dot.gallery/",
-   "sub": "图库与相册",
-   "featured": 0,
-   "update": "2026-12-24",
-   "archived": false,
-   "flashable": false,
-   "sourcebuild": false
-  },
-  {
-   "name": "Modern-Apps",
-   "full": "vayun-mathur/Modern-Apps",
-   "owner": "vayun-mathur",
-   "maintainer": "",
-   "desc": "A full mobile ecosystem",
-   "intro": "MA Photos：Modern Apps 开源套件里的相册应用，Material You 风格的图库。可调网格浏览，自带非破坏性编辑器（曲线 / HSL / 色阶 / 修图 / 液化 / 图层），以图搜图、按人物归类、文字搜图全部端侧完成，还有地图浏览、指纹加密私密相册和桌面小组件，F-Droid 可直接安装。同套件还有 MA 系列的邮件、音乐、地图等应用。",
-   "feats": [
-    "F-Droid",
-    "图库推荐",
-    "Material You",
-    "端侧 AI 搜图",
-    "完整编辑器",
-    "私密相册"
-   ],
-   "lang": "Kotlin",
-   "stars": 980,
-   "forks": 63,
-   "url": "https://github.com/vayun-mathur/Modern-Apps",
-   "fdroid": "https://f-droid.org/packages/com.vayunmathur.appstore/",
-   "sub": "图库与相册",
-   "featured": 0,
-   "update": "2026-12-24",
    "archived": false,
    "flashable": false,
    "sourcebuild": false
@@ -4204,6 +4301,59 @@
    "sub": "图库与相册",
    "featured": 0,
    "update": "2026-12-10",
+   "archived": false,
+   "flashable": false,
+   "sourcebuild": false
+  },
+  {
+   "name": "ReFra",
+   "full": "IacobIonut01/ReFra",
+   "owner": "IacobIonut01",
+   "maintainer": "",
+   "desc": "Media Gallery app for Android made with Jetpack Compose",
+   "intro": "用 Jetpack Compose 编写的现代 Android 图库，目标是做\"大家想要的图库\"，纯 FOSS 开源，无追踪。",
+   "feats": [
+    "F-Droid",
+    "图库相册",
+    "Jetpack Compose",
+    "FOSS 开源",
+    "无追踪"
+   ],
+   "lang": "Kotlin",
+   "stars": 3188,
+   "forks": 224,
+   "url": "https://github.com/IacobIonut01/ReFra",
+   "fdroid": "https://f-droid.org/packages/com.dot.gallery/",
+   "sub": "照片整理与智能相册",
+   "featured": 0,
+   "update": "2026-12-24",
+   "archived": false,
+   "flashable": false,
+   "sourcebuild": false
+  },
+  {
+   "name": "Modern-Apps",
+   "full": "vayun-mathur/Modern-Apps",
+   "owner": "vayun-mathur",
+   "maintainer": "",
+   "desc": "A full mobile ecosystem",
+   "intro": "MA Photos：Modern Apps 开源套件里的相册应用，Material You 风格的图库。可调网格浏览，自带非破坏性编辑器（曲线 / HSL / 色阶 / 修图 / 液化 / 图层），以图搜图、按人物归类、文字搜图全部端侧完成，还有地图浏览、指纹加密私密相册和桌面小组件，F-Droid 可直接安装。同套件还有 MA 系列的邮件、音乐、地图等应用。",
+   "feats": [
+    "F-Droid",
+    "图库推荐",
+    "Material You",
+    "端侧 AI 搜图",
+    "完整编辑器",
+    "私密相册"
+   ],
+   "lang": "Kotlin",
+   "stars": 980,
+   "forks": 63,
+   "url": "https://github.com/vayun-mathur/Modern-Apps",
+   "fdroid": "https://f-droid.org/packages/com.vayunmathur.photos/",
+   "sub": "照片整理与智能相册",
+   "featured": 0,
+   "update": "2026-12-25",
    "archived": false,
    "flashable": false,
    "sourcebuild": false
@@ -4259,7 +4409,9 @@
    "update": "2026-12-21",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/littleseven/polang"
   },
   {
    "name": "MonsterMusic",
@@ -4303,7 +4455,7 @@
     "开源重写"
    ],
    "lang": "Kotlin",
-   "stars": 479,
+   "stars": 480,
    "forks": 25,
    "url": "https://github.com/Mangi-11/SmartisanMusic-Revived",
    "fdroid": "",
@@ -4357,7 +4509,7 @@
     "可选在线"
    ],
    "lang": "Kotlin",
-   "stars": 20,
+   "stars": 22,
    "forks": 0,
    "url": "https://github.com/ODDSTEP/SmartisanMusic-Revived",
    "fdroid": "",
@@ -4416,7 +4568,7 @@
    "fdroid": "https://f-droid.org/packages/app.tally.expenses/",
    "sub": "记账",
    "featured": 0,
-   "update": "2026-12-23",
+   "update": "2026-12-25",
    "archived": false,
    "flashable": false,
    "sourcebuild": false
@@ -4494,7 +4646,7 @@
    "fdroid": "https://f-droid.org/packages/com.galaxyrio.sudokusolver/",
    "sub": "游戏与游戏空间",
    "featured": 0,
-   "update": "2026-12-09",
+   "update": "2026-12-13",
    "archived": false,
    "flashable": false,
    "sourcebuild": false
@@ -4522,7 +4674,9 @@
    "update": "2026-10-15",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/gx-bangsong/GKUIGameSpace"
   },
   {
    "name": "candy-browser",
@@ -4546,7 +4700,7 @@
    "fdroid": "",
    "sub": "浏览器",
    "featured": 0,
-   "update": "2026-12-24",
+   "update": "2026-12-25",
    "archived": false,
    "flashable": false,
    "sourcebuild": false
@@ -4624,7 +4778,7 @@
    "fdroid": "https://f-droid.org/packages/io.github.acidefluorhydrique.geminiassist/",
    "sub": "AI 助手与客户端",
    "featured": 0,
-   "update": "2026-12-15",
+   "update": "2026-12-20",
    "archived": false,
    "flashable": false,
    "sourcebuild": false
@@ -4653,7 +4807,9 @@
    "update": "2026-12-25",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/521xueweihan/GitHub520"
   },
   {
    "name": "githup",
@@ -4708,6 +4864,32 @@
    "sourcebuild": false
   },
   {
+   "name": "Jekyll",
+   "full": "jekyll/jekyll",
+   "owner": "jekyll",
+   "maintainer": "",
+   "desc": "博客感知的 Ruby 静态站点生成器，GitHub Pages 原生支持。",
+   "intro": "Jekyll 是把 Markdown 与 Liquid 模板构建为纯静态网站的 Ruby 工具：无需数据库和后端，支持博客文章、集合、主题与插件，被 GitHub Pages 原生支持，也可配合 GitHub Actions 自动构建部署。",
+   "feats": [
+    "静态网站",
+    "Markdown",
+    "Liquid",
+    "GitHub Pages",
+    "Ruby"
+   ],
+   "lang": "Ruby",
+   "stars": 51845,
+   "forks": 10319,
+   "url": "https://github.com/jekyll/jekyll",
+   "fdroid": "",
+   "sub": "网站与博客",
+   "featured": 0,
+   "update": "2026-10-13",
+   "archived": false,
+   "flashable": false,
+   "sourcebuild": false
+  },
+  {
    "name": "miuix",
    "full": "compose-miuix-ui/miuix",
    "owner": "compose-miuix-ui",
@@ -4757,7 +4939,9 @@
    "update": "2023-01-13",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/SmartisanTech/android"
   },
   {
    "name": "SmartisanOS_APP_Port",
@@ -4782,7 +4966,9 @@
    "update": "2026-12-01",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/People-11/SmartisanOS_APP_Port"
   },
   {
    "name": "HelloGitHub",
@@ -4798,7 +4984,7 @@
     "中文社区"
    ],
    "lang": "Python",
-   "stars": 198156,
+   "stars": 198172,
    "forks": 13615,
    "url": "https://github.com/521xueweihan/HelloGitHub",
    "fdroid": "",
@@ -4833,7 +5019,9 @@
    "archived": true,
    "flashable": false,
    "sourcebuild": false,
-   "empty": true
+   "empty": true,
+   "no_release": true,
+   "rel_url": "https://github.com/tycrek/degoogle"
   }
  ],
  "modules": [
@@ -4852,8 +5040,8 @@
     "OTA 友好"
    ],
    "lang": "Kotlin",
-   "stars": 65084,
-   "forks": 19960,
+   "stars": 65090,
+   "forks": 19965,
    "url": "https://github.com/topjohnwu/Magisk",
    "fdroid": "",
    "sub": "Magisk",
@@ -4878,7 +5066,7 @@
     "开源"
    ],
    "lang": "Kotlin",
-   "stars": 22578,
+   "stars": 22587,
    "forks": 5775,
    "url": "https://github.com/tiann/KernelSU",
    "fdroid": "",
@@ -4904,7 +5092,7 @@
     "App Profile"
    ],
    "lang": "Kotlin",
-   "stars": 8007,
+   "stars": 8013,
    "forks": 1513,
    "url": "https://github.com/SukiSU-Nova/SukiSU-Nova",
    "fdroid": "",
@@ -4930,8 +5118,8 @@
     "活跃更新"
    ],
    "lang": "C",
-   "stars": 5330,
-   "forks": 1396,
+   "stars": 5331,
+   "forks": 1397,
    "url": "https://github.com/KernelSU-Next/KernelSU-Next",
    "fdroid": "",
    "sub": "KernelSU 及分支",
@@ -4982,7 +5170,7 @@
     "Kotlin"
    ],
    "lang": "Kotlin",
-   "stars": 8409,
+   "stars": 8410,
    "forks": 842,
    "url": "https://github.com/bmax121/APatch",
    "fdroid": "",
@@ -5008,7 +5196,7 @@
     "ART Hook"
    ],
    "lang": "—",
-   "stars": 26369,
+   "stars": 26371,
    "forks": 3609,
    "url": "https://github.com/LSPosed/LSPosed",
    "fdroid": "",
@@ -5058,7 +5246,7 @@
     "独立模块"
    ],
    "lang": "C",
-   "stars": 11773,
+   "stars": 11775,
    "forks": 653,
    "url": "https://github.com/Dr-TSNG/ZygiskNext",
    "fdroid": "",
@@ -5090,7 +5278,7 @@
    "fdroid": "",
    "sub": "内核级隐藏（SuSFS）",
    "featured": 0,
-   "update": "2026-12-24",
+   "update": "2024-10-16",
    "archived": false,
    "flashable": false,
    "sourcebuild": false,
@@ -5197,7 +5385,7 @@
    "fdroid": "",
    "sub": "VFS 路径重定向",
    "featured": 0,
-   "update": "2026-12-24",
+   "update": "2026-12-25",
    "archived": false,
    "flashable": false,
    "sourcebuild": false
@@ -5243,7 +5431,7 @@
     "WebUI"
    ],
    "lang": "Shell",
-   "stars": 3,
+   "stars": 4,
    "forks": 0,
    "url": "https://github.com/official-Arvind/ruby-ultra-tune",
    "fdroid": "",
@@ -5477,7 +5665,7 @@
     "功能开关"
    ],
    "lang": "Java",
-   "stars": 6038,
+   "stars": 6039,
    "forks": 522,
    "url": "https://github.com/ReChronoRain/HyperCeiler",
    "fdroid": "",
@@ -6196,7 +6384,9 @@
    "update": "2026-12-07",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "no_release": true,
+   "rel_url": "https://github.com/Xcge/miui-cloud-fix"
   },
   {
    "name": "xiaoi-plus",
