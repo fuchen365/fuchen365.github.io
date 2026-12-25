@@ -1197,6 +1197,32 @@
    "sourcebuild": false
   },
   {
+   "name": "Baseband-guard",
+   "full": "vc-teahouse/Baseband-guard",
+   "owner": "vc-teahouse",
+   "maintainer": "",
+   "desc": "A lightweight LSM (Linux Security Module) for the Android kernel, designed to block unauthorized writes to critical partitions/device nodes at the system level. ",
+   "intro": "Baseband-guard（BBG）是面向 Android 内核的轻量 LSM：通过内核写入路径钩子拦截对基带、引导链和关键分区的非法写入，降低误刷或恶意篡改导致格机的风险；提供 setup.sh 与 Kconfig 集成，Rely 内核已内置 CONFIG_BBG 并排在 selinux 前。",
+   "feats": [
+    "LSM 安全模块",
+    "防格机",
+    "保护基带/分区",
+    "setup.sh 集成",
+    "GPL-2.0"
+   ],
+   "lang": "C",
+   "stars": 307,
+   "forks": 109,
+   "url": "https://github.com/vc-teahouse/Baseband-guard",
+   "fdroid": "",
+   "sub": "内核构建与 root 工具",
+   "featured": 0,
+   "update": "2026-11-23",
+   "archived": false,
+   "flashable": false,
+   "sourcebuild": false
+  },
+  {
    "name": "GKI_KernelSU_SUSFS",
    "full": "WildKernels/GKI_KernelSU_SUSFS",
    "owner": "WildKernels",
@@ -1244,6 +1270,32 @@
    "sub": "内核构建与 root 工具",
    "featured": 0,
    "update": "2026-10-27",
+   "archived": false,
+   "flashable": false,
+   "sourcebuild": false
+  },
+  {
+   "name": "anykernel3",
+   "full": "pissarro-development/anykernel3",
+   "owner": "pissarro-development",
+   "maintainer": "",
+   "desc": "AnyKernel, Evolved",
+   "intro": "pissarro-development 维护的 AnyKernel3 分支，Rely-Xcy 的 4.14 内核 CI 会现场拉取它，把 Image.gz 与模块脚本打成可刷 zip；用法同 osm0sis 原版 AnyKernel3，但跟着本机内核产线走。",
+   "feats": [
+    "AnyKernel3 分支",
+    "pissarro",
+    "CI 打包",
+    "卡刷 zip",
+    "Shell"
+   ],
+   "lang": "Shell",
+   "stars": 1,
+   "forks": 0,
+   "url": "https://github.com/pissarro-development/anykernel3",
+   "fdroid": "",
+   "sub": "内核构建与 root 工具",
+   "featured": 0,
+   "update": "2026-10-24",
    "archived": false,
    "flashable": false,
    "sourcebuild": false
@@ -1396,6 +1448,32 @@
    "sub": "内核构建与 root 工具",
    "featured": 0,
    "update": "2024-12-06",
+   "archived": false,
+   "flashable": false,
+   "sourcebuild": false
+  },
+  {
+   "name": "zstd",
+   "full": "meta/zstd",
+   "owner": "meta",
+   "maintainer": "",
+   "desc": "Zstandard - Fast real-time compression algorithm",
+   "intro": "Zstandard（zstd）是 Meta 开源的快速无损压缩实现，压缩比和速度都优于 zlib；Android 的 zram、ROM 与内核镜像压缩常用它。Rely 内核内置 zstd 1.6.0 作为默认 zram 压缩，并保留 lz4 / lz4hc 可选。",
+   "feats": [
+    "Zstandard",
+    "无损压缩",
+    "zram",
+    "Linux 内核",
+    "C"
+   ],
+   "lang": "C",
+   "stars": 28569,
+   "forks": 2791,
+   "url": "https://github.com/meta/zstd",
+   "fdroid": "",
+   "sub": "内核构建与 root 工具",
+   "featured": 0,
+   "update": "2026-12-23",
    "archived": false,
    "flashable": false,
    "sourcebuild": false
@@ -4529,7 +4607,7 @@
    "owner": "tycrek",
    "maintainer": "",
    "desc": "A huge list of alternatives to Google products. Privacy tips, tricks, and links.",
-   "intro": "一份\"去谷歌化\"资源清单：列出 Google 产品的开源/隐私替代品、隐私技巧与链接。仓库已迁移到作者自建站，属于资料合集而非 App。",
+   "intro": "一份“去谷歌化”资源清单：列出 Google 产品的开源 / 隐私替代品、隐私技巧与链接。原仓库内容已迁移到作者自建归档站，GitHub 上只剩迁移说明，仓库已空，属于资料合集而非 App。",
    "feats": [
     "去谷歌清单",
     "资源合集",
@@ -4546,7 +4624,8 @@
    "update": "2025-11-08",
    "archived": true,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "empty": true
   }
  ],
  "modules": [
@@ -4781,6 +4860,35 @@
    "archived": false,
    "flashable": false,
    "sourcebuild": false
+  },
+  {
+   "name": "susfs4ksu",
+   "full": "simonpunk/susfs4ksu",
+   "owner": "simonpunk",
+   "maintainer": "",
+   "desc": "SUSFS kernel patches for KernelSU",
+   "intro": "SUSFS（susfs4ksu）官方仓库：面向 KernelSU 的内核级 root 隐藏与路径伪装方案，按内核版本维护 kernel-4.14 等分支的补丁和 userspace 工具，支持隐藏挂载、inode 与进程信息等；Rely 内核里的 SUSFS v2.4.0 就是从这里适配来的。",
+   "feats": [
+    "SUSFS 官方源",
+    "内核级隐藏",
+    "KernelSU",
+    "4.14 等分支",
+    "C / Shell"
+   ],
+   "lang": "C",
+   "stars": 116,
+   "forks": 176,
+   "url": "https://gitlab.com/simonpunk/susfs4ksu",
+   "fdroid": "",
+   "sub": "内核级隐藏（SuSFS）",
+   "featured": 0,
+   "update": "2026-12-24",
+   "archived": false,
+   "flashable": false,
+   "sourcebuild": false,
+   "host": "gitlab",
+   "owner_url": "https://gitlab.com/simonpunk",
+   "rel_url": "https://gitlab.com/simonpunk/susfs4ksu/-/releases"
   },
   {
    "name": "susfs4ksu-module",
