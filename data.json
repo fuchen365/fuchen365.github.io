@@ -23,7 +23,8 @@
    "update": "2026-01-24",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "pick_name": "MT6877 内核"
   },
   {
    "name": "android_kernel_xiaomi_pissarro_rely",
@@ -49,7 +50,8 @@
    "update": "2026-12-12",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "pick_name": "Rely 内核"
   },
   {
    "name": "android_kernel_xiaomi_pissarro-hydrogen",
@@ -2584,7 +2586,8 @@
    "update": "2026-12-08",
    "archived": false,
    "flashable": false,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "pick_name": "Hydrogen 内核"
   },
   {
    "name": "kernel_xiaomi_pissarro",
@@ -2610,7 +2613,8 @@
    "update": "2024-08-30",
    "archived": false,
    "flashable": false,
-   "sourcebuild": true
+   "sourcebuild": true,
+   "pick_name": "Azrael 内核"
   },
   {
    "name": "android_kernel_xiaomi_pissarro-hydrogen",
@@ -2636,7 +2640,8 @@
    "update": "2026-11-08",
    "archived": false,
    "flashable": false,
-   "sourcebuild": true
+   "sourcebuild": true,
+   "pick_name": "Hydrogen 源码"
   },
   {
    "name": "pissarro_kernel",
