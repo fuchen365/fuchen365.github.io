@@ -1562,7 +1562,7 @@
    "name": "anykernel3",
    "full": "pissarro-development/anykernel3",
    "owner": "pissarro-development",
-   "maintainer": "",
+   "maintainer": "z3rokwq",
    "desc": "AnyKernel, Evolved",
    "intro": "pissarro-development 维护的 AnyKernel3 分支，Rely-Xcy 的 4.14 内核 CI 会现场拉取它，把 Image.gz 与模块脚本打成可刷 zip；用法同 osm0sis 原版 AnyKernel3，但跟着本机内核产线走。",
    "feats": [
@@ -2954,7 +2954,7 @@
    "name": "android_kernel_xiaomi_pissarro-hydrogen",
    "full": "pissarro-development/android_kernel_xiaomi_pissarro-hydrogen",
    "owner": "pissarro-development",
-   "maintainer": "",
+   "maintainer": "z3rokwq",
    "desc": "Repository with Hydrogen Kernel source for pissarro (MT6877)",
    "intro": "Hydrogen Kernel 在 pissarro（MT6877）上的内核源码仓库，用于编译自定义内核。",
    "feats": [
@@ -3009,7 +3009,7 @@
    "name": "kernel_xiaomi_mt6877",
    "full": "pissarro-dev/kernel_xiaomi_mt6877",
    "owner": "pissarro-dev",
-   "maintainer": "",
+   "maintainer": "rio004",
    "desc": "Kernel source for pissarro (mt6877), agate (mt6893), ares (mt6893)",
    "intro": "pissarro（天玑 920 / mt6877）的内核源码仓库，是给这台机器编译各种自定义内核、打 KSU/SuSFS 补丁的基础。",
    "feats": [
@@ -3222,7 +3222,7 @@
    "name": "AviumUI",
    "full": "AviumUI/android_manifests",
    "owner": "AviumUI",
-   "maintainer": "mikeNG",
+   "maintainer": "binbin323",
    "desc": "AviumUI's manifests —— 基于 LineageOS 的国产定制 ROM 主仓库",
    "intro": "AviumUI 的主仓库（manifests）。AviumUI 是一个国内发起、基于 LineageOS 的定制 ROM，理念是美观界面、原汁原味、强化功能：状态栏歌词、黑胶唱片锁屏、万象时钟、景深壁纸、NFC 无感支付、气泡小窗等特性，吸取各家 ROM 之长又自成风格。",
    "feats": [
@@ -3336,7 +3336,7 @@
    "name": "ArkOS",
    "full": "ArkUI-Project/ArkOS",
    "owner": "ArkUI-Project",
-   "maintainer": "heDuke",
+   "maintainer": "youshen2",
    "desc": "由C语言编写的自研内核操作系统，不使用 Linux 内核。",
    "intro": "ArkOS 是一个用 C 语言从零编写的操作系统：包含 x86-64 内核、Ring3 图形桌面、存储/输入/网络栈，不依赖 Linux 内核，通过 QEMU 启动运行。",
    "feats": [
@@ -3817,7 +3817,7 @@
    "name": "Keyboard",
    "full": "FossifyOrg/Keyboard",
    "owner": "FossifyOrg",
-   "maintainer": "tibbi",
+   "maintainer": "naveensingh",
    "desc": "Easy keyboard for inserting all kinds of texts, special characters and numbers.",
    "intro": "Fossify 系列的输入法，可轻松插入各种文本、特殊字符和数字。完全离线、无网络权限，隐私友好，是 Gboard 的轻量开源替代。",
    "feats": [
@@ -4025,7 +4025,7 @@
    "name": "Etar-Calendar",
    "full": "Etar-Group/Etar-Calendar",
    "owner": "Etar-Group",
-   "maintainer": "RoboErikG",
+   "maintainer": "Gitsaibot",
    "desc": "Android open source calendar",
    "intro": "Etar 日历：开源、Material 设计的日历，AOSP 日历的增强版，月/周/日视图、日程、提醒，干净好用。GKUI 日历也是基于它改造的。",
    "feats": [
@@ -4256,7 +4256,7 @@
    "name": "Gallery",
    "full": "FossifyOrg/Gallery",
    "owner": "FossifyOrg",
-   "maintainer": "tibbi",
+   "maintainer": "naveensingh",
    "desc": "Browse your memories without any interruptions with this photo and video gallery",
    "intro": "Fossify 图库：无广告、无多余权限的照片和视频浏览器，内置裁剪、旋转、绘制、滤镜等编辑功能，隐私优先，可完全离线使用。",
    "feats": [
@@ -5081,7 +5081,7 @@
    "name": "SukiSU-Nova",
    "full": "SukiSU-Nova/SukiSU-Nova",
    "owner": "SukiSU-Nova",
-   "maintainer": "5ec1cff",
+   "maintainer": "ShirkNeko1",
    "desc": "Kernel-based Android Root Solution & KPM",
    "intro": "SukiSU Nova：从 KernelSU 演化而来的内核级 root 方案，加入 KPM 支持、内置 Zygisk（NyaZygisk，无需单独装）、App Profile 权限沙盒和主题商店。",
    "feats": [
@@ -5680,7 +5680,7 @@
    "name": "HyperOS-Rust-Launcher-Mod",
    "full": "mods-center/HyperOS-Rust-Launcher-Mod",
    "owner": "mods-center",
-   "maintainer": "",
+   "maintainer": "Kakashi",
    "desc": "",
    "intro": "Kakashi 面向 HyperOS 4 的新版桌面魔改：针对 Rust/Flutter 版 com.miui.home 做二进制补丁，附带 HyperLauncherExt 设置应用，可实时调整 Dock 背景与材质、柔光玻璃、搜索胶囊、图标 / 小组件 / 最近任务等；需 HyperOS 4 与 arm64，支持 Magisk / KernelSU / APatch。",
    "feats": [
@@ -5702,14 +5702,14 @@
    "flashable": false,
    "sourcebuild": false,
    "host": "gitlab",
-   "owner_url": "https://gitlab.com/mods-center",
+   "owner_url": "https://gitlab.com/kakashi1v1",
    "rel_url": "https://modscenter.org/modules/hyperos-rust-launcher-mod"
   },
   {
    "name": "HyperOS-Package-Installer",
    "full": "mods-center/HyperOS-Package-Installer",
    "owner": "mods-center",
-   "maintainer": "",
+   "maintainer": "Kakashi",
    "desc": "Modded HyperOS package installer: new UI with more app info, system apps can be installed, no ads or pop-ups. HyperOS 4 supported. Magisk / KernelSU module.",
    "intro": "HyperOS 自带包安装器的魔改版：新 UI 展示更完整的应用信息，允许安装系统应用，去掉广告与弹窗，适配 HyperOS 4（5.5.4.0.0 底包）。",
    "feats": [
@@ -5731,14 +5731,14 @@
    "flashable": false,
    "sourcebuild": false,
    "host": "gitlab",
-   "owner_url": "https://gitlab.com/mods-center",
+   "owner_url": "https://gitlab.com/kakashi1v1",
    "rel_url": "https://modscenter.org/modules/hyperos-package-installer"
   },
   {
    "name": "HyperOS-Theme-Manager",
    "full": "mods-center/HyperOS-Theme-Manager",
    "owner": "mods-center",
-   "maintainer": "",
+   "maintainer": "Kakashi",
    "desc": "Modded HyperOS Themes app: multiple theme servers, premium themes, AI wallpapers, third-party theme import, super icons and widgets, low-end device features. Magisk / KernelSU module.",
    "intro": "HyperOS 主题应用魔改：可切换多个主题服务器、解锁付费主题与 AI 壁纸、导入第三方主题、启用超级图标和超级小组件，并给低端机开放高端机特性。",
    "feats": [
@@ -5760,14 +5760,14 @@
    "flashable": false,
    "sourcebuild": false,
    "host": "gitlab",
-   "owner_url": "https://gitlab.com/mods-center",
+   "owner_url": "https://gitlab.com/kakashi1v1",
    "rel_url": "https://modscenter.org/modules/hyperos-theme-manager"
   },
   {
    "name": "HyperOS-AOD",
    "full": "mods-center/HyperOS-AOD",
    "owner": "mods-center",
-   "maintainer": "",
+   "maintainer": "Kakashi",
    "desc": "Modded HyperOS AOD & lock screen editor: magazine (depth) and animal styles, AI dynamic wallpapers, extra big clocks, Always/Smart AOD, IPS display support. Magisk / KernelSU module.",
    "intro": "HyperOS 息屏显示与锁屏编辑器魔改：全设备解锁杂志（景深）与动物风格、AI 动态壁纸、更多大号时钟、常亮 / 智能 AOD，并支持 IPS 屏幕。",
    "feats": [
@@ -5789,14 +5789,14 @@
    "flashable": false,
    "sourcebuild": false,
    "host": "gitlab",
-   "owner_url": "https://gitlab.com/mods-center",
+   "owner_url": "https://gitlab.com/kakashi1v1",
    "rel_url": "https://modscenter.org/modules/hyperos-aod"
   },
   {
    "name": "HyperOS-App-Vault",
    "full": "mods-center/HyperOS-App-Vault",
    "owner": "mods-center",
-   "maintainer": "",
+   "maintainer": "Kakashi",
    "desc": "Modded HyperOS App Vault (-1 screen): high-end widgets and features unlocked, live translation of online widgets, glass blur on widgets, blur control, more home-screen widgets. Magisk / KernelSU module.",
    "intro": "HyperOS 负一屏（App Vault）魔改：解锁高端机小组件与功能，支持在线小组件实时翻译、小组件毛玻璃模糊与模糊强度调节，并扩展主屏小组件。",
    "feats": [
@@ -5818,14 +5818,14 @@
    "flashable": false,
    "sourcebuild": false,
    "host": "gitlab",
-   "owner_url": "https://gitlab.com/mods-center",
+   "owner_url": "https://gitlab.com/kakashi1v1",
    "rel_url": "https://modscenter.org/modules/hyperos-app-vault"
   },
   {
    "name": "HyperOS-Security-Center",
    "full": "mods-center/HyperOS-Security-Center",
    "owner": "mods-center",
-   "maintainer": "",
+   "maintainer": "Kakashi",
    "desc": "Modded HyperOS Security Center: sidebar clipboard and Circle to Search shortcuts, charge limit, video toolbox extras, per-app data limits, Game Turbo features, Wi-Fi control for system apps, root and account restrictions removed. Magisk / KernelSU module.",
    "intro": "HyperOS 安全中心魔改：侧边栏加入剪贴板与 Circle to Search 快捷入口、保存短语、两栏布局；视频工具箱加睡眠定时 / 屏蔽通知 / 触摸锁定，支持自定义充电上限、游戏加速额外功能、按应用流量限制与系统应用 Wi-Fi 控制，并去除 root 与账号限制。",
    "feats": [
@@ -5847,14 +5847,14 @@
    "flashable": false,
    "sourcebuild": false,
    "host": "gitlab",
-   "owner_url": "https://gitlab.com/mods-center",
+   "owner_url": "https://gitlab.com/kakashi1v1",
    "rel_url": "https://modscenter.org/modules/hyperos-security-center"
   },
   {
    "name": "HyperOS-Screen-Recorder",
    "full": "mods-center/HyperOS-Screen-Recorder",
    "owner": "mods-center",
-   "maintainer": "",
+   "maintainer": "Kakashi",
    "desc": "HyperOS Screen Recorder with 120 fps, pause, Super Island controls and more (module + LSPosed)",
    "intro": "HyperOS 录屏增强：解锁 120fps（原厂限制 90）、录制中暂停 / 继续，支持超级岛（增强 / 原版）与悬浮窗指示，录制时隐藏状态栏 / 通知 / 岛屿等元素、给视频套设备边框，还能在屏幕上涂鸦；提供 root 模块与 LSPosed（Recorder Plus）两种版本。",
    "feats": [
@@ -5876,14 +5876,14 @@
    "flashable": false,
    "sourcebuild": false,
    "host": "gitlab",
-   "owner_url": "https://gitlab.com/mods-center",
+   "owner_url": "https://gitlab.com/kakashi1v1",
    "rel_url": "https://modscenter.org/modules/hyperos-screen-recorder"
   },
   {
    "name": "HyperOS-Screenshot-mod",
    "full": "mods-center/HyperOS-Screenshot-mod",
    "owner": "mods-center",
-   "maintainer": "",
+   "maintainer": "Kakashi",
    "desc": "Modded HyperOS screenshot app: device frames for any phone, an app-name pill, saved presets, and edits applied as you capture. Magisk / KernelSU module.",
    "intro": "HyperOS 截屏 / 截图编辑器魔改：给截图套任意机型边框、显示应用名胶囊、保存预设并在截屏时自动套用上次选项，不用每次手动进编辑器。",
    "feats": [
@@ -5905,14 +5905,14 @@
    "flashable": false,
    "sourcebuild": false,
    "host": "gitlab",
-   "owner_url": "https://gitlab.com/mods-center",
+   "owner_url": "https://gitlab.com/kakashi1v1",
    "rel_url": "https://modscenter.org/modules/hyperos-screenshot-mod"
   },
   {
    "name": "HyperOS-Launcher",
    "full": "mods-center/HyperOS-Launcher",
    "owner": "mods-center",
-   "maintainer": "",
+   "maintainer": "Kakashi",
    "desc": "Modded HyperOS (2/3) launcher: widget stacks, super icons for any app, iOS-style app-open animation, icon shapes, auto-resizing dock, custom app names, better blur. Final release V7.5. Magisk / KernelSU module.",
    "intro": "HyperOS 2/3 桌面魔改（V7.5 为最终版）：小组件堆叠、任意应用超级图标、iOS 风格应用打开动画、图标形状、自适应 Dock 背景、自定义应用名、应用抽屉直接搜索、堆叠最近任务与更好模糊；HyperOS 4 请改用 Rust Launcher Mod。",
    "feats": [
@@ -5934,14 +5934,14 @@
    "flashable": false,
    "sourcebuild": false,
    "host": "gitlab",
-   "owner_url": "https://gitlab.com/mods-center",
+   "owner_url": "https://gitlab.com/kakashi1v1",
    "rel_url": "https://modscenter.org/modules/hyperos-launcher"
   },
   {
    "name": "HyperOS-launcher-mod-lite",
    "full": "mods-center/HyperOS-launcher-mod-lite",
    "owner": "mods-center",
-   "maintainer": "",
+   "maintainer": "Kakashi",
    "desc": "Lightweight build of the HyperOS Launcher Mod for low-end devices: faster app-open animations, custom grids, hide apps, stacked recents, widget provider choice. Magisk / KernelSU module.",
    "intro": "HyperOS 桌面魔改的轻量版：面向低端设备优化应用打开动画，支持自定义网格、隐藏应用、堆叠最近任务与选择小组件提供器，保留部分主版本的小组件和性能调整。",
    "feats": [
@@ -5963,14 +5963,14 @@
    "flashable": false,
    "sourcebuild": false,
    "host": "gitlab",
-   "owner_url": "https://gitlab.com/mods-center",
+   "owner_url": "https://gitlab.com/kakashi1v1",
    "rel_url": "https://modscenter.org/modules/hyperos-launcher-mod-lite"
   },
   {
    "name": "Apk-Protection-Patch",
    "full": "mods-center/Apk-Protection-Patch",
    "owner": "mods-center",
-   "maintainer": "",
+   "maintainer": "Kakashi",
    "desc": "Removes APK signature verification on AOSP and OEM ROMs (HyperOS, ColorOS, …) so modified or unsigned apps run as system apps. Can also patch your own framework.jar / services.jar. Magisk / KernelSU module.",
    "intro": "APK 保护补丁：在 Android 13+ 上移除系统对修改版 / 未签名 APK 的签名校验，让它们能作为系统应用运行；AOSP、HyperOS、ColorOS 等 ROM 通用，安装时按本机文件就地修改，也可以自己放 framework.jar / services.jar 让模块打补丁。多数 Mods Center 模块依赖它。",
    "feats": [
@@ -5992,14 +5992,14 @@
    "flashable": false,
    "sourcebuild": false,
    "host": "gitlab",
-   "owner_url": "https://gitlab.com/mods-center",
+   "owner_url": "https://gitlab.com/kakashi1v1",
    "rel_url": "https://modscenter.org/modules/apk-protection-patch"
   },
   {
    "name": "Apk-Signature-Verification-Patch",
    "full": "mods-center/Apk-Signature-Verification-Patch",
    "owner": "mods-center",
-   "maintainer": "",
+   "maintainer": "Kakashi",
    "desc": "Disables APK signature verification completely by patching framework.jar, services.jar and miui-services.jar on the device, so modified apps install directly. Android 16 and ColorOS supported, works offline. Magisk / KernelSU module.",
    "intro": "彻底关闭 APK 签名校验：在设备上修改 framework.jar、services.jar 和可选的 miui-services.jar，让修改版应用可以直接安装，不必再装其他模块；支持 Android 16 与 ColorOS，工具全部内置可离线运行。",
    "feats": [
@@ -6021,14 +6021,14 @@
    "flashable": false,
    "sourcebuild": false,
    "host": "gitlab",
-   "owner_url": "https://gitlab.com/mods-center",
+   "owner_url": "https://gitlab.com/kakashi1v1",
    "rel_url": "https://modscenter.org/modules/apk-signature-verification-patch"
   },
   {
    "name": "Package-Installer",
    "full": "mods-center/Package-Installer",
    "owner": "mods-center",
-   "maintainer": "",
+   "maintainer": "Kakashi",
    "desc": "Redesigned package installer for any ROM (AOSP, HyperOS, ColorOS, …): shows more app info, installs .apks/.apkm, Monet colours, app updates. No Unknown Sources permission or Mi account needed. Android 17 supported. Magisk / KernelSU module.",
    "intro": "通用新 UI 包安装器：动画界面与 Monet 配色，拖动顶部胶囊展开应用详情，支持安装 .apks / .apkm、应用内更新与跳转应用信息页，不需要允许未知来源或登录小米账号；Android 17 可用。",
    "feats": [
@@ -6050,14 +6050,14 @@
    "flashable": false,
    "sourcebuild": false,
    "host": "gitlab",
-   "owner_url": "https://gitlab.com/mods-center",
+   "owner_url": "https://gitlab.com/kakashi1v1",
    "rel_url": "https://modscenter.org/modules/package-installer"
   },
   {
    "name": "FPS-Limitation-Patcher",
    "full": "mods-center/FPS-Limitation-Patcher",
    "owner": "mods-center",
-   "maintainer": "",
+   "maintainer": "Kakashi",
    "desc": "Patches PowerKeeper on the device to remove MIUI/HyperOS FPS limits for smoother gaming. Android 16 supported. Magisk / KernelSU module.",
    "intro": "FPS 限制解除补丁：安装时直接修改设备上的 PowerKeeper，去掉 MIUI/HyperOS 的帧率上限，让游戏更流畅；支持最高 Android 16。",
    "feats": [
@@ -6079,14 +6079,14 @@
    "flashable": false,
    "sourcebuild": false,
    "host": "gitlab",
-   "owner_url": "https://gitlab.com/mods-center",
+   "owner_url": "https://gitlab.com/kakashi1v1",
    "rel_url": "https://modscenter.org/modules/fps-limitation-patcher"
   },
   {
    "name": "iOS-Control-Center-HyperOS",
    "full": "mods-center/iOS-Control-Center-HyperOS",
    "owner": "mods-center",
-   "maintainer": "",
+   "maintainer": "Kakashi",
    "desc": "Replaces the HyperOS Control Center with an iOS-style one: jelly animations, glass blur, iOS volume panel, media and connectivity modules, slide-to power menu. Magisk / KernelSU module.",
    "intro": "把 HyperOS 控制中心换成 iOS 风格：连接 / 媒体 / Smart Hub 模块原地展开，果冻动画与开关动画可切换回原版，iOS 音量面板（可关）、玻璃模糊与可调半径、媒体输出设备显示、磁贴分组与 iOS 图标，长按页面进入编辑。",
    "feats": [
@@ -6108,14 +6108,14 @@
    "flashable": false,
    "sourcebuild": false,
    "host": "gitlab",
-   "owner_url": "https://gitlab.com/mods-center",
+   "owner_url": "https://gitlab.com/kakashi1v1",
    "rel_url": "https://modscenter.org/modules/ios-control-center"
   },
   {
    "name": "ColorOS_Control_Center",
    "full": "mods-center/ColorOS_Control_Center",
    "owner": "mods-center",
-   "maintainer": "",
+   "maintainer": "Kakashi",
    "desc": "Replaces the HyperOS Control Center with a ColorOS-style one: square resizable tiles, free drag-and-drop layout, sound/buds/caffeine tiles, blur control and an iOS-style volume panel. Magisk / KernelSU module.",
    "intro": "ColorOS 风格控制中心：方形可调整大小的磁贴、自由拖拽布局，声音 / 耳机 / 咖啡因磁贴、可调模糊半径、iOS 风格音量面板与动态音乐岛设置；HyperOS 4 适配（HyperOS 3 用 Releases 里的 V4）。",
    "feats": [
@@ -6137,14 +6137,14 @@
    "flashable": false,
    "sourcebuild": false,
    "host": "gitlab",
-   "owner_url": "https://gitlab.com/mods-center",
+   "owner_url": "https://gitlab.com/kakashi1v1",
    "rel_url": "https://modscenter.org/modules/coloros-control-center"
   },
   {
    "name": "FreeStyle-Control-Center",
    "full": "mods-center/FreeStyle-Control-Center",
    "owner": "mods-center",
-   "maintainer": "",
+   "maintainer": "Kakashi",
    "desc": "Unlocks the HyperOS FreeStyle control center: change any tile into a different style, expandable media player, extended power menu, 5G and Restart SystemUI tiles, glass blur on OS4. Magisk / KernelSU module.",
    "intro": "解锁 HyperOS FreeStyle 控制中心：任意磁贴可换成不同样式，媒体播放器可展开，扩展电源菜单（Xiaomi.eu 也可用），新增 5G 与重启 SystemUI 磁贴，HyperOS 4 上为每种磁贴样式加毛玻璃；支持 HyperOS 3/4。",
    "feats": [
@@ -6166,14 +6166,14 @@
    "flashable": false,
    "sourcebuild": false,
    "host": "gitlab",
-   "owner_url": "https://gitlab.com/mods-center",
+   "owner_url": "https://gitlab.com/kakashi1v1",
    "rel_url": "https://modscenter.org/modules/freestyle-control-center"
   },
   {
    "name": "Enhanced-keyboard-unlocker",
    "full": "mods-center/Enhanced-keyboard-unlocker",
    "owner": "mods-center",
-   "maintainer": "",
+   "maintainer": "Kakashi",
    "desc": "Unlocks the MIUI/HyperOS enhanced keyboard toolbar for every keyboard, including Gboard: Assistant and Notes shortcuts, phrase colour that matches the keyboard, optional down-arrow removal. Magisk / KernelSU module.",
    "intro": "解锁 MIUI/HyperOS 增强输入法工具栏，让 Gboard 等第三方输入法也能用：常用栏加入助手与笔记快捷，短语面板颜色跟随键盘，修复 Gboard 底栏颜色并减少 Global ROM 键盘下方空白，可选移除下箭头。",
    "feats": [
@@ -6195,14 +6195,14 @@
    "flashable": false,
    "sourcebuild": false,
    "host": "gitlab",
-   "owner_url": "https://gitlab.com/mods-center",
+   "owner_url": "https://gitlab.com/kakashi1v1",
    "rel_url": "https://modscenter.org/modules/enhanced-keyboard-unlocker"
   },
   {
    "name": "Miui_Launcher_Mod",
    "full": "mods-center/Miui_Launcher_Mod",
    "owner": "mods-center",
-   "maintainer": "",
+   "maintainer": "Kakashi",
    "desc": "[Legacy · MIUI] Modded MIUI 13–14 launcher based on the CN build: new UI and extra options. Magisk module.",
    "intro": "旧版 MIUI 13–14 桌面魔改（基于 CN 版）：新 UI 与大量额外选项，测试覆盖 Global/CN/EU ROM；属于 Legacy 项目，Android 11+ 与 Magisk 使用。",
    "feats": [
@@ -6224,14 +6224,14 @@
    "flashable": false,
    "sourcebuild": false,
    "host": "gitlab",
-   "owner_url": "https://gitlab.com/mods-center",
+   "owner_url": "https://gitlab.com/kakashi1v1",
    "rel_url": "https://modscenter.org/modules/miui-launcher-mod"
   },
   {
    "name": "Lawnchair_Mod",
    "full": "mods-center/Lawnchair_Mod",
    "owner": "mods-center",
-   "maintainer": "",
+   "maintainer": "Kakashi",
    "desc": "[Legacy · MIUI] Modded Lawnchair launcher for MIUI and AOSP (Android 11/12) with the LawnExtension settings app and a themed-icon pack switch. Magisk module.",
    "intro": "给 MIUI 12–13 或 AOSP（Android 11/12）用的 Lawnchair 系统桌面魔改：附带 LawnExtension 设置应用控制更多偏好，可切换主题图标包，安装时选择 MIUI 或 AOSP。",
    "feats": [
@@ -6253,7 +6253,7 @@
    "flashable": false,
    "sourcebuild": false,
    "host": "gitlab",
-   "owner_url": "https://gitlab.com/mods-center",
+   "owner_url": "https://gitlab.com/kakashi1v1",
    "rel_url": "https://modscenter.org/modules/lawnchair-mod"
   },
   {
