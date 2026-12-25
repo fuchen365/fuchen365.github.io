@@ -2636,12 +2636,11 @@
    "url": "https://github.com/pissarro-development/AxionOS-Releases",
    "fdroid": "",
    "sub": "pissarro 类原生 ROM",
-   "featured": 4,
+   "featured": 0,
    "update": "2026-12-08",
    "archived": false,
    "flashable": true,
-   "sourcebuild": false,
-   "pick_name": "AxionOS ROM"
+   "sourcebuild": false
   },
   {
    "name": "PixelOS-Releases",
@@ -2663,11 +2662,12 @@
    "url": "https://github.com/pissarro-development/PixelOS-Releases",
    "fdroid": "",
    "sub": "pissarro 类原生 ROM",
-   "featured": 0,
+   "featured": 4,
    "update": "2026-12-08",
    "archived": false,
    "flashable": true,
-   "sourcebuild": false
+   "sourcebuild": false,
+   "pick_name": "PixelOS ROM"
   },
   {
    "name": "OTA",
