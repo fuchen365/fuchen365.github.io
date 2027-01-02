@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>24GB 物理内存手机 · 全规格筛选档案</title>
+<meta name="description" content="31 款 24GB+1TB 机型详细规格筛选：制程、CPU 架构与主频、GPU、内存速率与带宽、UFS 读写、系统与内核、维护周期及适配情况。">
+<style>
+:root{
+  /* GitHub Primer（Dark）配色体系 */
+  --bg:#0d131d;
+  --surface:#151e2b;
+  --surface-1:#1c2736;
+  --surface-2:#233146;
+  --surface-3:#32445e;
+  --primary:#4493f8;
+  --primary-hov:#58a6ff;
+  --primary-soft:rgba(56,139,253,.15);
+  --primary-line:rgba(56,139,253,.40);
+  --primary-ink:#79c0ff;
+  --topbar-bg:rgba(13,19,29,.94);
+  --text:#e8eef6;
+  --text-2:#94a3b8;
+  --text-3:#728298;
+  --line:#2b3a4f;
+  --line-2:#3b4d67;
+  --green:#3fb950;--green-bg:rgba(63,185,80,.15);--green-line:rgba(63,185,80,.40);
+  --amber:#d29922;--amber-bg:rgba(187,128,9,.15);--amber-line:rgba(187,128,9,.40);
+  --red:#f85149;--red-bg:rgba(248,81,73,.15);--red-line:rgba(248,81,73,.40);
+  --hot:#db6d28;--hot-bg:rgba(219,109,40,.15);--hot-line:rgba(219,109,40,.40);
+  --e1:0 1px 0 rgba(1,4,9,.4);
+  --e2:0 3px 6px rgba(1,4,9,.45);
+  --tierS:#f0c674;--tierA:#58a6ff;--tierB:#bc8cff;--tierC:#79c0ff;--tierD:#8b949e;
+}
+html[data-theme="light"]{
+  --bg:#fbfcfe;
+  --surface:#ffffff;
+  --surface-1:#f3f7fc;
+  --surface-2:#e7eff9;
+  --surface-3:#d3e0ee;
+  --primary:#0969da;
+  --primary-hov:#0550ae;
+  --primary-soft:rgba(9,105,218,.10);
+  --primary-line:rgba(84,174,255,.60);
+  --primary-ink:#0969da;
+  --topbar-bg:rgba(251,252,254,.96);
+  --text:#1f2937;
+  --text-2:#586679;
+  --text-3:#6c7b8f;
+  --line:#d4deea;
+  --line-2:#aebfd3;
+  --green:#1a7f37;--green-bg:#dafbe1;--green-line:rgba(26,127,55,.35);
+  --amber:#9a6700;--amber-bg:#fff8c5;--amber-line:rgba(154,103,0,.30);
+  --red:#cf222e;--red-bg:#ffebe9;--red-line:rgba(207,34,46,.30);
+  --hot:#bc4c00;--hot-bg:#fff1e5;--hot-line:rgba(188,76,0,.30);
+  --e1:0 1px 0 rgba(31,35,40,.04);
+  --e2:0 3px 6px rgba(140,149,159,.20);
+  --tierS:#9a6700;--tierA:#0969da;--tierB:#8250df;--tierC:#0550ae;--tierD:#6e7781;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",Helvetica,Arial,sans-serif;
+  font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--primary-ink);text-decoration:none}
+::selection{background:var(--primary-soft);color:var(--primary-ink)}
+button,input,select{font-family:inherit}
+.wrap{max-width:1500px;margin:0 auto;padding:0 22px 60px}
+header{position:sticky;top:0;z-index:35;border-bottom:1px solid var(--line);background:var(--topbar-bg);backdrop-filter:blur(10px)}
+.hd{max-width:1500px;margin:auto;padding:14px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.kicker{font-size:10.5px;font-weight:700;letter-spacing:1px;color:var(--text-3)}
+h1{margin:3px 0 3px;font-size:19px;font-weight:750;letter-spacing:-.3px;line-height:1.3}
+h1 span{color:var(--primary-ink)}
+.sub{color:var(--text-3);font-size:12px;max-width:920px;margin:0}
+.hd-act{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);
+  border-radius:6px;padding:7px 13px;font-size:12.5px;font-weight:500;cursor:pointer;transition:.15s;white-space:nowrap}
+.btn:hover{background:var(--surface-1);border-color:var(--text-3)}
+.btn.pri{border-color:var(--primary);color:var(--primary);background:var(--primary-soft)}
+.btn.pri:hover{background:var(--primary-soft);border-color:var(--primary-hov);color:var(--primary-hov)}
+.notice{margin:16px 0 0;padding:11px 14px;border:1px solid var(--amber-line);border-left:3px solid var(--amber);
+  background:var(--amber-bg);border-radius:6px;color:var(--text-2);font-size:12.5px;line-height:1.65}
+.notice b{color:var(--text);font-weight:650}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:14px 0 0}
+.kpi{background:var(--surface-1);border:1px solid var(--line);border-radius:8px;padding:10px 13px;box-shadow:var(--e1)}
+.kpi b{display:block;font-size:20px;line-height:1.25;font-weight:700;letter-spacing:-.3px;color:var(--text);font-variant-numeric:tabular-nums}
+.kpi span{font-size:11.5px;color:var(--text-3)}
+.kpi em{font-style:normal;color:var(--primary-ink)}
+.sec{margin-top:22px}
+.sec-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.sec-h h2{margin:0;font-size:16px;font-weight:750;letter-spacing:-.3px;color:var(--text)}
+.hint{font-size:12px;color:var(--text-3)}
+.filters{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:13px 14px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--e1)}
+.frow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fsearch{flex:1;min-width:220px;position:relative}
+.fsearch input{width:100%;background:var(--surface-2);border:1px solid transparent;border-radius:7px;color:var(--text);
+  padding:7px 11px 7px 32px;font-size:12.5px;outline:none;transition:.15s}
+.fsearch input::placeholder{color:var(--text-3)}
+.fsearch input:hover{background:var(--surface-3)}
+.fsearch input:focus{background:var(--surface);border-color:var(--primary-line);box-shadow:var(--e1)}
+.fsearch svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--text-3)}
+select{background:var(--surface-1);border:1px solid var(--line);border-radius:6px;color:var(--text);padding:6px 10px;
+  font-size:12px;outline:none;max-width:100%;cursor:pointer;transition:.15s}
+select:hover{border-color:var(--line-2)}
+select:focus{border-color:var(--primary);box-shadow:var(--e1)}
+.flabel{font-size:11.5px;color:var(--text-3);white-space:nowrap}
+.count{font-size:11.5px;color:var(--text-3);margin-left:auto;font-variant-numeric:tabular-nums}
+.count b{color:var(--primary-ink);font-size:13px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{padding:4px 10px;font-size:12px;border-radius:6px;border:1px solid var(--line);background:var(--surface-1);
+  color:var(--text-2);cursor:pointer;transition:.13s}
+.tab:hover{background:var(--surface-2);color:var(--text)}
+.tab.on{background:var(--primary-soft);border-color:var(--primary-line);color:var(--primary-ink);font-weight:600}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);box-shadow:var(--e1)}
+table{border-collapse:collapse;width:100%;min-width:2060px;font-size:12.5px;table-layout:auto}
+td:nth-child(2){min-width:170px}
+td:nth-child(4){min-width:210px}
+td:nth-child(13){min-width:230px;max-width:280px}
+td:nth-child(8){min-width:170px}
+td:nth-child(9){min-width:210px}
+th{background:var(--surface-1);color:var(--text-3);font-weight:600;
+  text-align:left;padding:9px;border-bottom:1px solid var(--line);white-space:nowrap;font-size:11.5px}
+td{padding:9px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr{cursor:pointer;transition:background .12s}
+tbody tr:hover{background:var(--surface-1)}
+tbody tr:last-child td{border-bottom:0}
+.rk{font-weight:650;color:var(--text-3);font-variant-numeric:tabular-nums}
+.tier{display:inline-block;padding:1px 6px;border-radius:5px;font-size:11px;font-weight:700;border:1px solid currentColor;min-width:26px;text-align:center}
+.t-S{color:var(--tierS)}.t-A{color:var(--tierA)}.t-B{color:var(--tierB)}.t-C{color:var(--tierC)}.t-D{color:var(--tierD)}
+.mdl{font-weight:650;color:var(--text);display:block;line-height:1.35}
+.meta{font-size:11px;color:var(--text-3);margin-top:2px}
+.chip{display:inline-block;padding:1px 7px;border-radius:6px;font-size:11px;background:var(--surface-2);
+  border:1px solid transparent;color:var(--text-2);white-space:nowrap}
+.chip.good{color:var(--green);border-color:var(--green-line);background:var(--green-bg)}
+.chip.warn{color:var(--amber);border-color:var(--amber-line);background:var(--amber-bg)}
+.chip.bad{color:var(--red);border-color:var(--red-line);background:var(--red-bg)}
+.chip.acc{color:var(--primary-ink);border-color:var(--primary-line);background:var(--primary-soft)}
+.ver{font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ver small{display:block;font-weight:400;color:var(--text-3);font-size:10.5px}
+.stars{color:var(--amber);letter-spacing:1px;font-size:12px;white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;cursor:pointer;transition:.15s;box-shadow:var(--e1)}
+.card:hover{border-color:var(--line-2);box-shadow:var(--e2)}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.card h3{margin:4px 0 2px;font-size:15px;line-height:1.35;font-weight:650}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:7px 10px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.g-l{font-size:10.5px;color:var(--text-3)}
+.g-v{font-size:12px;color:var(--text);font-weight:550}
+.card-adv{margin-top:10px;font-size:12px;color:var(--text-2);background:var(--surface-1);border-radius:7px;padding:7px 9px}
+.empty{padding:50px;text-align:center;color:var(--text-3)}
+.mask{position:fixed;inset:0;background:rgba(1,4,9,.72);backdrop-filter:blur(3px);z-index:90;display:none;align-items:center;justify-content:center;padding:18px}
+.mask.on{display:flex}
+.dlg{width:min(860px,100%);max-height:88vh;overflow:auto;background:var(--surface);border:1px solid var(--line-2);
+  border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.4);padding:20px}
+.dlg-h{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:13px}
+.dlg h2{margin:4px 0 4px;font-size:19px;font-weight:700;letter-spacing:-.3px}
+.dlg .x{border:1px solid var(--line);background:var(--surface-1);color:var(--text-2);border-radius:6px;width:30px;height:30px;
+  cursor:pointer;font-size:16px;line-height:1;transition:.15s}
+.dlg .x:hover{background:var(--surface-2);color:var(--text)}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:14px 0}
+.dcell{background:var(--surface-1);border:1px solid var(--line);border-radius:8px;padding:9px 11px}
+.dcell .k{font-size:11px;color:var(--text-3)}
+.dcell .v{font-size:13.5px;font-weight:650;margin-top:2px}
+.dsec{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.dsec h3{margin:0 0 6px;font-size:12.5px;font-weight:700;color:var(--primary-ink)}
+.dsec p{margin:4px 0;color:var(--text-2);font-size:12.5px}
+.dsec b{color:var(--text);font-weight:650}
+.redline{background:var(--amber-bg);border:1px solid var(--amber-line);border-radius:7px;padding:9px 11px;color:var(--amber);font-size:12.5px;margin-top:8px}
+.redline b{color:var(--amber)}
+.advice{background:var(--primary-soft);border:1px solid var(--primary-line);border-radius:7px;padding:10px 12px;color:var(--text);font-size:13px;margin-top:8px}
+footer{border-top:1px solid var(--line);margin-top:30px;padding-top:14px;color:var(--text-3);font-size:11.5px}
+footer p{margin:5px 0}
+@media(max-width:720px){
+  .wrap,.hd{padding-left:13px;padding-right:13px}
+  h1{font-size:17px}
+  .hd{padding-top:11px;padding-bottom:11px}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .filters{padding:10px}
+  .fsearch{min-width:100%}
+  .cards{grid-template-columns:1fr}
+  .card{padding:12px}
+  .dlg{padding:15px}
+}
+/* 自定义下拉与快捷标签 */
+.facet-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.facet{position:relative;display:inline-flex;min-width:0}
+.facet-btn{display:inline-flex;align-items:center;gap:6px;max-width:200px;padding:5px 9px;border:1px solid var(--line);
+  border-radius:6px;background:var(--surface-1);color:var(--text);font-size:12px;cursor:pointer;min-width:0;transition:.13s}
+.facet-btn:hover{background:var(--surface-2);border-color:var(--line-2)}
+.facet-btn.on{border-color:var(--primary);color:var(--primary-ink);background:var(--primary-soft)}
+.facet-btn .facet-k{color:var(--text-3);flex:none}
+.facet-btn.on .facet-k{color:var(--primary-ink)}
+.facet-btn .facet-v{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.facet-btn .facet-car{width:13px;height:13px;flex:none;opacity:.65}
+.facet-menu{position:absolute;top:calc(100% + 6px);left:0;z-index:60;min-width:210px;max-height:46vh;overflow:auto;
+  background:var(--surface);border:1px solid var(--line-2);border-radius:8px;box-shadow:0 12px 32px rgba(0,0,0,.35);
+  padding:6px;display:flex;flex-direction:column;gap:2px}
+.facet-menu[hidden]{display:none}
+.facet-menu.up{top:auto;bottom:calc(100% + 6px)}
+.facet-opt{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:7px 10px;border:0;border-radius:6px;
+  background:transparent;color:var(--text);font-size:12.5px;text-align:left;cursor:pointer;white-space:nowrap}
+.facet-opt span{color:var(--text-3);font-size:11px;font-variant-numeric:tabular-nums}
+.facet-opt:hover{background:var(--surface-1)}
+.facet-opt.on{color:var(--primary-ink);background:var(--primary-soft)}
+.facet-opt.on span{color:var(--primary-ink)}
+.quick{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:10px}
+.quick .ql{font-size:11.5px;color:var(--text-3);margin-right:2px}
+.qchip{border:1px solid var(--line);background:var(--surface-1);color:var(--text-2);border-radius:6px;padding:4px 10px;
+  font-size:12px;cursor:pointer;transition:.13s}
+.qchip:hover{background:var(--surface-2);color:var(--text);border-color:var(--line-2)}
+.qchip.on{background:var(--primary-soft);border-color:var(--primary-line);color:var(--primary-ink);font-weight:600}
+.note-line{font-size:11.5px;color:var(--text-3);margin-top:8px}
+.spec-row{font-size:11px;color:var(--text-3);margin-top:2px}
+@media(max-width:720px){.facet-btn{max-width:160px}.facet-menu{min-width:190px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <div>
+      <div class="kicker">规格筛选档案 · 31 款 24GB+1TB 机型</div>
+      <h1>24GB 物理内存手机 · <span>全规格筛选</span></h1>
+      <p class="sub">屏幕与刷新率、亮度与调光、制程与 CPU 架构、GPU、内存与 UFS 读写、电池与快充、马达与扬声器、机身防护、系统与内核、维护周期及适配情况，一页交叉筛选。</p>
+    </div>
+    <div class="hd-act">
+      <button class="btn" id="themeBtn" type="button">深色 / 浅色</button>
+    </div>
+  </div>
+</header>
+<div class="wrap">
+  <div class="kpis" id="kpis"></div>
+
+  <div class="sec">
+    <div class="sec-h"><h2>快捷视图</h2><span class="hint">点选常用条件组合，可与下方筛选叠加</span></div>
+    <div class="quick" id="quickBar"></div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><h2>条件筛选</h2><span class="hint" id="count"></span></div>
+    <div class="filters">
+      <div class="frow">
+        <div class="fsearch">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <input id="q" type="search" placeholder="搜机型 / 芯片 / 架构 / GPU / 内核 / 适配说明…">
+        </div>
+        <span class="flabel">视图</span>
+        <div class="tabs" id="viewTabs">
+          <button class="tab on" data-v="table" type="button">表格</button>
+          <button class="tab" data-v="card" type="button">卡片</button>
+        </div>
+      </div>
+      <div class="facet-bar" id="facets"></div>
+      <div class="frow" style="margin-top:8px"><span class="flabel">屏幕与机身</span></div>
+      <div class="facet-bar" id="facetsScreen"></div>
+      <div class="frow" id="tabsRow"></div>
+      <div class="frow">
+        <span class="flabel">排序</span>
+        <select id="sort">
+          <option value="rank">性能排名（强 → 弱）</option>
+          <option value="freq">CPU 最高主频（高 → 低）</option>
+          <option value="bw">内存带宽（高 → 低）</option>
+          <option value="rd">UFS 顺序读取（高 → 低）</option>
+          <option value="bat">电池容量（高 → 低）</option>
+          <option value="chg">有线快充（高 → 低）</option>
+          <option value="wir">无线充电（高 → 低）</option>
+          <option value="price">首发价（低 → 高）</option>
+          <option value="release">发布日期（新 → 旧）</option>
+          <option value="tinker">可玩度（高 → 低）</option>
+          <option value="sec">安全维护截止（晚 → 早）</option>
+          <option value="cur">当前 Android 版本（高 → 低）</option>
+          <option value="refresh">最高刷新率（高 → 低）</option>
+          <option value="bright">峰值亮度（高 → 低）</option>
+          <option value="size">屏幕尺寸（大 → 小）</option>
+          <option value="weight">机身重量（轻 → 重）</option>
+          <option value="thick">机身厚度（薄 → 厚）</option>
+        </select>
+        <button class="btn" id="resetBtn" type="button">重置全部条件</button>
+      </div>
+      <div class="note-line">同一规格的具体器件与调校因批次而异；标称速率与实测速度、维护节奏及适配情况均以具体机型与当前系统版本为准。</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><h2>机型一览</h2><span class="hint" id="sortHint"></span></div>
+    <div id="out"></div>
+  </div>
+</div>
+
+<div class="mask" id="mask"><div class="dlg" id="dlg"></div></div>
+
+<script>
+const DATA = [{"rank":1,"tier":"S","brand":"红魔","model":"红魔 12 Pro+ GOLDEN SAGA 臻金传奇","soc":"第六代骁龙 8 超级至尊版","ram":"LPDDR5T","rom":"UFS 4.1 Pro","combo":"24GB+1TB","spec":"24GB+1TB · LPDDR5T · UFS 4.1 Pro","release":"2026-10-15","price":"未公布","cat":"典藏限量","basis":"2nm 新一代顶配平台，CPU+13% / GPU+44%，LPDDR5T + UFS 4.1 Pro + 主动散热，唯一搭载第六代芯片的 24GB 机型","ship":17,"cur":17,"osu":19,"sec":2029,"kern":"6.18","kbranch":"android17-6.18","ui":"REDMAGIC OS 12","ml":"中","mnote":"红魔 11 Pro 起政策：2 代 Android 大版本升级（17→18→19）+ 3 年安全更新（欧盟/英国 5 年），自全球首发日起算。","bl":"未开放","bnote":"中兴与红魔官方暂未开放引导程序解锁通道。","cu":"暂无公开适配：社区普遍认为 12 代及后续机型的引导解锁通道尚未开放，红魔平板 5 Pro 情况相同。","nbl":"暂无","nnote":"暂未见到稳定的免解锁权限管理方案，更适合作为原厂系统主力机。","line":"—","tinker":1,"advice":"性能规格居首，适合以原厂系统长期使用的用户；若看重系统可玩性，可继续留意后续机型。","conf":"固件核实","vendor":"高通","node":"2nm","nodeFull":"台积电 N2P（2nm）","gen":"第六代 8 系","cpuArch":"Oryon 2+3+3","cpuTop":5.068,"freqTier":"≥4.5GHz","cpuBig":"2×5.068GHz + 3×4.03GHz + 3×3.74GHz（Oryon FlexCache）","gpu":"Adreno 850","gpuClock":"Matrix Cores / Neural Fusion","npu":"Hexagon NPU（+35%，支持 300 亿参数 MoE）","modem":"骁龙 X105（5G NR-NTN 卫星）","wifi":"Wi-Fi 8（4×4）","antutu":"—","memSpeed":"9600","memBW":"76.8","memCh":"双通道 64bit","ufsSrc":"等级典型值","ufsRead":"4250","ufsWrite":"4000","ufsTier":"≥4200 MB/s","cool":"风水双冷 + 液冷","socFull":"第六代骁龙 8 超级至尊版 · 台积电 N2P（2nm）","battery":8400,"charge":120,"wireless":80,"motor":"0815 X 轴线性马达","motorType":"X 轴线性","speaker":"双 1115E 立体对称式扬声器","speakerType":"对称 / 5 磁双扬","batTier":"≥7000mAh","chgTier":"120W","wirTier":"≥80W","screenSize":6.85,"resolution":"2688×1216","resTier":"1.5K","ppi":431,"refresh":185,"refreshTier":"≥165Hz","ltp":"多档自适应","panel":"OLED · 京东方 X10 / X11","screenForm":"直屏","cutout":"屏下前摄","peakBright":5000,"brightTier":"4000–5999nit","brightNote":"局部 5000nit / 全局约 1900nit（英文口径 2000nit）","pwm":"高频 PWM · 未标注频率","touch":"未披露","touchTier":"未披露","ip":"IP68 + IP69（风扇 IPX8）","ipTier":"IP68+IP69","weight":223,"thick":8.55,"jack":"有"},{"rank":2,"tier":"A+","brand":"红魔","model":"红魔 11 Pro+ GOLDEN SAGA 臻金传奇","soc":"第五代骁龙 8 至尊版","ram":"LPDDR5T","rom":"UFS 4.1 Pro","combo":"24GB+1TB","spec":"24GB+1TB · LPDDR5T · UFS 4.1 Pro","release":"2025-10-17","price":"9899","cat":"典藏限量","basis":"同芯片散热最强梯队：风水双冷 + 流金水冷典藏版，LPDDR5T + UFS 4.1 Pro","ship":16,"cur":17,"osu":18,"sec":2028,"kern":"6.12","kbranch":"android16-6.12","ui":"REDMAGIC OS 12","ml":"中","mnote":"2 代 Android 大版本（16→17→18）+ 3 年安全更新（EU/UK 5 年），自全球首发日起算。","bl":"未开放","bnote":"官方未开放引导解锁，社区工具已提供对应适配。","cu":"中兴家族工具箱 v1.2.8-beta2支持 SM8850 离线解锁与 9008 恢复；入手初期建议暂缓联网与系统更新。","nbl":"可行","nnote":"工具箱 18/19 项（GBL/efisp 补丁）支持在不解锁引导程序的前提下配置 KernelSU 权限，并可修复解锁后的指纹校验。","line":"建议停留在 11.0.24 之前版本：该版本后解锁与回锁路径均有调整，且可能触发不可逆状态变更","tinker":5,"advice":"2027 年综合可玩度较高的一款；典藏版溢价明显，若更看重性价比可优先考虑 3 号标准版。入手初期建议暂缓系统更新，并先留存关键分区备份。","conf":"同平台推定","vendor":"高通","node":"3nm","nodeFull":"台积电 N3P（第三代 3nm）","gen":"第五代 8 至尊","cpuArch":"Oryon 2+6","cpuTop":4.6,"freqTier":"≥4.5GHz","cpuBig":"2×Prime 4.6GHz + 6×Performance 3.62GHz（24MB 缓存）","gpu":"Adreno 840","gpuClock":"1.2GHz · 18MB HPM","npu":"Hexagon NPU（+37%，最高 220 tokens/s）","modem":"骁龙 X85（下行 12.5Gbps）","wifi":"Wi-Fi 7 / 蓝牙 6.0","antutu":"约 400 万（V11）","memSpeed":"9600","memBW":"76.8","memCh":"双通道 64bit","ufsSrc":"公开实测","ufsRead":"4143","ufsWrite":"4098","ufsTier":"≤4200 MB/s","cool":"风水双冷 + 水冷","socFull":"第五代骁龙 8 至尊版 · 台积电 N3P（第三代 3nm）","battery":7500,"charge":120,"wireless":80,"motor":"0815 X 轴线性马达","motorType":"X 轴线性","speaker":"1015 + 1115E 双立体扬声器","speakerType":"对称 / 5 磁双扬","batTier":"≥7000mAh","chgTier":"120W","wirTier":"≥80W","screenSize":6.85,"resolution":"2688×1216","resTier":"1.5K","ppi":431,"refresh":144,"refreshTier":"144Hz","ltp":"多档自适应","panel":"AMOLED · 京东方 X10","screenForm":"直屏","cutout":"屏下前摄","peakBright":2000,"brightTier":"2000–3999nit","brightNote":"2000nit 峰值 · 悟空屏 2.0 / 屏占比 95.3%","pwm":"2592Hz PWM","touch":"未披露","touchTier":"未披露","ip":"IPX8","ipTier":"IPX8","weight":230,"thick":8.9,"jack":"有"},{"rank":3,"tier":"A+","brand":"红魔","model":"红魔 11 Pro+（氘锋透明银翼）","soc":"第五代骁龙 8 至尊版","ram":"LPDDR5T","rom":"UFS 4.1 Pro","combo":"24GB+1TB","spec":"24GB+1TB · LPDDR5T · UFS 4.1 Pro","release":"2025-10-17","price":"7699","cat":"游戏手机","basis":"风水双冷散热 + LPDDR5T + UFS 4.1 Pro，与臻金传奇硬件同档，持续性能释放第一梯队","ship":16,"cur":17,"osu":18,"sec":2028,"kern":"6.12","kbranch":"android16-6.12","ui":"REDMAGIC OS 12","ml":"中","mnote":"与臻金传奇硬件同档：2 代 Android 升级 + 3 年安全。","bl":"未开放","bnote":"官方未开放引导解锁，社区工具已提供对应适配。","cu":"中兴家族工具箱 v1.2.8-beta2 支持 SM8850 离线解锁与 9008 恢复；建议仅使用公开版本工具。","nbl":"可行","nnote":"工具箱 18/19 项支持在引导锁保持状态下配置 KernelSU 权限；解锁会清空数据，且可能短暂影响指纹识别。","line":"建议停留在 11.0.24 之前版本，并暂缓系统更新应用","tinker":5,"advice":"与 2 号臻金传奇硬件规格一致、价格低 2200 元，是本系列中性价比与可玩性平衡较好的版本。","conf":"同平台推定","vendor":"高通","node":"3nm","nodeFull":"台积电 N3P（第三代 3nm）","gen":"第五代 8 至尊","cpuArch":"Oryon 2+6","cpuTop":4.6,"freqTier":"≥4.5GHz","cpuBig":"2×Prime 4.6GHz + 6×Performance 3.62GHz（24MB 缓存）","gpu":"Adreno 840","gpuClock":"1.2GHz · 18MB HPM","npu":"Hexagon NPU（+37%，最高 220 tokens/s）","modem":"骁龙 X85（下行 12.5Gbps）","wifi":"Wi-Fi 7 / 蓝牙 6.0","antutu":"约 400 万（V11）","memSpeed":"9600","memBW":"76.8","memCh":"双通道 64bit","ufsSrc":"公开实测","ufsRead":"4143","ufsWrite":"4098","ufsTier":"≤4200 MB/s","cool":"风水双冷 + 水冷","socFull":"第五代骁龙 8 至尊版 · 台积电 N3P（第三代 3nm）","battery":7500,"charge":120,"wireless":80,"motor":"0815 X 轴线性马达","motorType":"X 轴线性","speaker":"1015 + 1115E 双立体扬声器","speakerType":"对称 / 5 磁双扬","batTier":"≥7000mAh","chgTier":"120W","wirTier":"≥80W","screenSize":6.85,"resolution":"2688×1216","resTier":"1.5K","ppi":431,"refresh":144,"refreshTier":"144Hz","ltp":"多档自适应","panel":"AMOLED · 京东方 X10","screenForm":"直屏","cutout":"屏下前摄","peakBright":2000,"brightTier":"2000–3999nit","brightNote":"2000nit 峰值 · 悟空屏 2.0 / 屏占比 95.3%","pwm":"2592Hz PWM","touch":"未披露","touchTier":"未披露","ip":"IPX8","ipTier":"IPX8","weight":230,"thick":8.9,"jack":"有"},{"rank":4,"tier":"A+","brand":"iQOO","model":"iQOO 15 Ultra","soc":"第五代骁龙 8 至尊版","ram":"LPDDR5X Ultra Pro 四通道","rom":"UFS 4.1","combo":"24GB+1TB","spec":"24GB+1TB · LPDDR5X Ultra Pro 四通道 · UFS 4.1","release":"2026-02-04","price":"8199","cat":"影像旗舰","basis":"LPDDR5X Ultra Pro 四通道 + UFS 4.1，内存带宽规格最高；影像旗舰定位，调校较红魔略保守","ship":16,"cur":17,"osu":20,"sec":2031,"kern":"6.12","kbranch":"android16-6.12","ui":"OriginOS 7","ml":"长","mnote":"iQOO 旗舰政策：5 年 Android 大版本升级 + 7 年安全维护（16→20），截至 2027-01 已推 OriginOS 7。","bl":"未开放","bnote":"iQOO 官方社区在 2026-07、2026-11 的回复中均表示暂不开放引导解锁。","cu":"高通平台暂无免拆公开适配；8 Gen2 之后的非联发科机型缺少成熟通道。","nbl":"阶段性","nnote":"理论上可通过 SELinux 宽容模式实现阶段性权限管理（CVE 提权），重启后即失效；成熟度不及天玑平台的同类方案。","line":"—","tinker":2,"advice":"LPDDR5X Ultra Pro 四通道内存带宽突出、安全维护周期较长，适合重度多任务与原厂系统使用。","conf":"同平台推定","vendor":"高通","node":"3nm","nodeFull":"台积电 N3P（第三代 3nm）","gen":"第五代 8 至尊","cpuArch":"Oryon 2+6","cpuTop":4.6,"freqTier":"≥4.5GHz","cpuBig":"2×Prime 4.6GHz + 6×Performance 3.62GHz（24MB 缓存）","gpu":"Adreno 840","gpuClock":"1.2GHz · 18MB HPM","npu":"Hexagon NPU（+37%，最高 220 tokens/s）","modem":"骁龙 X85（下行 12.5Gbps）","wifi":"Wi-Fi 7 / 蓝牙 6.0","antutu":"约 400 万（V11）","memSpeed":"10667","memBW":"85.3","memCh":"四通道","ufsSrc":"公开实测","ufsRead":"4131","ufsWrite":"4129","ufsTier":"≤4200 MB/s","cool":"被动均热板","socFull":"第五代骁龙 8 至尊版 · 台积电 N3P（第三代 3nm）","battery":7400,"charge":100,"wireless":40,"motor":"战锤 MAX 双轴振感马达","motorType":"大体积 / 双轴","speaker":"战鼓大师同轴对称双扬","speakerType":"对称 / 5 磁双扬","batTier":"≥7000mAh","chgTier":"100W","wirTier":"40–79W","screenSize":6.85,"resolution":"3168×1440","resTier":"2K","ppi":508,"refresh":144,"refreshTier":"144Hz","ltp":"LTPO 自适应","panel":"AMOLED · 三星 M14","screenForm":"直屏","cutout":"中置挖孔","peakBright":8000,"brightTier":"≥6000nit","brightNote":"局部 8000nit / 全屏 2600nit / 手动 1000nit","pwm":"高频 PWM · 未标注频率","touch":"未披露","touchTier":"未披露","ip":"IP68 / IP69","ipTier":"IP68+IP69","weight":227,"thick":8.7,"jack":"无"},{"rank":5,"tier":"A+","brand":"荣耀","model":"荣耀 Magic8 RSR 保时捷设计","soc":"第五代骁龙 8 至尊版","ram":"LPDDR5X 至尊版","rom":"UFS 4.0","combo":"24GB+1TB","spec":"24GB+1TB · LPDDR5X 至尊版 · UFS 4.0","release":"2026-01-19","price":"8999","cat":"联名定制","basis":"芯片同档，但 LPDDR5X 至尊版 + UFS 4.0 且无主动散热，极限稳帧弱于电竞机","ship":16,"cur":17,"osu":22,"sec":2032,"kern":"6.12","kbranch":"android16-6.12","ui":"MagicOS 11","ml":"长","mnote":"荣耀 Magic 系列自 Magic7 Pro 起承诺 7 年 Android 大版本 + 7 年安全（EU/UK 明确，购机以国行官网为准）。","bl":"未开放","bnote":"荣耀独立后全系暂未开放官方引导解锁服务。","cu":"暂无长期有效的公开适配。","nbl":"阶段性","nnote":"内核 UAF 阶段性权限方案（CVE-2026-98260 / 64560）：保持引导锁状态、不改动分区、不清数据，但重启失效，成功率约六成，且存在内核异常风险。","line":"—","tinker":1,"advice":"维护周期在列表中居前，更适合作为长期持有的原厂主力机。","conf":"同平台推定","vendor":"高通","node":"3nm","nodeFull":"台积电 N3P（第三代 3nm）","gen":"第五代 8 至尊","cpuArch":"Oryon 2+6","cpuTop":4.6,"freqTier":"≥4.5GHz","cpuBig":"2×Prime 4.6GHz + 6×Performance 3.62GHz（24MB 缓存）","gpu":"Adreno 840","gpuClock":"1.2GHz · 18MB HPM","npu":"Hexagon NPU（+37%，最高 220 tokens/s）","modem":"骁龙 X85（下行 12.5Gbps）","wifi":"Wi-Fi 7 / 蓝牙 6.0","antutu":"约 400 万（V11）","memSpeed":"9600","memBW":"76.8","memCh":"双通道 64bit","ufsSrc":"等级典型值","ufsRead":"4200","ufsWrite":"2800","ufsTier":"≥4200 MB/s","cool":"被动均热板","socFull":"第五代骁龙 8 至尊版 · 台积电 N3P（第三代 3nm）","battery":7200,"charge":120,"wireless":80,"motor":"X 轴超线性马达","motorType":"X 轴线性","speaker":"立体声双扬声器 · HONOR Sound 环绕低音炮","speakerType":"立体声双扬","batTier":"≥7000mAh","chgTier":"120W","wirTier":"≥80W","screenSize":6.71,"resolution":"1256×2808","resTier":"FHD+","ppi":458,"refresh":120,"refreshTier":"120Hz","ltp":"LTPO 自适应","panel":"OLED · 未披露厂商","screenForm":"等深微四曲屏","cutout":"中置挖孔","peakBright":6000,"brightTier":"≥6000nit","brightNote":"HDR 6000nit / 全局 1800nit / 20% 窗口 4000nit","pwm":"高频 PWM · 未标注频率","touch":"未披露","touchTier":"未披露","ip":"IP68 + IP69 + IP69K","ipTier":"IP69K","weight":239,"thick":8.45,"jack":"无"},{"rank":6,"tier":"A","brand":"红魔","model":"红魔 10S Pro+（氘锋透明银翼）","soc":"骁龙 8 至尊领先版","ram":"LPDDR5T 四通道","rom":"UFS 4.1 Pro","combo":"24GB+1TB","spec":"24GB+1TB · LPDDR5T 四通道 · UFS 4.1 Pro","release":"2025-05-26","price":"7499","cat":"游戏手机","basis":"骁龙8至尊版超频版（CPU 4.47GHz / GPU 1200MHz），液金直触 + 风扇，鲁大师 2025Q3 整机性能榜冠军","ship":15,"cur":17,"osu":17,"sec":2028,"kern":"6.6","kbranch":"android15-6.6","ui":"REDMAGIC OS 11/12","ml":"中","mnote":"红魔 10 系列：出厂 Android 15，按 2 代大版本升级覆盖至 Android 17；安全维护约 3 年。","bl":"未开放","bnote":"官方未开放引导解锁，中兴家族工具箱已覆盖 10 系列。","cu":"中兴家族工具箱 v1.2.8-beta2 提供引导解锁与 9008 恢复支持。","nbl":"可行","nnote":"工具箱 18/19 项支持在引导锁保持状态下配置 KernelSU 权限。","line":"建议停留在 11.0.13 之前版本，该版本后解锁路径有所收紧","tinker":4,"advice":"骁龙 8 至尊领先版超频搭配主动散热，社区适配成熟、价格低于 11 Pro+，可玩性价比较佳。","conf":"同平台推定","vendor":"高通","node":"3nm","nodeFull":"台积电 N3E（第二代 3nm）","gen":"骁龙 8 至尊","cpuArch":"Oryon 2+6","cpuTop":4.47,"freqTier":"4.0–4.5GHz","cpuBig":"2×超级核 4.47GHz + 6×性能核 3.53GHz（24MB 缓存）","gpu":"Adreno 830","gpuClock":"1.2GHz · 12MB GMEM","npu":"Hexagon NPU（+45%，70+ tokens/s）","modem":"骁龙 X80（下行 10Gbps）","wifi":"Wi-Fi 7 / UWB","antutu":"—","memSpeed":"9600","memBW":"76.8","memCh":"四通道","ufsSrc":"公开实测","ufsRead":"4254","ufsWrite":"3843","ufsTier":"≥4200 MB/s","cool":"风冷 + 液冷","socFull":"骁龙 8 至尊领先版 · 台积电 N3E（第二代 3nm）","battery":7500,"charge":120,"wireless":0,"motor":"X 轴线性马达（型号未披露）","motorType":"X 轴线性","speaker":"立体声双扬声器","speakerType":"立体声双扬","batTier":"≥7000mAh","chgTier":"120W","wirTier":"不支持","screenSize":6.85,"resolution":"2688×1216","resTier":"1.5K","ppi":431,"refresh":144,"refreshTier":"144Hz","ltp":"多档自适应","panel":"AMOLED · 未披露厂商","screenForm":"直屏","cutout":"屏下前摄","peakBright":2000,"brightTier":"2000–3999nit","brightNote":"2000nit 峰值 · 悟空屏","pwm":"2592Hz PWM","touch":"未披露","touchTier":"未披露","ip":"IP54","ipTier":"IP54","weight":229,"thick":8.9,"jack":"有"},{"rank":7,"tier":"A-","brand":"红魔","model":"红魔 10 Pro+ GOLDEN SAGA 臻金传奇","soc":"骁龙 8 至尊版","ram":"LPDDR5X Ultra","rom":"UFS 4.1 Pro","combo":"24GB+1TB","spec":"24GB+1TB · LPDDR5X Ultra · UFS 4.1 Pro","release":"2024-11-13","price":"9699","cat":"典藏限量","basis":"LPDDR5X Ultra + UFS 4.1 Pro + 主动散热，与暗夜骑士硬件相同，典藏版配色","ship":15,"cur":17,"osu":17,"sec":2027,"kern":"6.6","kbranch":"android15-6.6","ui":"REDMAGIC OS 11/12","ml":"中","mnote":"与暗夜骑士硬件相同：2 代 Android 升级 + 3 年安全，典藏配色。","bl":"未开放","bnote":"官方未开放引导解锁，社区工具箱已覆盖。","cu":"中兴家族工具箱 v1.2.8-beta2 提供引导解锁支持。","nbl":"可行","nnote":"工具箱 18/19 项支持免解锁配置 KernelSU 权限。","line":"建议停留在 11.0.13 之前版本","tinker":4,"advice":"与 8 号暗夜骑士硬件一致、仅配色不同，选购时可优先参考 8 号。","conf":"同平台推定","vendor":"高通","node":"3nm","nodeFull":"台积电 N3E（第二代 3nm）","gen":"骁龙 8 至尊","cpuArch":"Oryon 2+6","cpuTop":4.32,"freqTier":"4.0–4.5GHz","cpuBig":"2×超级核 4.32GHz + 6×性能核 3.53GHz（24MB 缓存）","gpu":"Adreno 830","gpuClock":"1.1GHz · 12MB GMEM","npu":"Hexagon NPU（+45%，70+ tokens/s）","modem":"骁龙 X80（下行 10Gbps）","wifi":"Wi-Fi 7 / UWB","antutu":"约 300 万（V10）","memSpeed":"9600","memBW":"76.8","memCh":"双通道 64bit","ufsSrc":"等级典型值","ufsRead":"4250","ufsWrite":"4000","ufsTier":"≥4200 MB/s","cool":"风冷","socFull":"骁龙 8 至尊版 · 台积电 N3E（第二代 3nm）","battery":7050,"charge":120,"wireless":0,"motor":"X 轴线性马达","motorType":"X 轴线性","speaker":"双 1115K 线性扬声器（5 磁 · DTS:X Ultra）","speakerType":"对称 / 5 磁双扬","batTier":"≥7000mAh","chgTier":"120W","wirTier":"不支持","screenSize":6.85,"resolution":"2688×1216","resTier":"1.5K","ppi":431,"refresh":144,"refreshTier":"144Hz","ltp":"多档自适应","panel":"AMOLED · 京东方 Q9+","screenForm":"直屏","cutout":"屏下前摄","peakBright":2000,"brightTier":"2000–3999nit","brightNote":"2000nit 峰值 · 1.25mm 窄边框","pwm":"未披露","touch":"未披露","touchTier":"未披露","ip":"IP54","ipTier":"IP54","weight":229,"thick":8.9,"jack":"有"},{"rank":8,"tier":"A-","brand":"红魔","model":"红魔 10 Pro+（暗夜骑士）","soc":"骁龙 8 至尊版","ram":"LPDDR5X Ultra","rom":"UFS 4.1 Pro","combo":"24GB+1TB","spec":"24GB+1TB · LPDDR5X Ultra · UFS 4.1 Pro","release":"2024-11-13","price":"7499","cat":"游戏手机","basis":"鲁大师 2025Q3 整机性能榜第二（188.5 万分），散热与性能释放仅次于自家 10S Pro+","ship":15,"cur":17,"osu":17,"sec":2027,"kern":"6.6","kbranch":"android15-6.6","ui":"REDMAGIC OS 11/12","ml":"中","mnote":"红魔 10 Pro+：2 代大版本升级（15→16→17）+ 3 年安全更新。","bl":"未开放","bnote":"官方未开放引导解锁，中兴家族工具箱已覆盖。","cu":"中兴家族工具箱 v1.2.8-beta2 提供一键引导解锁与 9008 恢复；建议留意固件版本。","nbl":"可行","nnote":"工具箱 18/19 项支持在引导锁保持状态下配置 KernelSU 权限。","line":"建议停留在 11.0.13 之前版本，入手后暂缓系统更新","tinker":4,"advice":"LPDDR5X Ultra + UFS 4.1 Pro 搭配主动散热，在 2024 年机型中社区适配较为完整。","conf":"同平台推定","vendor":"高通","node":"3nm","nodeFull":"台积电 N3E（第二代 3nm）","gen":"骁龙 8 至尊","cpuArch":"Oryon 2+6","cpuTop":4.32,"freqTier":"4.0–4.5GHz","cpuBig":"2×超级核 4.32GHz + 6×性能核 3.53GHz（24MB 缓存）","gpu":"Adreno 830","gpuClock":"1.1GHz · 12MB GMEM","npu":"Hexagon NPU（+45%，70+ tokens/s）","modem":"骁龙 X80（下行 10Gbps）","wifi":"Wi-Fi 7 / UWB","antutu":"约 300 万（V10）","memSpeed":"9600","memBW":"76.8","memCh":"双通道 64bit","ufsSrc":"等级典型值","ufsRead":"4250","ufsWrite":"4000","ufsTier":"≥4200 MB/s","cool":"风冷","socFull":"骁龙 8 至尊版 · 台积电 N3E（第二代 3nm）","battery":7050,"charge":120,"wireless":0,"motor":"X 轴线性马达","motorType":"X 轴线性","speaker":"双 1115K 线性扬声器（5 磁 · DTS:X Ultra）","speakerType":"对称 / 5 磁双扬","batTier":"≥7000mAh","chgTier":"120W","wirTier":"不支持","screenSize":6.85,"resolution":"2688×1216","resTier":"1.5K","ppi":431,"refresh":144,"refreshTier":"144Hz","ltp":"多档自适应","panel":"AMOLED · 京东方 Q9+","screenForm":"直屏","cutout":"屏下前摄","peakBright":2000,"brightTier":"2000–3999nit","brightNote":"2000nit 峰值 · 1.25mm 窄边框","pwm":"未披露","touch":"未披露","touchTier":"未披露","ip":"IP54","ipTier":"IP54","weight":229,"thick":8.9,"jack":"有"},{"rank":9,"tier":"A-","brand":"ROG","model":"ROG 游戏手机 9 Pro Edition","soc":"骁龙 8 至尊版","ram":"LPDDR5X","rom":"UFS 4.0","combo":"24GB+1TB","spec":"24GB+1TB · LPDDR5X · UFS 4.0","release":"2024-11-19","price":"8499","cat":"游戏手机","basis":"电竞定位 + 盒附酷冷风扇 X Pro；存储为 LPDDR5X / UFS 4.0，略逊红魔 10 Pro+","ship":15,"cur":17,"osu":17,"sec":2028,"kern":"6.6","kbranch":"android15-6.6","ui":"ROG OS","ml":"中","mnote":"华硕统一政策：仅 2 次 Android 大版本升级（15→16→17）；官方 EOS 清单软件支持至 2029，海外安全更新 4 年。","bl":"通道关闭","bnote":"华硕官方于 2026-01 确认：2024 年 1 月后机型不再提供解锁工具，旧版工具亦已从官网下架。","cu":"暂无可靠适配；相关工具需连接华硕服务器，留存旧版文件亦无法完成验证。","nbl":"暂无","nnote":"ROG 6–9 全系暂无稳定可用的免解锁权限管理方案。","line":"—","tinker":1,"advice":"电竞体验与主动散热出色，但系统自由度有限，更适合偏好原厂体验的用户。","conf":"同平台推定","vendor":"高通","node":"3nm","nodeFull":"台积电 N3E（第二代 3nm）","gen":"骁龙 8 至尊","cpuArch":"Oryon 2+6","cpuTop":4.32,"freqTier":"4.0–4.5GHz","cpuBig":"2×超级核 4.32GHz + 6×性能核 3.53GHz（24MB 缓存）","gpu":"Adreno 830","gpuClock":"1.1GHz · 12MB GMEM","npu":"Hexagon NPU（+45%，70+ tokens/s）","modem":"骁龙 X80（下行 10Gbps）","wifi":"Wi-Fi 7 / UWB","antutu":"约 300 万（V10）","memSpeed":"8533","memBW":"68.3","memCh":"双通道 64bit","ufsSrc":"等级典型值","ufsRead":"4200","ufsWrite":"2800","ufsTier":"≥4200 MB/s","cool":"风冷 + 矩阵式液冷","socFull":"骁龙 8 至尊版 · 台积电 N3E（第二代 3nm）","battery":5800,"charge":65,"wireless":15,"motor":"X 轴线性马达","motorType":"X 轴线性","speaker":"5 磁 1115K 线性双扬声器 · Hi-Res / Dirac Virtuo","speakerType":"对称 / 5 磁双扬","batTier":"5000–5999mAh","chgTier":"≤65W","wirTier":"15W","screenSize":6.78,"resolution":"2400×1080","resTier":"FHD+","ppi":388,"refresh":165,"refreshTier":"≥165Hz","ltp":"LTPO 自适应","panel":"AMOLED · 三星 E6","screenForm":"直屏","cutout":"中置挖孔","peakBright":2500,"brightTier":"2000–3999nit","brightNote":"峰值 2500nit / 全局 1600nit；游戏模式最高 185Hz","pwm":"高频 PWM · 未标注频率","touch":"未披露","touchTier":"未披露","ip":"IP68","ipTier":"IP68","weight":227,"thick":8.9,"jack":"有"},{"rank":10,"tier":"A-","brand":"一加","model":"一加 13","soc":"骁龙 8 至尊版","ram":"LPDDR5X","rom":"UFS 4.0","combo":"24GB+1TB","spec":"24GB+1TB · LPDDR5X · UFS 4.0","release":"2024-10-31","price":"5999","cat":"影像旗舰","basis":"鲁大师 2025Q3 整机性能榜第四（180.7 万分），非游戏手机中性能调校最激进之一","ship":15,"cur":17,"osu":19,"sec":2031,"kern":"6.6","kbranch":"android15-6.6","ui":"ColorOS 17","ml":"长","mnote":"一加 13：4 个 Android 大版本（16/17/18/19）+ 6 年安全更新至 2031-01；ColorOS 17 已推送。","bl":"限量开放","bnote":"ColorOS 17 深度测试规则：账号满 60 天、实名与人脸核验、本机登录 7 天、一年内不超过 4 台设备、每月 1 日开放名额、审核约 7 个工作日、资格 14 天内有效。","cu":"9008 免授权路径在尚未状态锁定的版本上仍可用，具体见版本提示。","nbl":"阶段性","nnote":"骁龙 8 至尊可尝试 SELinux 宽容模式实现阶段性权限管理；完成引导解锁后，Magisk / KernelSU 生态较为完整。","line":"建议停留在 16.0.8.xxx 之前版本：该版本后状态锁定范围扩大；16.0.3.500 亦有影响，但低于 16.0.8 的版本仍可使用新版免授权 9008 路径","tinker":4,"advice":"性能、7 年维护与官方/社区双路径兼顾，综合最为均衡；计划入手建议先暂缓系统更新。","conf":"固件核实（6.6.66-android15-8）","vendor":"高通","node":"3nm","nodeFull":"台积电 N3E（第二代 3nm）","gen":"骁龙 8 至尊","cpuArch":"Oryon 2+6","cpuTop":4.32,"freqTier":"4.0–4.5GHz","cpuBig":"2×超级核 4.32GHz + 6×性能核 3.53GHz（24MB 缓存）","gpu":"Adreno 830","gpuClock":"1.1GHz · 12MB GMEM","npu":"Hexagon NPU（+45%，70+ tokens/s）","modem":"骁龙 X80（下行 10Gbps）","wifi":"Wi-Fi 7 / UWB","antutu":"约 300 万（V10）","memSpeed":"8533","memBW":"68.3","memCh":"双通道 64bit","ufsSrc":"等级典型值","ufsRead":"4200","ufsWrite":"2800","ufsTier":"≥4200 MB/s","cool":"被动均热板","socFull":"骁龙 8 至尊版 · 台积电 N3E（第二代 3nm）","battery":6000,"charge":100,"wireless":50,"motor":"仿生振感马达 Turbo（超大 X 轴）","motorType":"大体积 / 双轴","speaker":"超线性立体声双扬声器","speakerType":"超线性双扬","batTier":"6000–6999mAh","chgTier":"100W","wirTier":"40–79W","screenSize":6.82,"resolution":"3168×1440","resTier":"2K","ppi":510,"refresh":120,"refreshTier":"120Hz","ltp":"LTPO 自适应","panel":"AMOLED · 京东方东方屏","screenForm":"全等深柔边直屏","cutout":"中置挖孔","peakBright":4500,"brightTier":"4000–5999nit","brightNote":"局部 4500nit / HBM 1600nit / 典型 800nit","pwm":"全亮度类 DC / 明眸低频闪","touch":"未披露","touchTier":"未披露","ip":"IP68 + IP69","ipTier":"IP68+IP69","weight":213,"thick":8.5,"jack":"无"},{"rank":11,"tier":"A-","brand":"荣耀","model":"荣耀 Magic7 RSR 保时捷设计","soc":"骁龙 8 至尊版","ram":"LPDDR5X","rom":"UFS 4.0","combo":"24GB+1TB","spec":"24GB+1TB · LPDDR5X · UFS 4.0","release":"2024-12-23","price":"8999","cat":"联名定制","basis":"同芯片影像旗舰，调度偏均衡，散热规模低于电竞与性能旗舰","ship":15,"cur":17,"osu":21,"sec":2031,"kern":"6.6","kbranch":"android15-6.6","ui":"MagicOS 11","ml":"长","mnote":"荣耀 Magic7 Pro 起 7 年 OS + 7 年安全（Magic7 RSR 2024-12 首发，口径以官网为准）。","bl":"未开放","bnote":"荣耀全系暂未开放官方引导解锁。","cu":"暂无长期有效的公开适配。","nbl":"阶段性","nnote":"内核 UAF 阶段性权限方案（CVE-2026-98260 等），重启即失效，不清除数据。","line":"—","tinker":1,"advice":"影像与长期维护表现突出，更适合原厂系统长期使用。","conf":"同平台推定","vendor":"高通","node":"3nm","nodeFull":"台积电 N3E（第二代 3nm）","gen":"骁龙 8 至尊","cpuArch":"Oryon 2+6","cpuTop":4.32,"freqTier":"4.0–4.5GHz","cpuBig":"2×超级核 4.32GHz + 6×性能核 3.53GHz（24MB 缓存）","gpu":"Adreno 830","gpuClock":"1.1GHz · 12MB GMEM","npu":"Hexagon NPU（+45%，70+ tokens/s）","modem":"骁龙 X80（下行 10Gbps）","wifi":"Wi-Fi 7 / UWB","antutu":"约 300 万（V10）","memSpeed":"8533","memBW":"68.3","memCh":"双通道 64bit","ufsSrc":"等级典型值","ufsRead":"4200","ufsWrite":"2800","ufsTier":"≥4200 MB/s","cool":"被动均热板","socFull":"骁龙 8 至尊版 · 台积电 N3E（第二代 3nm）","battery":5850,"charge":100,"wireless":80,"motor":"X 轴超线性马达","motorType":"X 轴线性","speaker":"环绕重低音双扬声器 · DTS:X Ultra","speakerType":"立体声双扬","batTier":"5000–5999mAh","chgTier":"100W","wirTier":"≥80W","screenSize":6.8,"resolution":"1280×2800","resTier":"FHD+","ppi":453,"refresh":120,"refreshTier":"120Hz","ltp":"LTPO 自适应","panel":"OLED · 未披露厂商","screenForm":"等深微四曲屏","cutout":"中置挖孔","peakBright":5000,"brightTier":"4000–5999nit","brightNote":"HDR 5000nit / 全局 1600nit","pwm":"高频 PWM · 未标注频率","touch":"未披露","touchTier":"未披露","ip":"IP68 + IP69","ipTier":"IP68+IP69","weight":228,"thick":8.8,"jack":"无"},{"rank":12,"tier":"A-","brand":"努比亚","model":"努比亚 Z70S Ultra 摄影师版","soc":"骁龙 8 至尊版","ram":"LPDDR5X","rom":"UFS 4.0","combo":"24GB+1TB","spec":"24GB+1TB · LPDDR5X · UFS 4.0","release":"2025-04-28","price":"6299","cat":"影像旗舰","basis":"2025 年后续优化版本，同芯片同内存规格，影像优先调校","ship":15,"cur":17,"osu":17,"sec":2028,"kern":"6.6","kbranch":"android15-6.6","ui":"MyOS 12","ml":"中","mnote":"努比亚/红魔同集团：约 2 代大版本升级（15→16→17）+ 3 年安全更新。","bl":"未开放","bnote":"官方未开放引导解锁。","cu":"中兴家族工具箱明确支持 Z70 Ultra / Z80 Ultra；Z70S Ultra 属同系同平台，购前需核对具体设备代号。","nbl":"可行","nnote":"同系工具箱 18/19 项支持免解锁配置 KernelSU 权限（Z70S 仍需按机型确认）。","line":"Z70 Ultra 建议停留在 2.0.13 之前版本；同系机型入手后建议暂缓系统更新","tinker":3,"advice":"真全面屏与影像旗舰定位，解锁适配成熟度略低于 Z70 Ultra，购前建议先核对机型代号。","conf":"同平台推定","vendor":"高通","node":"3nm","nodeFull":"台积电 N3E（第二代 3nm）","gen":"骁龙 8 至尊","cpuArch":"Oryon 2+6","cpuTop":4.32,"freqTier":"4.0–4.5GHz","cpuBig":"2×超级核 4.32GHz + 6×性能核 3.53GHz（24MB 缓存）","gpu":"Adreno 830","gpuClock":"1.1GHz · 12MB GMEM","npu":"Hexagon NPU（+45%，70+ tokens/s）","modem":"骁龙 X80（下行 10Gbps）","wifi":"Wi-Fi 7 / UWB","antutu":"约 300 万（V10）","memSpeed":"8533","memBW":"68.3","memCh":"双通道 64bit","ufsSrc":"等级典型值","ufsRead":"4200","ufsWrite":"2800","ufsTier":"≥4200 MB/s","cool":"被动均热板","socFull":"骁龙 8 至尊版 · 台积电 N3E（第二代 3nm）","battery":6600,"charge":80,"wireless":0,"motor":"X 轴线性马达","motorType":"X 轴线性","speaker":"双扬声器 · DTS:X Ultra","speakerType":"立体声双扬","batTier":"6000–6999mAh","chgTier":"80W","wirTier":"不支持","screenSize":6.85,"resolution":"2688×1216","resTier":"1.5K","ppi":431,"refresh":144,"refreshTier":"144Hz","ltp":"多档自适应","panel":"AMOLED · 京东方","screenForm":"直屏","cutout":"屏下前摄","peakBright":2000,"brightTier":"2000–3999nit","brightNote":"局部峰值 2000nit · 第七代 UDC / 100% DCI-P3","pwm":"未披露","touch":"未披露","touchTier":"未披露","ip":"IP68 + IP69","ipTier":"IP68+IP69","weight":228,"thick":8.6,"jack":"无"},{"rank":13,"tier":"A-","brand":"努比亚","model":"努比亚 Z70 Ultra","soc":"骁龙 8 至尊版","ram":"LPDDR5X","rom":"UFS 4.0","combo":"24GB+1TB","spec":"24GB+1TB · LPDDR5X · UFS 4.0","release":"2024-11-21","price":"6299","cat":"影像旗舰","basis":"1.5K 屏下真全面屏，骁龙8至尊版 + LPDDR5X / UFS 4.0，调度保守","ship":15,"cur":17,"osu":17,"sec":2027,"kern":"6.6","kbranch":"android15-6.6","ui":"MyOS 12","ml":"中","mnote":"努比亚 Z70 Ultra：2 代大版本升级 + 3 年安全更新。","bl":"未开放","bnote":"官方未开放引导解锁，中兴家族工具箱已覆盖。","cu":"中兴家族工具箱 v1.2.8-beta2 明确适配 Nubia Z70 Ultra，支持离线引导解锁。","nbl":"可行","nnote":"工具箱 18/19 项支持在引导锁保持状态下配置 KernelSU 权限。","line":"建议停留在 2.0.13 之前版本，入手初期暂缓联网与系统更新","tinker":4,"advice":"屏下前摄搭配骁龙 8 至尊版，在努比亚系中适配最成熟，兼顾影像与可玩性。","conf":"同平台推定","vendor":"高通","node":"3nm","nodeFull":"台积电 N3E（第二代 3nm）","gen":"骁龙 8 至尊","cpuArch":"Oryon 2+6","cpuTop":4.32,"freqTier":"4.0–4.5GHz","cpuBig":"2×超级核 4.32GHz + 6×性能核 3.53GHz（24MB 缓存）","gpu":"Adreno 830","gpuClock":"1.1GHz · 12MB GMEM","npu":"Hexagon NPU（+45%，70+ tokens/s）","modem":"骁龙 X80（下行 10Gbps）","wifi":"Wi-Fi 7 / UWB","antutu":"约 300 万（V10）","memSpeed":"8533","memBW":"68.3","memCh":"双通道 64bit","ufsSrc":"等级典型值","ufsRead":"4200","ufsWrite":"2800","ufsTier":"≥4200 MB/s","cool":"被动均热板","socFull":"骁龙 8 至尊版 · 台积电 N3E（第二代 3nm）","battery":6150,"charge":80,"wireless":0,"motor":"X 轴线性马达","motorType":"X 轴线性","speaker":"双扬声器 · DTS:X Ultra / Hi-Fi","speakerType":"立体声双扬","batTier":"6000–6999mAh","chgTier":"80W","wirTier":"不支持","screenSize":6.85,"resolution":"2688×1216","resTier":"1.5K","ppi":431,"refresh":144,"refreshTier":"144Hz","ltp":"多档自适应","panel":"AMOLED · 京东方","screenForm":"直屏","cutout":"屏下前摄","peakBright":2000,"brightTier":"2000–3999nit","brightNote":"局部峰值 2000nit · 第七代 UDC / 第二代龙犀玻璃","pwm":"未披露","touch":"未披露","touchTier":"未披露","ip":"IP68 + IP69","ipTier":"IP68+IP69","weight":228,"thick":8.6,"jack":"无"},{"rank":14,"tier":"B+","brand":"真我","model":"真我 GT7 阿斯顿马丁 F1 限量版","soc":"天玑 9400+","ram":"LPDDR5X","rom":"UFS 4.0","combo":"24GB+1TB","spec":"24GB+1TB · LPDDR5X · UFS 4.0","release":"2025-05-29","price":"4299","cat":"联名定制","basis":"安兔兔 SoC 均分约 180 万，低于骁龙8至尊版（约 207 万）；但性能旗舰调校激进，整机差距小于芯片差距","ship":15,"cur":17,"osu":19,"sec":2029,"kern":"6.6","kbranch":"android15-6.6","ui":"ColorOS 17","ml":"中长","mnote":"真我 GT 系列：约 4 年系统维护（15→19）；2026-10 起 realme UI 7 切换至 ColorOS 17，GT 7 在首批名单。","bl":"限量开放","bnote":"升级 ColorOS 17 后需走深度测试（与 OPPO / 一加新规一致：60 天账号、实名与人脸核验、本机 7 天、每月 1 日开放名额）。","cu":"联发科 Preloader ASN.1 证书解析路径 / BROM 适配较活跃（仅限 MTK 平台，适用范围随系统更新变化）。","nbl":"阶段性","nnote":"联发科公开路径可实现阶段性权限管理；官方通道与社区适配均需留意当前系统版本。","line":"入手后建议暂缓系统更新，避免适配路径随补丁调整","tinker":3,"advice":"天玑 9400+ 搭配 4299 元定价，是表中入门门槛最低的 24GB 新旗舰，MTK 平台社区适配相对活跃。","conf":"同平台推定","vendor":"联发科","node":"3nm","nodeFull":"台积电 N3E（第三代 3nm）","gen":"天玑 9400","cpuArch":"全大核 X925+X4+A720","cpuTop":3.73,"freqTier":"3.5–4.0GHz","cpuBig":"1×X925 3.73GHz + 3×X4 + 4×A720（L3 12MB + SLC 10MB）","gpu":"Immortalis-G925 MC12","gpuClock":"12 核 · 硬件光追","npu":"NPU 890（支持 MoE / FP8）","modem":"5G R17（Sub-6GHz + 毫米波）","wifi":"Wi-Fi 7 / 蓝牙 6.0","antutu":"—","memSpeed":"8533","memBW":"68.3","memCh":"双通道 64bit","ufsSrc":"等级典型值","ufsRead":"4200","ufsWrite":"2800","ufsTier":"≥4200 MB/s","cool":"被动均热板","socFull":"天玑 9400+ · 台积电 N3E（第三代 3nm）","battery":7200,"charge":100,"wireless":0,"motor":"未披露","motorType":"未披露","speaker":"未披露（同系立体声双扬声器）","speakerType":"立体声双扬","batTier":"≥7000mAh","chgTier":"100W","wirTier":"不支持","screenSize":6.8,"resolution":"2800×1280","resTier":"1.5K","ppi":453,"refresh":144,"refreshTier":"144Hz","ltp":"多档自适应","panel":"OLED · 京东方 Q10","screenForm":"直屏","cutout":"中置挖孔","peakBright":6500,"brightTier":"≥6000nit","brightNote":"局部 6500nit / 全局 1800nit / 手动 1000nit","pwm":"4608Hz PWM","touch":"2600Hz 瞬时 / 340Hz 常规","touchTier":"≥2000Hz 瞬时","ip":"IP66 + IP68 + IP69","ipTier":"IP68+IP69","weight":209,"thick":8.68,"jack":"无"},{"rank":15,"tier":"B","brand":"红魔","model":"红魔 9S Pro+（暗夜骑士）","soc":"骁龙 8 Gen 3 领先版","ram":"LPDDR5X","rom":"UFS 4.0","combo":"24GB+1TB","spec":"24GB+1TB · LPDDR5X · UFS 4.0","release":"2024-07-03","price":"6999","cat":"游戏手机","basis":"Gen3 超频版 + 主动散热，同芯片性能释放天花板","ship":14,"cur":16,"osu":16,"sec":2027,"kern":"6.1","kbranch":"android14-6.1","ui":"REDMAGIC OS 11","ml":"短","mnote":"红魔 9 系列老政策：约 2 代大版本（14→15→16），安全维护接近尾声。","bl":"未开放","bnote":"官方未开放引导解锁；社区对红魔 1–9 代留有旧版适配记录。","cu":"中兴家族工具箱老机型路线覆盖 1–9 代，具体以机型代号核实，并建议维持原固件版本。","nbl":"阶段性","nnote":"老高通平台可尝试 SELinux 宽容模式实现阶段性权限管理；免解锁 KernelSU 适配主要覆盖 10/11 代。","line":"建议维持当前系统版本，避免旧有适配路径随更新调整","tinker":3,"advice":"价格适中且主动散热表现不错，但维护已近尾声，更适合作为备用玩机或二手选择。","conf":"同平台推定","vendor":"高通","node":"4nm","nodeFull":"台积电 N4P（4nm）","gen":"骁龙 8 Gen 3","cpuArch":"1+5+2 Cortex-X4","cpuTop":3.39,"freqTier":"<3.5GHz","cpuBig":"1×X4 3.39GHz + 5×A720（3.15/2.96GHz）+ 2×A520 2.27GHz","gpu":"Adreno 750","gpuClock":"1.0GHz · 硬件光追","npu":"Hexagon NPU（34 TOPS）","modem":"骁龙 X75（下行 10Gbps）","wifi":"Wi-Fi 7 / 蓝牙 5.4","antutu":"约 235 万（V10）","memSpeed":"8533","memBW":"68.3","memCh":"双通道 64bit","ufsSrc":"等级典型值","ufsRead":"4200","ufsWrite":"2800","ufsTier":"≥4200 MB/s","cool":"风冷","socFull":"骁龙 8 Gen 3 领先版 · 台积电 N4P（4nm）","battery":5500,"charge":165,"wireless":0,"motor":"0815 超线性巨型马达","motorType":"大体积 / 双轴","speaker":"双 1115K 线性扬声器 · DTS:X Ultra","speakerType":"对称 / 5 磁双扬","batTier":"5000–5999mAh","chgTier":"≥150W","wirTier":"不支持","screenSize":6.8,"resolution":"2480×1116","resTier":"1.5K","ppi":400,"refresh":120,"refreshTier":"120Hz","ltp":"多档自适应","panel":"AMOLED · 京东方 Q9+","screenForm":"直屏","cutout":"屏下前摄","peakBright":1600,"brightTier":"<2000nit","brightNote":"1600nit 峰值 · 第六代 UDC","pwm":"未披露","touch":"未披露","touchTier":"未披露","ip":"未标注","ipTier":"未标注","weight":229,"thick":8.9,"jack":"有"},{"rank":16,"tier":"B","brand":"努比亚","model":"努比亚 Z60 Ultra 领先版","soc":"骁龙 8 Gen 3 领先版","ram":"LPDDR5X","rom":"UFS 4.0","combo":"24GB+1TB","spec":"24GB+1TB · LPDDR5X · UFS 4.0","release":"2024-07-23","price":"5999","cat":"影像旗舰","basis":"3.4GHz 领先版芯片，影像旗舰调校，弱于红魔 9S Pro+","ship":14,"cur":16,"osu":16,"sec":2027,"kern":"6.1","kbranch":"android14-6.1","ui":"MyOS","ml":"短","mnote":"努比亚 Z60 Ultra 领先版：约 2 代大版本升级（14→15→16），维护周期偏短。","bl":"未开放","bnote":"官方未开放引导解锁。","cu":"老中兴系适配需逐机型核实，暂无统一工具保证。","nbl":"阶段性","nnote":"8 Gen3 领先版可尝试 SELinux 宽容模式实现阶段性权限管理。","line":"建议维持当前系统版本","tinker":2,"advice":"影像有特色，但解锁适配与维护确定性均不及同门 Z70 Ultra。","conf":"同平台推定","vendor":"高通","node":"4nm","nodeFull":"台积电 N4P（4nm）","gen":"骁龙 8 Gen 3","cpuArch":"1+5+2 Cortex-X4","cpuTop":3.39,"freqTier":"<3.5GHz","cpuBig":"1×X4 3.39GHz + 5×A720（3.15/2.96GHz）+ 2×A520 2.27GHz","gpu":"Adreno 750","gpuClock":"1.0GHz · 硬件光追","npu":"Hexagon NPU（34 TOPS）","modem":"骁龙 X75（下行 10Gbps）","wifi":"Wi-Fi 7 / 蓝牙 5.4","antutu":"约 235 万（V10）","memSpeed":"8533","memBW":"68.3","memCh":"双通道 64bit","ufsSrc":"等级典型值","ufsRead":"4200","ufsWrite":"2800","ufsTier":"≥4200 MB/s","cool":"被动均热板","socFull":"骁龙 8 Gen 3 领先版 · 台积电 N4P（4nm）","battery":6000,"charge":80,"wireless":0,"motor":"X 轴线性马达","motorType":"X 轴线性","speaker":"立体声双扬声器","speakerType":"立体声双扬","batTier":"6000–6999mAh","chgTier":"80W","wirTier":"不支持","screenSize":6.8,"resolution":"2480×1116","resTier":"1.5K","ppi":400,"refresh":120,"refreshTier":"120Hz","ltp":"多档自适应","panel":"AMOLED · 京东方","screenForm":"直屏","cutout":"屏下前摄","peakBright":1500,"brightTier":"<2000nit","brightNote":"1500nit 峰值 / 1B 色 / HDR10","pwm":"未披露","touch":"未披露","touchTier":"未披露","ip":"IP68","ipTier":"IP68","weight":246,"thick":8.8,"jack":"无"},{"rank":17,"tier":"B-","brand":"Redmi","model":"Redmi K70 至尊冠军版（兰博基尼）","soc":"天玑 9300+","ram":"LPDDR5X","rom":"UFS 4.0","combo":"24GB+1TB","spec":"24GB+1TB · LPDDR5X · UFS 4.0","release":"2024-07-19","price":"3999","cat":"联名定制","basis":"与标准版硬件性能一致，独显芯片 D1 + 激进性能调度，和骁龙8 Gen3 领先版实测互有胜负","ship":14,"cur":17,"osu":17,"sec":2028,"kern":"6.1","kbranch":"android14-6.1","ui":"HyperOS 4","ml":"中","mnote":"Redmi 旗舰约 4 年系统维护 + 至少 2–3 年安全；已纳入 HyperOS 4（Android 17）推送。","bl":"国行收紧","bnote":"HyperOS 2 起国行解锁资格发放趋紧（账号 180 天、社区 5 段、答题 96 分、等待 168 小时，2026 年多数用户显示暂不发放）。","cu":"联发科 BROM / 2026-12 Preloader ASN.1 本地路径（天玑平台，无需账号等待，随补丁更新可能调整）。","nbl":"阶段性","nnote":"MTK 公开路径可完成权限配置；解锁后不建议直接刷写第三方系统，建议先完整备份基带等关键分区。","line":"建议维持当前系统版本；不建议通过售后渠道降级，以免影响设备云端校验与服务","tinker":3,"advice":"天玑 9300+ 在小米系中社区路径较活跃，3999 元性价比突出，但官方通道名额较为紧张。","conf":"同平台推定","vendor":"联发科","node":"4nm","nodeFull":"台积电第三代 4nm","gen":"天玑 9300","cpuArch":"全大核 X4+A720","cpuTop":3.4,"freqTier":"<3.5GHz","cpuBig":"1×X4 3.4GHz + 3×X4 2.85GHz + 4×A720 2.0GHz（18MB 缓存）","gpu":"Immortalis-G720 MC12","gpuClock":"12 核 · 第二代硬件光追","npu":"NPU 790（生成式 AI 引擎）","modem":"5G R16（下行 7Gbps）","wifi":"Wi-Fi 7 / 蓝牙 5.4","antutu":"约 230 万（V10）","memSpeed":"8533","memBW":"68.3","memCh":"双通道 64bit","ufsSrc":"等级典型值","ufsRead":"4200","ufsWrite":"2800","ufsTier":"≥4200 MB/s","cool":"被动均热板","socFull":"天玑 9300+ · 台积电第三代 4nm","battery":5500,"charge":120,"wireless":0,"motor":"X 轴线性马达（0809）","motorType":"X 轴线性","speaker":"立体声双扬声器 · 杜比全景声 / Hi-Res","speakerType":"立体声双扬","batTier":"5000–5999mAh","chgTier":"120W","wirTier":"不支持","screenSize":6.67,"resolution":"2712×1220","resTier":"1.5K","ppi":446,"refresh":144,"refreshTier":"144Hz","ltp":"多档自适应","panel":"AMOLED · 未披露厂商","screenForm":"直屏","cutout":"中置挖孔","peakBright":4000,"brightTier":"4000–5999nit","brightNote":"局部 4000nit / 全局激发 1600nit / 小米龙晶玻璃","pwm":"3840Hz PWM","touch":"480Hz / 瞬时 2160Hz","touchTier":"≥2000Hz 瞬时","ip":"IP68","ipTier":"IP68","weight":212,"thick":8.39,"jack":"无"},{"rank":18,"tier":"B-","brand":"Redmi","model":"Redmi K70 至尊版（标准版）","soc":"天玑 9300+","ram":"LPDDR5X","rom":"UFS 4.0","combo":"24GB+1TB","spec":"24GB+1TB · LPDDR5X · UFS 4.0","release":"2024-07-19","price":"3899","cat":"性能旗舰","basis":"天玑9300+ 安兔兔约 150 万，与骁龙8 Gen3 同档，性能释放强于多数影像旗舰","ship":14,"cur":17,"osu":17,"sec":2028,"kern":"6.1","kbranch":"android14-6.1","ui":"HyperOS 4","ml":"中","mnote":"与兰博基尼冠军版硬件一致，维护政策相同（HyperOS 4 / Android 17）。","bl":"国行收紧","bnote":"HyperOS 2 起国行解锁资格发放趋紧。","cu":"联发科 BROM / Preloader ASN.1 本地路径（天玑 9300+）。","nbl":"阶段性","nnote":"MTK 公开路径可完成权限配置，操作前建议先备份基带等关键分区。","line":"建议维持当前系统版本；不建议通过售后渠道降级","tinker":3,"advice":"较 17 号低 100 元、性能硬件一致，若侧重纯性能可优先考虑标准版。","conf":"同平台推定","vendor":"联发科","node":"4nm","nodeFull":"台积电第三代 4nm","gen":"天玑 9300","cpuArch":"全大核 X4+A720","cpuTop":3.4,"freqTier":"<3.5GHz","cpuBig":"1×X4 3.4GHz + 3×X4 2.85GHz + 4×A720 2.0GHz（18MB 缓存）","gpu":"Immortalis-G720 MC12","gpuClock":"12 核 · 第二代硬件光追","npu":"NPU 790（生成式 AI 引擎）","modem":"5G R16（下行 7Gbps）","wifi":"Wi-Fi 7 / 蓝牙 5.4","antutu":"约 230 万（V10）","memSpeed":"8533","memBW":"68.3","memCh":"双通道 64bit","ufsSrc":"等级典型值","ufsRead":"4200","ufsWrite":"2800","ufsTier":"≥4200 MB/s","cool":"被动均热板","socFull":"天玑 9300+ · 台积电第三代 4nm","battery":5500,"charge":120,"wireless":0,"motor":"X 轴线性马达（0809）","motorType":"X 轴线性","speaker":"立体声双扬声器 · 杜比全景声 / Hi-Res","speakerType":"立体声双扬","batTier":"5000–5999mAh","chgTier":"120W","wirTier":"不支持","screenSize":6.67,"resolution":"2712×1220","resTier":"1.5K","ppi":446,"refresh":144,"refreshTier":"144Hz","ltp":"多档自适应","panel":"AMOLED · 未披露厂商","screenForm":"直屏","cutout":"中置挖孔","peakBright":4000,"brightTier":"4000–5999nit","brightNote":"局部 4000nit / 全局激发 1600nit / 小米龙晶玻璃","pwm":"3840Hz PWM","touch":"480Hz / 瞬时 2160Hz","touchTier":"≥2000Hz 瞬时","ip":"IP68","ipTier":"IP68","weight":211,"thick":8.39,"jack":"无"},{"rank":19,"tier":"C+","brand":"红魔","model":"红魔 9 Pro+（暗夜骑士）","soc":"骁龙 8 Gen 3","ram":"LPDDR5X","rom":"UFS 4.0","combo":"24GB+1TB","spec":"24GB+1TB · LPDDR5X · UFS 4.0","release":"2023-11-23","price":"6999","cat":"游戏手机","basis":"骁龙8 Gen3 + 风扇主动散热 + 165W，同芯片整机释放最强","ship":14,"cur":16,"osu":16,"sec":2026,"kern":"6.1","kbranch":"android14-6.1","ui":"REDMAGIC OS 11","ml":"短","mnote":"红魔 9 Pro+：约 2 代 Android 升级（14→15→16），安全维护接近结束。","bl":"未开放","bnote":"官方未开放引导解锁；红魔 1–9 代留有社区旧版适配记录。","cu":"中兴家族工具箱老机型路线，需核实 9 Pro+ 具体代号与固件版本。","nbl":"阶段性","nnote":"8 Gen3 可尝试 SELinux 宽容模式实现阶段性权限管理。","line":"建议维持当前系统版本","tinker":3,"advice":"老款电竞机，散热扎实、二手价格友好，但维护已近尾声。","conf":"同平台推定","vendor":"高通","node":"4nm","nodeFull":"台积电 N4P（4nm）","gen":"骁龙 8 Gen 3","cpuArch":"1+5+2 Cortex-X4","cpuTop":3.3,"freqTier":"<3.5GHz","cpuBig":"1×X4 3.3GHz + 3×A720 3.15GHz + 2×A720 2.96GHz + 2×A520 2.27GHz","gpu":"Adreno 750","gpuClock":"约 903MHz · 硬件光追","npu":"Hexagon NPU（34 TOPS）","modem":"骁龙 X75（下行 10Gbps）","wifi":"Wi-Fi 7 / 蓝牙 5.4","antutu":"约 220 万（V10）","memSpeed":"8533","memBW":"68.3","memCh":"双通道 64bit","ufsSrc":"等级典型值","ufsRead":"4200","ufsWrite":"2800","ufsTier":"≥4200 MB/s","cool":"风冷","socFull":"骁龙 8 Gen 3 · 台积电 N4P（4nm）","battery":5500,"charge":165,"wireless":0,"motor":"0815 超线性巨型马达","motorType":"大体积 / 双轴","speaker":"双 1115K 线性扬声器","speakerType":"对称 / 5 磁双扬","batTier":"5000–5999mAh","chgTier":"≥150W","wirTier":"不支持","screenSize":6.8,"resolution":"2480×1116","resTier":"1.5K","ppi":400,"refresh":120,"refreshTier":"120Hz","ltp":"多档自适应","panel":"AMOLED · 京东方 Q9+","screenForm":"直屏","cutout":"屏下前摄","peakBright":1600,"brightTier":"<2000nit","brightNote":"1600nit 峰值 · 第五代屏下","pwm":"未披露","touch":"未披露","touchTier":"未披露","ip":"未标注","ipTier":"未标注","weight":229,"thick":8.9,"jack":"有"},{"rank":20,"tier":"C+","brand":"ROG","model":"ROG 游戏手机 8 Pro Edition","soc":"骁龙 8 Gen 3","ram":"LPDDR5X","rom":"UFS 4.0","combo":"24GB+1TB","spec":"24GB+1TB · LPDDR5X · UFS 4.0","release":"2024-01-16","price":"7999","cat":"游戏手机","basis":"电竞定位 + 散热堆料，性能释放高于普通 Gen3 旗舰","ship":14,"cur":16,"osu":16,"sec":2028,"kern":"6.1","kbranch":"android14-6.1","ui":"ROG OS","ml":"中","mnote":"华硕一律 2 次 Android 大版本升级（14→15→16）；官方 EOS 清单软件支持至 2029，海外安全更新 4 年（至 2028-01）。","bl":"通道关闭","bnote":"华硕官网于 2025-10 / 2026-01 明确：2024 年 1 月后机型不再提供解锁工具，旧版工具已下架。","cu":"暂无可靠适配；社区对 ROG 6–9 的评估一致。","nbl":"暂无","nnote":"暂无稳定可用的免解锁权限管理方案。","line":"—","tinker":1,"advice":"系统自由度有限，更适合偏好原厂电竞体验的用户。","conf":"同平台推定","vendor":"高通","node":"4nm","nodeFull":"台积电 N4P（4nm）","gen":"骁龙 8 Gen 3","cpuArch":"1+5+2 Cortex-X4","cpuTop":3.3,"freqTier":"<3.5GHz","cpuBig":"1×X4 3.3GHz + 3×A720 3.15GHz + 2×A720 2.96GHz + 2×A520 2.27GHz","gpu":"Adreno 750","gpuClock":"约 903MHz · 硬件光追","npu":"Hexagon NPU（34 TOPS）","modem":"骁龙 X75（下行 10Gbps）","wifi":"Wi-Fi 7 / 蓝牙 5.4","antutu":"约 220 万（V10）","memSpeed":"8533","memBW":"68.3","memCh":"双通道 64bit","ufsSrc":"等级典型值","ufsRead":"4200","ufsWrite":"2800","ufsTier":"≥4200 MB/s","cool":"风冷 + 矩阵式液冷","socFull":"骁龙 8 Gen 3 · 台积电 N4P（4nm）","battery":5500,"charge":65,"wireless":15,"motor":"X 轴线性马达","motorType":"X 轴线性","speaker":"5 磁立体声双扬声器 · Hi-Res / Dirac Virtuo","speakerType":"对称 / 5 磁双扬","batTier":"5000–5999mAh","chgTier":"≤65W","wirTier":"15W","screenSize":6.78,"resolution":"2400×1080","resTier":"FHD+","ppi":388,"refresh":165,"refreshTier":"≥165Hz","ltp":"LTPO 自适应","panel":"AMOLED · 三星 E6","screenForm":"直屏","cutout":"中置挖孔","peakBright":2500,"brightTier":"2000–3999nit","brightNote":"峰值 2500nit / 全局 1600nit","pwm":"高频 PWM · 未标注频率","touch":"未披露","touchTier":"未披露","ip":"IP68","ipTier":"IP68","weight":225,"thick":8.9,"jack":"有"},{"rank":21,"tier":"C+","brand":"Redmi","model":"Redmi K70 Pro 冠军版（兰博基尼）","soc":"骁龙 8 Gen 3","ram":"LPDDR5X","rom":"UFS 4.0","combo":"24GB+1TB","spec":"24GB+1TB · LPDDR5X · UFS 4.0","release":"2023-12-21","price":"4599","cat":"联名定制","basis":"2K 直屏性能旗舰，与标准版同核心性能，定制配色","ship":14,"cur":17,"osu":17,"sec":2027,"kern":"6.1","kbranch":"android14-6.1","ui":"HyperOS 4","ml":"中","mnote":"Redmi K70 Pro 系列已推 HyperOS 4（Android 17）；安全维护约至 2027–2028。","bl":"国行收紧","bnote":"HyperOS 2 起国行解锁资格发放趋紧。","cu":"Xiaomi-QC 解锁工具 v2.5Plus：覆盖骁龙 8 Gen2–8 Elite Gen5，需安全补丁 ≤2026-02，或结合 CVE-2026-64560 / 98260。","nbl":"阶段性","nnote":"可通过 CVE 提权与 SELinux 宽容模式实现阶段性权限管理，或借助工具箱完成引导解锁后配置 KernelSU / APatch。","line":"补丁越新，适配空间越窄；不建议通过售后渠道降级","tinker":3,"advice":"骁龙系社区工具覆盖较广，但适配效果与补丁版本关系密切，选购二手时建议先确认安全补丁日期。","conf":"同平台推定","vendor":"高通","node":"4nm","nodeFull":"台积电 N4P（4nm）","gen":"骁龙 8 Gen 3","cpuArch":"1+5+2 Cortex-X4","cpuTop":3.3,"freqTier":"<3.5GHz","cpuBig":"1×X4 3.3GHz + 3×A720 3.15GHz + 2×A720 2.96GHz + 2×A520 2.27GHz","gpu":"Adreno 750","gpuClock":"约 903MHz · 硬件光追","npu":"Hexagon NPU（34 TOPS）","modem":"骁龙 X75（下行 10Gbps）","wifi":"Wi-Fi 7 / 蓝牙 5.4","antutu":"约 220 万（V10）","memSpeed":"8533","memBW":"68.3","memCh":"双通道 64bit","ufsSrc":"等级典型值","ufsRead":"4200","ufsWrite":"2800","ufsTier":"≥4200 MB/s","cool":"被动均热板","socFull":"骁龙 8 Gen 3 · 台积电 N4P（4nm）","battery":5000,"charge":120,"wireless":0,"motor":"X 轴线性马达","motorType":"X 轴线性","speaker":"立体声双扬声器 · 杜比全景声 / 空间音频","speakerType":"立体声双扬","batTier":"5000–5999mAh","chgTier":"120W","wirTier":"不支持","screenSize":6.67,"resolution":"3200×1440","resTier":"2K","ppi":526,"refresh":120,"refreshTier":"120Hz","ltp":"多档自适应","panel":"AMOLED · 国产 2K 屏","screenForm":"直屏","cutout":"中置挖孔","peakBright":4000,"brightTier":"4000–5999nit","brightNote":"局部 4000nit / 12bit / Dolby Vision","pwm":"3840Hz PWM","touch":"2160Hz 瞬时","touchTier":"≥2000Hz 瞬时","ip":"IP68","ipTier":"IP68","weight":211,"thick":8.21,"jack":"无"},{"rank":22,"tier":"C+","brand":"Redmi","model":"Redmi K70 Pro","soc":"骁龙 8 Gen 3","ram":"LPDDR5X","rom":"UFS 4.0","combo":"24GB+1TB","spec":"24GB+1TB · LPDDR5X · UFS 4.0","release":"2023-11-29","price":"4399","cat":"性能旗舰","basis":"2K 直屏 + 激进调校，Gen3 性能旗舰代表","ship":14,"cur":17,"osu":17,"sec":2027,"kern":"6.1","kbranch":"android14-6.1","ui":"HyperOS 4","ml":"中","mnote":"与 21 号冠军版硬件相同，维护政策一致。","bl":"国行收紧","bnote":"HyperOS 2 起国行解锁资格发放趋紧。","cu":"Xiaomi-QC v2.5Plus（8 Gen3，受安全补丁版本影响）。","nbl":"阶段性","nnote":"可通过 CVE 提权实现阶段性权限管理，或借助工具箱完成引导解锁。","line":"安全补丁 ≤2026-02 的适配空间相对更宽松","tinker":3,"advice":"较 21 号低 200 元，性价比更高。","conf":"同平台推定","vendor":"高通","node":"4nm","nodeFull":"台积电 N4P（4nm）","gen":"骁龙 8 Gen 3","cpuArch":"1+5+2 Cortex-X4","cpuTop":3.3,"freqTier":"<3.5GHz","cpuBig":"1×X4 3.3GHz + 3×A720 3.15GHz + 2×A720 2.96GHz + 2×A520 2.27GHz","gpu":"Adreno 750","gpuClock":"约 903MHz · 硬件光追","npu":"Hexagon NPU（34 TOPS）","modem":"骁龙 X75（下行 10Gbps）","wifi":"Wi-Fi 7 / 蓝牙 5.4","antutu":"约 220 万（V10）","memSpeed":"8533","memBW":"68.3","memCh":"双通道 64bit","ufsSrc":"等级典型值","ufsRead":"4200","ufsWrite":"2800","ufsTier":"≥4200 MB/s","cool":"被动均热板","socFull":"骁龙 8 Gen 3 · 台积电 N4P（4nm）","battery":5000,"charge":120,"wireless":0,"motor":"X 轴线性马达","motorType":"X 轴线性","speaker":"立体声双扬声器 · 杜比全景声 / 空间音频","speakerType":"立体声双扬","batTier":"5000–5999mAh","chgTier":"120W","wirTier":"不支持","screenSize":6.67,"resolution":"3200×1440","resTier":"2K","ppi":526,"refresh":120,"refreshTier":"120Hz","ltp":"多档自适应","panel":"AMOLED · 国产 2K 屏","screenForm":"直屏","cutout":"中置挖孔","peakBright":4000,"brightTier":"4000–5999nit","brightNote":"局部 4000nit / 12bit / Dolby Vision","pwm":"3840Hz PWM","touch":"2160Hz 瞬时","touchTier":"≥2000Hz 瞬时","ip":"IP68","ipTier":"IP68","weight":209,"thick":8.21,"jack":"无"},{"rank":23,"tier":"C+","brand":"一加","model":"一加 Ace 3 Pro","soc":"骁龙 8 Gen 3","ram":"LPDDR5X","rom":"UFS 4.0","combo":"24GB+1TB","spec":"24GB+1TB · LPDDR5X · UFS 4.0","release":"2024-06-27","price":"4399","cat":"性能旗舰","basis":"性能旗舰定位，调度积极，无 2K 高分屏负担","ship":14,"cur":17,"osu":18,"sec":2030,"kern":"6.1","kbranch":"android14-6.1","ui":"ColorOS 17","ml":"长","mnote":"一加 Ace 3 Pro：已升 ColorOS 17（Android 17）；一加中高端近年普遍 4 年 OS + 6 年安全。","bl":"限量开放","bnote":"ColorOS 17 深度测试（账号 60 天、实名与人脸核验、本机 7 天、每月 1 日开放名额）。","cu":"9008 免授权（限未状态锁定版本）与官方深度测试双路径。","nbl":"阶段性","nnote":"骁龙 8 Gen3 可开启 SELinux 宽容模式实现阶段性权限管理；完成引导解锁后 KernelSU / Magisk 适配完整。","line":"建议停留在 16.0.8.xxx 之前版本，该版本后状态锁定范围扩大","tinker":4,"advice":"4399 元的 24GB+1TB 性能旗舰，一加系解锁规则相对透明，兼顾长期维护与系统可玩性。","conf":"同平台推定","vendor":"高通","node":"4nm","nodeFull":"台积电 N4P（4nm）","gen":"骁龙 8 Gen 3","cpuArch":"1+5+2 Cortex-X4","cpuTop":3.3,"freqTier":"<3.5GHz","cpuBig":"1×X4 3.3GHz + 3×A720 3.15GHz + 2×A720 2.96GHz + 2×A520 2.27GHz","gpu":"Adreno 750","gpuClock":"约 903MHz · 硬件光追","npu":"Hexagon NPU（34 TOPS）","modem":"骁龙 X75（下行 10Gbps）","wifi":"Wi-Fi 7 / 蓝牙 5.4","antutu":"约 220 万（V10）","memSpeed":"8533","memBW":"68.3","memCh":"双通道 64bit","ufsSrc":"等级典型值","ufsRead":"4200","ufsWrite":"2800","ufsTier":"≥4200 MB/s","cool":"被动均热板","socFull":"骁龙 8 Gen 3 · 台积电 N4P（4nm）","battery":6100,"charge":100,"wireless":0,"motor":"仿生振感马达 Turbo（602mm³ 超大 X 轴）","motorType":"大体积 / 双轴","speaker":"超线性立体声双扬声器 · 空间音频","speakerType":"超线性双扬","batTier":"6000–6999mAh","chgTier":"100W","wirTier":"不支持","screenSize":6.78,"resolution":"2780×1264","resTier":"1.5K","ppi":450,"refresh":120,"refreshTier":"120Hz","ltp":"LTPO 自适应","panel":"AMOLED · 京东方东方屏","screenForm":"直屏","cutout":"中置挖孔","peakBright":4500,"brightTier":"4000–5999nit","brightNote":"局部 4500nit / 全局激发 1600nit","pwm":"未披露","touch":"未披露","touchTier":"未披露","ip":"IP65","ipTier":"IP65/IP64","weight":212,"thick":8.85,"jack":"无"},{"rank":24,"tier":"C+","brand":"一加","model":"一加 12","soc":"骁龙 8 Gen 3","ram":"LPDDR5X","rom":"UFS 4.0","combo":"24GB+1TB","spec":"24GB+1TB · LPDDR5X · UFS 4.0","release":"2023-12-08","price":"5799","cat":"影像旗舰","basis":"2K 东方屏 + 哈苏影像，性能释放略低于 Ace 3 Pro","ship":14,"cur":17,"osu":18,"sec":2029,"kern":"6.1","kbranch":"android14-6.1","ui":"ColorOS 17","ml":"长","mnote":"一加 12：4 个 Android 大版本（14→17→18）+ 5 年安全更新至 2029-01；ColorOS 17 首批支持机型之一。","bl":"限量开放","bnote":"一加深度测试官方支持机型列表包含一加 12，每月 1 日开放名额。","cu":"9008 免授权（限未状态锁定版本），需留意 16.0.3.500 / 16.0.8.xxx 等状态锁定版本。","nbl":"阶段性","nnote":"8 Gen3 可开启 SELinux 宽容模式实现阶段性权限管理；解锁后 KernelSU / Magisk 适配完整。","line":"建议停留在 16.0.8.xxx 之前版本","tinker":4,"advice":"2K 屏搭配哈苏影像，官方深度测试明确支持，在 2023 年机型中维护与适配确定性都较好。","conf":"同平台推定","vendor":"高通","node":"4nm","nodeFull":"台积电 N4P（4nm）","gen":"骁龙 8 Gen 3","cpuArch":"1+5+2 Cortex-X4","cpuTop":3.3,"freqTier":"<3.5GHz","cpuBig":"1×X4 3.3GHz + 3×A720 3.15GHz + 2×A720 2.96GHz + 2×A520 2.27GHz","gpu":"Adreno 750","gpuClock":"约 903MHz · 硬件光追","npu":"Hexagon NPU（34 TOPS）","modem":"骁龙 X75（下行 10Gbps）","wifi":"Wi-Fi 7 / 蓝牙 5.4","antutu":"约 220 万（V10）","memSpeed":"8533","memBW":"68.3","memCh":"双通道 64bit","ufsSrc":"等级典型值","ufsRead":"4200","ufsWrite":"2800","ufsTier":"≥4200 MB/s","cool":"被动均热板","socFull":"骁龙 8 Gen 3 · 台积电 N4P（4nm）","battery":5400,"charge":100,"wireless":50,"motor":"仿生振感马达 Turbo（超大 X 轴）","motorType":"大体积 / 双轴","speaker":"超线性立体声双扬声器 · 杜比全景声","speakerType":"超线性双扬","batTier":"5000–5999mAh","chgTier":"100W","wirTier":"40–79W","screenSize":6.82,"resolution":"3168×1440","resTier":"2K","ppi":510,"refresh":120,"refreshTier":"120Hz","ltp":"LTPO 自适应","panel":"AMOLED · 京东方东方屏","screenForm":"曲面屏","cutout":"左上挖孔","peakBright":4500,"brightTier":"4000–5999nit","brightNote":"局部 4500nit / 全局激发 1600nit；康宁 GGV2 盖板","pwm":"2160Hz PWM / 类 DC","touch":"未披露","touchTier":"未披露","ip":"IP65","ipTier":"IP65/IP64","weight":220,"thick":9.15,"jack":"无"},{"rank":25,"tier":"C+","brand":"努比亚","model":"努比亚 Z60 Ultra","soc":"骁龙 8 Gen 3","ram":"LPDDR5X","rom":"UFS 4.0","combo":"24GB+1TB","spec":"24GB+1TB · LPDDR5X · UFS 4.0","release":"2023-12-19","price":"5999","cat":"影像旗舰","basis":"屏下前摄真全面屏影像旗舰，调度偏保守","ship":14,"cur":16,"osu":16,"sec":2027,"kern":"6.1","kbranch":"android14-6.1","ui":"MyOS","ml":"短","mnote":"努比亚 Z60 Ultra：约 2 代大版本升级（14→15→16），安全维护偏短。","bl":"未开放","bnote":"官方未开放引导解锁。","cu":"老中兴系适配需按具体版本核实。","nbl":"阶段性","nnote":"8 Gen3 可尝试 SELinux 宽容模式实现阶段性权限管理。","line":"建议维持当前系统版本","tinker":2,"advice":"老款影像旗舰，可玩性不及 Z70 Ultra。","conf":"同平台推定","vendor":"高通","node":"4nm","nodeFull":"台积电 N4P（4nm）","gen":"骁龙 8 Gen 3","cpuArch":"1+5+2 Cortex-X4","cpuTop":3.3,"freqTier":"<3.5GHz","cpuBig":"1×X4 3.3GHz + 3×A720 3.15GHz + 2×A720 2.96GHz + 2×A520 2.27GHz","gpu":"Adreno 750","gpuClock":"约 903MHz · 硬件光追","npu":"Hexagon NPU（34 TOPS）","modem":"骁龙 X75（下行 10Gbps）","wifi":"Wi-Fi 7 / 蓝牙 5.4","antutu":"约 220 万（V10）","memSpeed":"8533","memBW":"68.3","memCh":"双通道 64bit","ufsSrc":"等级典型值","ufsRead":"4200","ufsWrite":"2800","ufsTier":"≥4200 MB/s","cool":"被动均热板","socFull":"骁龙 8 Gen 3 · 台积电 N4P（4nm）","battery":6000,"charge":80,"wireless":0,"motor":"X 轴线性马达","motorType":"X 轴线性","speaker":"立体声双扬声器 · DTS:X Ultra","speakerType":"立体声双扬","batTier":"6000–6999mAh","chgTier":"80W","wirTier":"不支持","screenSize":6.8,"resolution":"2480×1116","resTier":"1.5K","ppi":400,"refresh":120,"refreshTier":"120Hz","ltp":"多档自适应","panel":"AMOLED · 京东方","screenForm":"直屏","cutout":"屏下前摄","peakBright":1500,"brightTier":"<2000nit","brightNote":"1500nit 峰值","pwm":"未披露","touch":"未披露","touchTier":"未披露","ip":"IP68","ipTier":"IP68","weight":246,"thick":8.78,"jack":"无"},{"rank":26,"tier":"C+","brand":"荣耀","model":"荣耀 Magic6 RSR 保时捷设计","soc":"骁龙 8 Gen 3","ram":"LPDDR5X","rom":"UFS 4.0","combo":"24GB+1TB","spec":"24GB+1TB · LPDDR5X · UFS 4.0","release":"2024-03-18","price":"9999","cat":"联名定制","basis":"影像联名定制，散热与调度在 Gen3 机型中偏保守","ship":14,"cur":16,"osu":18,"sec":2029,"kern":"6.1","kbranch":"android14-6.1","ui":"MagicOS 10","ml":"中","mnote":"荣耀官网维护表：Magic6 Pro / V3 / V2 为 4 年 OS + 5 年安全（Magic6 RSR 同档，至 Android 18 / 2029）。","bl":"未开放","bnote":"荣耀全系暂未开放官方引导解锁。","cu":"暂无长期有效的公开适配。","nbl":"阶段性","nnote":"内核 UAF 阶段性权限方案（CVE-2026-98260 等），重启即失效。","line":"—","tinker":1,"advice":"RSR 定价 9999 元偏高，维护周期与可玩性均不占优。","conf":"同平台推定","vendor":"高通","node":"4nm","nodeFull":"台积电 N4P（4nm）","gen":"骁龙 8 Gen 3","cpuArch":"1+5+2 Cortex-X4","cpuTop":3.3,"freqTier":"<3.5GHz","cpuBig":"1×X4 3.3GHz + 3×A720 3.15GHz + 2×A720 2.96GHz + 2×A520 2.27GHz","gpu":"Adreno 750","gpuClock":"约 903MHz · 硬件光追","npu":"Hexagon NPU（34 TOPS）","modem":"骁龙 X75（下行 10Gbps）","wifi":"Wi-Fi 7 / 蓝牙 5.4","antutu":"约 220 万（V10）","memSpeed":"8533","memBW":"68.3","memCh":"双通道 64bit","ufsSrc":"等级典型值","ufsRead":"4200","ufsWrite":"2800","ufsTier":"≥4200 MB/s","cool":"被动均热板","socFull":"骁龙 8 Gen 3 · 台积电 N4P（4nm）","battery":5600,"charge":80,"wireless":66,"motor":"未披露","motorType":"未披露","speaker":"立体声双扬声器 · DTS:X Ultra","speakerType":"立体声双扬","batTier":"5000–5999mAh","chgTier":"80W","wirTier":"40–79W","screenSize":6.8,"resolution":"1280×2800","resTier":"FHD+","ppi":453,"refresh":120,"refreshTier":"120Hz","ltp":"LTPO 自适应","panel":"OLED · 未披露厂商","screenForm":"四曲屏","cutout":"中置挖孔","peakBright":5000,"brightTier":"4000–5999nit","brightNote":"HDR 5000nit / 全局 1800nit / 手动 1000nit","pwm":"高频 PWM · 未标注频率","touch":"未披露","touchTier":"未披露","ip":"IP68","ipTier":"IP68","weight":237,"thick":8.9,"jack":"无"},{"rank":27,"tier":"C","brand":"红魔","model":"红魔 8S Pro+（氘锋透明）","soc":"骁龙 8 Gen 2 领先版","ram":"LPDDR5X","rom":"UFS 4.0","combo":"24GB+1TB","spec":"24GB+1TB · LPDDR5X · UFS 4.0","release":"2023-07-05","price":"7499","cat":"游戏手机","basis":"Gen2 超频版 + 主动风扇，性能释放显著强于普通 Gen2 机型，与天玑9200+ 同档","ship":13,"cur":16,"osu":16,"sec":2026,"kern":"5.15","kbranch":"android13-5.15","ui":"REDMAGIC OS","ml":"短","mnote":"红魔 8S Pro+：出厂 Android 13，老政策约 2–3 代大版本，安全维护接近尾声。","bl":"未开放","bnote":"官方未开放引导解锁；红魔 1–9 代留有社区旧版适配记录。","cu":"中兴家族工具箱老机型路线（需核实代号与固件版本）。","nbl":"阶段性","nnote":"8 Gen2 领先版可尝试 SELinux 宽容模式实现阶段性权限管理。","line":"建议维持当前系统版本","tinker":2,"advice":"维护将尽，更适合二手备用与轻度玩机，不建议为此支付过高溢价。","conf":"同平台推定","vendor":"高通","node":"4nm","nodeFull":"台积电 4nm（SM8550-AC）","gen":"骁龙 8 Gen 2","cpuArch":"1+4+3 Cortex-X3","cpuTop":3.36,"freqTier":"<3.5GHz","cpuBig":"1×X3 3.36GHz + 2×A715 2.8GHz + 2×A710 2.8GHz + 3×A510 2.0GHz","gpu":"Adreno 740","gpuClock":"719MHz · 硬件光追","npu":"Hexagon（INT4）","modem":"骁龙 X70","wifi":"Wi-Fi 7 / 蓝牙 5.3","antutu":"约 170 万（V10）","memSpeed":"8533","memBW":"68.3","memCh":"双通道 64bit","ufsSrc":"等级典型值","ufsRead":"4200","ufsWrite":"2800","ufsTier":"≥4200 MB/s","cool":"风冷","socFull":"骁龙 8 Gen 2 领先版 · 台积电 4nm（SM8550-AC）","battery":5000,"charge":165,"wireless":0,"motor":"双 X 轴线性马达","motorType":"双 X 轴","speaker":"双 box 封闭式超线性立体双扬声器 · Snapdragon Sound","speakerType":"超线性双扬","batTier":"5000–5999mAh","chgTier":"≥150W","wirTier":"不支持","screenSize":6.8,"resolution":"2480×1116","resTier":"1.5K","ppi":400,"refresh":120,"refreshTier":"120Hz","ltp":"多档自适应","panel":"AMOLED · 未披露厂商","screenForm":"直屏","cutout":"屏下前摄","peakBright":1300,"brightTier":"<2000nit","brightNote":"1300nit 峰值 / 屏占比 93.7%","pwm":"1440Hz PWM","touch":"未披露","touchTier":"未披露","ip":"未标注","ipTier":"未标注","weight":230,"thick":8.9,"jack":"有"},{"rank":28,"tier":"C","brand":"Redmi","model":"Redmi K60 至尊版","soc":"天玑 9200+","ram":"LPDDR5X","rom":"UFS 4.0","combo":"24GB+1TB","spec":"24GB+1TB · LPDDR5X · UFS 4.0","release":"2023-08-14","price":"3599","cat":"性能旗舰","basis":"天玑9200+ 理论跑分与骁龙8 Gen2 领先版接近，K60 至尊版调校激进，两款实际互有胜负","ship":13,"cur":15,"osu":15,"sec":2026,"kern":"5.15","kbranch":"android13-5.15","ui":"HyperOS 2","ml":"维护尾声","mnote":"2023-08 发布，已停止大版本升级，安全维护接近终点（HyperOS 2 / Android 15）。","bl":"国行收紧","bnote":"HyperOS 2 起国行解锁资格发放趋紧。","cu":"mtkclient 改写 seccfg（MTK V5 老芯片 BROM 适配成熟，耗时较短）；2026-12 Preloader ASN.1 路径亦覆盖天玑平台。","nbl":"阶段性","nnote":"MTK BROM 引导解锁与内核修补后可使用 KernelSU；解锁后不建议直接刷写第三方系统。","line":"建议先完整备份基带等关键分区；不建议通过售后渠道降级","tinker":2,"advice":"系统已较老，但 MTK 平台适配成熟，适合作为入门备用机，不建议作主力使用。","conf":"同平台推定","vendor":"联发科","node":"4nm","nodeFull":"台积电第二代 4nm","gen":"天玑 9200","cpuArch":"1+3+4 Cortex-X3","cpuTop":3.35,"freqTier":"<3.5GHz","cpuBig":"1×X3 3.35GHz + 3×A715 3.0GHz + 4×A510 2.0GHz","gpu":"Immortalis-G715","gpuClock":"11 核 · 硬件光追","npu":"APU 690","modem":"5G R16（下行 7Gbps）","wifi":"Wi-Fi 7 / 蓝牙 5.3","antutu":"约 150 万（V10）","memSpeed":"8533","memBW":"68.3","memCh":"双通道 64bit","ufsSrc":"等级典型值","ufsRead":"4200","ufsWrite":"2800","ufsTier":"≥4200 MB/s","cool":"被动均热板","socFull":"天玑 9200+ · 台积电第二代 4nm","battery":5000,"charge":120,"wireless":0,"motor":"X 轴线性马达","motorType":"X 轴线性","speaker":"立体声双扬声器 · 杜比全景声 / Hi-Res","speakerType":"立体声双扬","batTier":"5000–5999mAh","chgTier":"120W","wirTier":"不支持","screenSize":6.67,"resolution":"2712×1220","resTier":"1.5K","ppi":446,"refresh":144,"refreshTier":"144Hz","ltp":"多档自适应","panel":"AMOLED · 未披露厂商","screenForm":"直屏","cutout":"中置挖孔","peakBright":2600,"brightTier":"2000–3999nit","brightNote":"2600nit 峰值 / 12bit / Dolby Vision","pwm":"2880Hz PWM","touch":"480Hz","touchTier":"480Hz 常规","ip":"IP68","ipTier":"IP68","weight":204,"thick":8.49,"jack":"无"},{"rank":29,"tier":"D","brand":"一加","model":"一加 Ace 2 Pro","soc":"骁龙 8 Gen 2","ram":"LPDDR5X","rom":"UFS 4.0","combo":"24GB+1TB","spec":"24GB+1TB · LPDDR5X · UFS 4.0","release":"2023-08-16","price":"3999","cat":"性能旗舰","basis":"Gen2 性能旗舰，调校成熟稳定，本清单性能垫底档","ship":13,"cur":16,"osu":16,"sec":2028,"kern":"5.15","kbranch":"android13-5.15","ui":"ColorOS 16","ml":"中","mnote":"一加 Ace 2 Pro：出厂 Android 13，已获 ColorOS 15/16；官方安全更新最低 3 年，实际延伸至约 2028。","bl":"旧版直开","bnote":"ColorOS 15 及以下可直接申请解锁；升级至 ColorOS 16 及以后需走深度测试名额制。","cu":"9008 免授权（限未状态锁定版本）；未升级 ColorOS 16 时无需名额即可解锁引导程序。","nbl":"阶段性","nnote":"8 Gen2 可开启 SELinux 宽容模式实现阶段性权限管理；解锁后 Magisk / KernelSU 适配成熟。","line":"若希望保持简明解锁路径，建议停留在 ColorOS 16 之前版本，并避开 16.0.8.xxx 状态锁定版本","tinker":4,"advice":"停留在 ColorOS 15 的老一加是解锁路径最简明的 24GB 机型之一，选购二手时务必确认当前系统版本。","conf":"同平台推定","vendor":"高通","node":"4nm","nodeFull":"台积电 4nm（SM8550-AB）","gen":"骁龙 8 Gen 2","cpuArch":"1+4+3 Cortex-X3","cpuTop":3.2,"freqTier":"<3.5GHz","cpuBig":"1×X3 3.2GHz + 2×A715 2.8GHz + 2×A710 2.8GHz + 3×A510 2.0GHz（L3 8MB）","gpu":"Adreno 740","gpuClock":"680MHz · 硬件光追","npu":"Hexagon（INT4）","modem":"骁龙 X70","wifi":"Wi-Fi 7 / 蓝牙 5.3","antutu":"约 150 万（V10）","memSpeed":"8533","memBW":"68.3","memCh":"双通道 64bit","ufsSrc":"等级典型值","ufsRead":"4200","ufsWrite":"2800","ufsTier":"≥4200 MB/s","cool":"被动均热板","socFull":"骁龙 8 Gen 2 · 台积电 4nm（SM8550-AB）","battery":5000,"charge":150,"wireless":0,"motor":"定制 X 轴线性马达（仿生振感马达）","motorType":"X 轴线性","speaker":"立体声双扬声器 · 杜比全景声","speakerType":"立体声双扬","batTier":"5000–5999mAh","chgTier":"≥150W","wirTier":"不支持","screenSize":6.74,"resolution":"2772×1240","resTier":"1.5K","ppi":451,"refresh":120,"refreshTier":"120Hz","ltp":"多档自适应","panel":"AMOLED · 未披露厂商","screenForm":"曲面屏","cutout":"中置挖孔","peakBright":1600,"brightTier":"<2000nit","brightNote":"局部 1600nit / 全局激发 1200nit / 默认 550nit","pwm":"2160Hz PWM","touch":"未披露","touchTier":"未披露","ip":"IP64","ipTier":"IP65/IP64","weight":210,"thick":8.98,"jack":"无"},{"rank":30,"tier":"D","brand":"真我","model":"真我 GT5 240W 版","soc":"骁龙 8 Gen 2","ram":"LPDDR5X","rom":"UFS 4.0","combo":"24GB+1TB","spec":"24GB+1TB · LPDDR5X · UFS 4.0","release":"2023-08-28","price":"3799","cat":"性能旗舰","basis":"同芯片同档；240W 版本电池仅 4600mAh，长时间重载续航与持续输出略受限","ship":13,"cur":16,"osu":16,"sec":2026,"kern":"5.15","kbranch":"android13-5.15","ui":"realme UI 7","ml":"短","mnote":"真我 GT5 240W：出厂 Android 13，约 3 代大版本（13→16），维护接近尾声；未进 ColorOS 17 首批。","bl":"限量开放","bnote":"真我深度测试为月度名额制（每月 1 日开放、需实名核验，资格 7 天有效）；未升级 ColorOS 17 的机型沿用旧规。","cu":"9008 免授权（欧加系同源，限未状态锁定版本）。","nbl":"阶段性","nnote":"8 Gen2 可开启 SELinux 宽容模式实现阶段性权限管理。","line":"建议停留在 16.0.8.xxx 之前版本","tinker":3,"advice":"240W 快充与 24GB 组合少见，但维护周期偏短，更适合作为备用性能机。","conf":"同平台推定","vendor":"高通","node":"4nm","nodeFull":"台积电 4nm（SM8550-AB）","gen":"骁龙 8 Gen 2","cpuArch":"1+4+3 Cortex-X3","cpuTop":3.2,"freqTier":"<3.5GHz","cpuBig":"1×X3 3.2GHz + 2×A715 2.8GHz + 2×A710 2.8GHz + 3×A510 2.0GHz（L3 8MB）","gpu":"Adreno 740","gpuClock":"680MHz · 硬件光追","npu":"Hexagon（INT4）","modem":"骁龙 X70","wifi":"Wi-Fi 7 / 蓝牙 5.3","antutu":"约 150 万（V10）","memSpeed":"8533","memBW":"68.3","memCh":"双通道 64bit","ufsSrc":"等级典型值","ufsRead":"4200","ufsWrite":"2800","ufsTier":"≥4200 MB/s","cool":"被动均热板","socFull":"骁龙 8 Gen 2 · 台积电 4nm（SM8550-AB）","battery":4600,"charge":240,"wireless":0,"motor":"X 轴线性马达","motorType":"X 轴线性","speaker":"杜比全景声双扬声器 · Hi-Res","speakerType":"立体声双扬","batTier":"<5000mAh","chgTier":"≥150W","wirTier":"不支持","screenSize":6.74,"resolution":"2772×1240","resTier":"1.5K","ppi":451,"refresh":144,"refreshTier":"144Hz","ltp":"多档自适应","panel":"AMOLED · 未披露厂商","screenForm":"直屏","cutout":"中置挖孔","peakBright":1400,"brightTier":"<2000nit","brightNote":"1400nit 峰值 / Pro-XDR / 100% P3","pwm":"2160Hz PWM","touch":"2000Hz 瞬时","touchTier":"≥2000Hz 瞬时","ip":"未标注","ipTier":"未标注","weight":199,"thick":8.9,"jack":"无"},{"rank":31,"tier":"D","brand":"荣耀","model":"荣耀 90 GT","soc":"骁龙 8 Gen 2","ram":"LPDDR5X","rom":"UFS 4.0","combo":"24GB+1TB","spec":"24GB+1TB · LPDDR5X · UFS 4.0","release":"2023-12-21","price":"3699","cat":"性能旗舰","basis":"同芯片同档；2023 年底性能旗舰，优在调度与性价比，绝对性能与前三款接近","ship":13,"cur":16,"osu":16,"sec":2028,"kern":"5.15","kbranch":"android13-5.15","ui":"MagicOS 10","ml":"中","mnote":"荣耀 90 GT：出厂 Android 13，已推 MagicOS 10（Android 16），安全维护约至 2028。","bl":"未开放","bnote":"荣耀全系暂未开放官方引导解锁。","cu":"暂无长期有效的公开适配。","nbl":"阶段性","nnote":"内核 UAF 阶段性权限方案（CVE-2026-98260 等），重启即失效且成功率有限。","line":"—","tinker":1,"advice":"适合以原厂系统作为性能主力机使用。","conf":"同平台推定","vendor":"高通","node":"4nm","nodeFull":"台积电 4nm（SM8550-AB）","gen":"骁龙 8 Gen 2","cpuArch":"1+4+3 Cortex-X3","cpuTop":3.2,"freqTier":"<3.5GHz","cpuBig":"1×X3 3.2GHz + 2×A715 2.8GHz + 2×A710 2.8GHz + 3×A510 2.0GHz（L3 8MB）","gpu":"Adreno 740","gpuClock":"680MHz · 硬件光追","npu":"Hexagon（INT4）","modem":"骁龙 X70","wifi":"Wi-Fi 7 / 蓝牙 5.3","antutu":"约 150 万（V10）","memSpeed":"8533","memBW":"68.3","memCh":"双通道 64bit","ufsSrc":"等级典型值","ufsRead":"4200","ufsWrite":"2800","ufsTier":"≥4200 MB/s","cool":"被动均热板","socFull":"骁龙 8 Gen 2 · 台积电 4nm（SM8550-AB）","battery":5000,"charge":100,"wireless":0,"motor":"X 轴线性马达","motorType":"X 轴线性","speaker":"立体声双扬声器 · 200% 超大音量 / Histen 7.1","speakerType":"立体声双扬","batTier":"5000–5999mAh","chgTier":"100W","wirTier":"不支持","screenSize":6.7,"resolution":"2664×1200","resTier":"FHD+","ppi":436,"refresh":120,"refreshTier":"120Hz","ltp":"多档自适应","panel":"AMOLED · 未披露厂商","screenForm":"直屏","cutout":"中置挖孔","peakBright":2600,"brightTier":"2000–3999nit","brightNote":"局部 2600nit（部分参数站记 1400nit）","pwm":"未披露","touch":"未披露","touchTier":"未披露","ip":"未标注","ipTier":"未标注","weight":185,"thick":7.9,"jack":"无"}];
+const F = {q:'',brand:'',vendor:'',node:'',tier:'',soc:'',gen:'',gpu:'',freqTier:'',ram:'',memSpeed:'',memBW:'',rom:'',ufsTier:'',batTier:'',charge:'',chgTier:'',wirTier:'',motorType:'',speakerType:'',ship:'',cur:'',kern:'',ui:'',ml:'',cat:'',bl:'',nbl:'',price:'',tinker:'',screenSize:'',resTier:'',refreshTier:'',ltp:'',panel:'',screenForm:'',cutout:'',brightTier:'',pwm:'',touchTier:'',ipTier:'',jack:'',quick:'',sort:'rank',view:'table'};
+const $ = s => document.querySelector(s);
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const star = n => '★'.repeat(n)+'<span style="color:var(--line-2)">'+'★'.repeat(5-n)+'</span>';
+const uniq = k => [...new Set(DATA.map(r=>r[k]))].filter(v=>v!==''&&v!=null);
+const priceTxt = s => /^\d+$/.test(s)?('¥'+Number(s).toLocaleString('zh-CN')):s;
+
+const FILTERS = [
+ ['brand','品牌'], ['vendor','平台'], ['soc','处理器'], ['gen','芯片代际'],
+ ['node','制程'], ['freqTier','大核主频'], ['gpu','GPU'], ['cpuArch','CPU 架构'],
+ ['ram','内存规格'], ['memSpeed','内存速率'], ['memBW','内存带宽'],
+ ['rom','闪存规格'], ['ufsTier','顺序读取'], ['batTier','电池容量'], ['charge','有线快充',v=>v+'W'], ['chgTier','快充档位'], ['wirTier','无线充电'], ['motorType','马达类型'], ['speakerType','扬声器'], ['tier','性能档位'],
+ ['ship','出厂系统',v=>'Android '+v], ['cur','当前系统',v=>'Android '+v],
+ ['kern','内核'], ['ui','系统 UI'], ['ml','维护周期'],
+ ['cat','类别'], ['bl','引导解锁'], ['nbl','免解锁适配'], ['tinker','可玩度',v=>v+' 星'],
+ ['screenSize','屏幕尺寸',v=>v+'″'], ['resTier','分辨率档位'], ['resolution','具体分辨率'], ['refreshTier','最高刷新率'], ['ltp','刷新调节'],
+ ['panel','面板规格'], ['screenForm','屏幕形态'], ['cutout','前摄方案'], ['brightTier','峰值亮度档位'], ['pwm','调光方式'], ['touchTier','触控采样'], ['ipTier','防护等级'], ['jack','3.5mm 耳机孔']
+];
+
+const QUICK = [
+ ['2nm 旗舰', r=>r.node==='2nm'],
+ ['3nm 平台', r=>r.node==='3nm'],
+ ['大核 ≥4.5GHz', r=>r.cpuTop>=4.5],
+ ['LPDDR5T', r=>r.ram.indexOf('LPDDR5T')===0],
+ ['10667Mbps 内存', r=>r.memSpeed==='10667'],
+ ['UFS 4.1 Pro', r=>r.rom==='UFS 4.1 Pro'],
+ ['高通平台', r=>r.vendor==='高通'],
+ ['联发科平台', r=>r.vendor==='联发科'],
+ ['可玩度 4★+', r=>r.tinker>=4],
+ ['长周期维护', r=>r.ml==='长'||r.ml==='中长'],
+ ['¥5000 以下', r=>(parseInt(r.price)||99999)<5000],
+ ['主动散热', r=>r.cool.indexOf('风')>=0||r.cool.indexOf('水')>=0],
+ ['7000mAh+ 大电池', r=>r.battery>=7000],
+ ['120W+ 有线快充', r=>r.charge>=120],
+ ['80W 无线充', r=>r.wireless>=80],
+ ['双 X 轴 / 大体积马达', r=>r.motorType!=='X 轴线性'&&r.motorType!=='未披露'],
+ ['185Hz / 165Hz 超高刷', r=>r.refresh>=165],
+ ['144Hz 高刷屏', r=>r.refresh>=144],
+ ['2K 分辨率', r=>r.resTier==='2K'],
+ ['屏下真全面屏', r=>r.cutout==='屏下前摄'],
+ ['峰值 ≥6000nit', r=>r.peakBright>=6000],
+ ['IP68 / IP69 防护', r=>r.ipTier==='IP69K'||r.ipTier==='IP68+IP69'||r.ipTier==='IP68'],
+ ['保留 3.5mm 耳机孔', r=>r.jack==='有'],
+ ['2160Hz+ 高频 PWM', r=>/(\d{4})Hz PWM/.test(r.pwm)&&parseInt(RegExp.$1)>=2160],
+];
+
+function initFacets(){
+  const boxes=[$('#facets'),$('#facetsScreen')];
+  const order=k=>{
+    if(k==='node')return ['2nm','3nm','4nm'];
+    if(k==='freqTier')return ['≥4.5GHz','4.0–4.5GHz','3.5–4.0GHz','<3.5GHz'];
+    if(k==='memSpeed')return ['10667','9600','8533'];
+    if(k==='memBW')return ['85.3','76.8','68.3'];
+    if(k==='ufsTier')return ['≥4200 MB/s','≤4200 MB/s'];
+    if(k==='tinker')return ['5','4','3','2','1'];
+    if(k==='ml')return ['长','中长','中','短','维护尾声'];
+    if(k==='vendor')return ['高通','联发科'];
+    if(k==='batTier')return ['≥7000mAh','6000–6999mAh','5000–5999mAh','<5000mAh'];
+    if(k==='charge')return [240,165,150,120,100,80,65];
+    if(k==='chgTier')return ['≥150W','120W','100W','80W','≤65W'];
+    if(k==='wirTier')return ['≥80W','40–79W','15W','不支持'];
+    if(k==='motorType')return ['双 X 轴','大体积 / 双轴','X 轴线性','未披露'];
+    if(k==='speakerType')return ['对称 / 5 磁双扬','超线性双扬','立体声双扬'];
+    if(k==='screenSize')return [6.85,6.82,6.8,6.78,6.74,6.71,6.7,6.67];
+    if(k==='resTier')return ['2K','1.5K','FHD+'];
+    if(k==='refreshTier')return ['≥165Hz','144Hz','120Hz'];
+    if(k==='ltp')return ['LTPO 自适应','多档自适应'];
+    if(k==='brightTier')return ['≥6000nit','4000–5999nit','2000–3999nit','<2000nit'];
+    if(k==='touchTier')return ['≥2000Hz 瞬时','480Hz 常规','未披露'];
+    if(k==='ipTier')return ['IP69K','IP68+IP69','IP68','IP65/IP64','IP54','IPX8','未标注'];
+    if(k==='jack')return ['有','无'];
+    return null;
+  };
+  const lab=(k,v)=>k==='ship'||k==='cur'?'Android '+v:FILTERS.find(f=>f[0]===k&&f[2])?FILTERS.find(f=>f[0]===k)[2](v):v;
+  const facetHtml=list=>list.map(([k,label,fmt])=>{
+    const cnt={};DATA.forEach(r=>{const v=r[k];if(v!==''&&v!=null)cnt[v]=(cnt[v]||0)+1;});
+    let keys=order(k)||Object.keys(cnt).sort((a,b)=>typeof a==='number'?a-b:String(a).localeCompare(String(b),'zh-CN'));
+    keys=keys.filter(x=>cnt[x]);
+    const cur=F[k]||'';
+    return '<div class="facet" data-k="'+k+'">'+
+      '<button type="button" class="facet-btn'+(cur?' on':'')+'" aria-haspopup="listbox" aria-expanded="false">'+
+      '<span class="facet-k">'+label+'</span><b class="facet-v">'+esc(cur?lab(k,cur):'全部')+'</b>'+
+      '<svg class="facet-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>'+
+      '<div class="facet-menu" hidden role="listbox" aria-label="按'+label+'筛选">'+
+      '<button type="button" class="facet-opt'+(cur?'':' on')+'" data-v="">全部<span>'+DATA.length+'</span></button>'+
+      keys.map(v=>'<button type="button" class="facet-opt'+(cur===String(v)?' on':'')+'" data-v="'+esc(v)+'">'+esc(lab(k,v))+'<span>'+cnt[v]+'</span></button>').join('')+
+      '</div></div>';
+  }).join('');
+  const mainKeys=new Set(FILTERS.slice(0,29).map(x=>x[0]));
+  boxes[0].innerHTML=facetHtml(FILTERS.filter(f=>mainKeys.has(f[0])));
+  boxes[1].innerHTML=facetHtml(FILTERS.filter(f=>!mainKeys.has(f[0])));
+  const facets=()=>boxes.flatMap(b=>[...b.querySelectorAll('.facet')]);
+  const closeAll=ex=>facets().forEach(f=>{if(f===ex)return;f.querySelector('.facet-menu').hidden=true;f.querySelector('.facet-btn').setAttribute('aria-expanded','false');});
+  const sync=()=>facets().forEach(f=>{
+    const k=f.dataset.k,cur=F[k]||'',btn=f.querySelector('.facet-btn');
+    btn.querySelector('.facet-v').textContent=cur?lab(k,cur):'全部';
+    btn.classList.toggle('on',!!cur);
+    f.querySelectorAll('.facet-opt').forEach(o=>o.classList.toggle('on',o.dataset.v===cur));
+  });
+  facets().forEach(f=>{
+    const k=f.dataset.k,btn=f.querySelector('.facet-btn'),menu=f.querySelector('.facet-menu');
+    btn.addEventListener('click',e=>{e.stopPropagation();const open=menu.hidden;closeAll(f);
+      if(open){menu.hidden=false;const r=menu.getBoundingClientRect();
+        if(r.bottom>innerHeight-8&&r.height<innerHeight-100)menu.classList.add('up');else menu.classList.remove('up');
+        btn.setAttribute('aria-expanded','true');}
+      else{menu.hidden=true;btn.setAttribute('aria-expanded','false');}
+    });
+    menu.addEventListener('click',e=>e.stopPropagation());
+    menu.querySelectorAll('.facet-opt').forEach(o=>o.addEventListener('click',()=>{
+      F[k]=o.dataset.v;sync();closeAll();render();
+    }));
+  });
+  document.addEventListener('click',e=>{if(!e.target.closest('.facet'))closeAll();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll();});
+  $('#tabsRow').innerHTML='<span class="flabel">引导解锁</span><div class="tabs" id="blTabs"></div>'+
+    '<span class="flabel" style="margin-left:8px">免解锁适配</span><div class="tabs" id="nblTabs"></div>'+
+    '<span class="flabel" style="margin-left:8px">价位</span><div class="tabs" id="priceTabs"></div>';
+  const tabs=(el,k,vals,fmt)=>{
+    el.innerHTML='<button class="tab on" data-v="" type="button">全部</button>'+vals.map(v=>
+      '<button class="tab" data-v="'+esc(v)+'" type="button">'+esc(fmt?fmt(v):v)+'</button>').join('');
+    el.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+      el.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');F[k]=b.dataset.v;render();
+    }));
+  };
+  tabs($('#blTabs'),'bl',['限量开放','旧版直开','国行收紧','未开放','通道关闭']);
+  tabs($('#nblTabs'),'nbl',['可行','阶段性','暂无'],v=>({'可行':'可行（无需解锁）','阶段性':'阶段性（重启失效）','暂无':'暂无公开方案'}[v]));
+  tabs($('#priceTabs'),'price',['0-4500','4500-6500','6500-8500','8500-99999'],v=>({'0-4500':'¥4500 以下','4500-6500':'¥4500–6500','6500-8500':'¥6500–8500','8500-99999':'¥8500 以上'}[v]));
+  $('#quickBar').innerHTML='<span class="ql">常用</span>'+QUICK.map((q,i)=>
+    '<button class="qchip" data-i="'+i+'" type="button">'+esc(q[0])+'</button>').join('');
+  $('#quickBar').querySelectorAll('.qchip').forEach(b=>b.addEventListener('click',()=>{
+    const i=+b.dataset.i;
+    F.quick=F.quick===i?'':i;
+    $('#quickBar').querySelectorAll('.qchip').forEach(x=>x.classList.toggle('on',x.dataset.i===String(F.quick)));
+    render();
+  }));
+}
+
+const blCls = s => s==='限量开放'||s==='旧版直开'?'good':(s==='国行收紧'?'warn':'bad');
+const nblCls = s => s==='可行'?'good':(s==='阶段性'?'warn':'bad');
+const mlCls = s => s==='长'||s==='中长'?'good':(s==='短'||s==='维护尾声'?'bad':'warn');
+
+function filtered(){
+  const q=F.q.trim().toLowerCase();
+  let a=DATA.filter(r=>{
+    if(F.quick!==''&&!QUICK[+F.quick][1](r))return false;
+    for(const [k] of FILTERS){if(F[k]&&String(r[k])!==F[k])return false;}
+    if(F.price){const p=parseInt(r.price)||99999;const [lo,hi]=F.price.split('-').map(Number);if(p<lo||p>=hi)return false;}
+    if(q){
+      const blob=[r.model,r.brand,r.soc,r.gen,r.nodeFull,r.cpuArch,r.cpuBig,r.gpu,r.gpuClock,r.npu,r.modem,r.wifi,
+        r.ram,r.memSpeed,r.memBW,r.rom,rufs(r),r.battery,r.charge,r.wireless,r.motor,r.speaker,
+        r.screenSize,r.resolution,r.resTier,r.ppi,r.refresh,r.ltp,r.panel,r.screenForm,r.cutout,r.peakBright,r.brightNote,r.pwm,r.touch,r.ip,r.weight,r.thick,r.jack,
+        r.basis,r.ui,r.kbranch,r.advice,r.cu,r.nnote,r.bnote,r.mnote,r.line,r.cat].join(' ').toLowerCase();
+      if(!blob.includes(q))return false;
+    }
+    return true;
+  });
+  const S={
+    rank:(a,b)=>a.rank-b.rank,
+    freq:(a,b)=>b.cpuTop-a.cpuTop||a.rank-b.rank,
+    bw:(a,b)=>Number(b.memBW)-Number(a.memBW)||a.rank-b.rank,
+    rd:(a,b)=>Number(b.ufsRead)-Number(a.ufsRead)||a.rank-b.rank,
+    bat:(a,b)=>b.battery-a.battery||a.rank-b.rank,
+    chg:(a,b)=>b.charge-a.charge||b.battery-a.battery,
+    wir:(a,b)=>b.wireless-a.wireless||a.rank-b.rank,
+    price:(a,b)=>(parseInt(a.price)||99999)-(parseInt(b.price)||99999),
+    release:(a,b)=>b.release.localeCompare(a.release),
+    tinker:(a,b)=>b.tinker-a.tinker||a.rank-b.rank,
+    sec:(a,b)=>(b.sec||0)-(a.sec||0)||a.rank-b.rank,
+    cur:(a,b)=>(b.cur||0)-(a.cur||0)||a.rank-b.rank,
+    refresh:(a,b)=>b.refresh-a.refresh||a.rank-b.rank,
+    bright:(a,b)=>b.peakBright-a.peakBright||a.rank-b.rank,
+    size:(a,b)=>b.screenSize-a.screenSize||a.rank-b.rank,
+    weight:(a,b)=>a.weight-b.weight||a.rank-b.rank,
+    thick:(a,b)=>a.thick-b.thick||a.rank-b.rank,
+  };
+  return a.sort(S[F.sort]);
+}
+function rufs(r){return r.ufsRead+' '+r.ufsWrite+' '+r.rom;}
+
+function render(){
+  const rows=filtered();
+  $('#count').innerHTML='匹配 <b>'+rows.length+'</b> / '+DATA.length+' 款';
+  if(!rows.length){$('#out').innerHTML='<div class="empty">暂无符合条件的机型，可适当放宽筛选范围。</div>';return;}
+  if(F.view==='table'){
+    $('#out').innerHTML='<div class="tblwrap"><table><thead><tr>'+
+      ['# / 档位','品牌 / 型号','屏幕 · 刷新率 · 亮度','处理器 · 制程','CPU 架构 / 大核','GPU · NPU','内存 · 带宽','闪存 · 读写','电池 · 快充','马达 / 扬声器','机身 · 防护','系统 / 内核','维护','引导解锁 / 适配','可玩度','选购备注'].map(x=>'<th>'+x+'</th>').join('')+
+      '</tr></thead><tbody>'+rows.map(r=>'<tr data-rank="'+r.rank+'">'+
+      '<td><span class="rk">'+r.rank+'</span> <span class="tier t-'+r.tier[0]+'">'+esc(r.tier)+'</span></td>'+
+      '<td><span class="mdl">'+esc(r.model)+'</span><div class="meta">'+esc(r.release)+' · '+priceTxt(r.price)+' · '+esc(r.cat)+' · '+esc(r.cool)+'</div></td>'+
+      '<td><span class="ver">'+r.screenSize+'″ · '+esc(r.resolution)+'<small>'+r.refresh+'Hz · '+esc(r.ltp)+'</small></span><div class="meta">'+esc(r.screenForm)+' · '+esc(r.cutout)+' · '+r.ppi+'PPI</div><div class="meta">'+r.peakBright+'nit · '+esc(r.pwm)+'</div></td>'+
+      '<td><span class="chip">'+esc(r.soc)+'</span><div class="meta">'+esc(r.nodeFull)+'</div></td>'+
+      '<td><span class="ver">'+esc(r.cpuArch)+'<small>最高 '+r.cpuTop+'GHz</small></span><div class="meta" style="max-width:220px">'+esc(r.cpuBig)+'</div></td>'+
+      '<td><span class="ver">'+esc(r.gpu)+'<small>'+esc(r.gpuClock)+'</small></span><div class="meta">'+esc(r.npu)+'</div></td>'+
+      '<td><span class="ver">'+esc(r.ram)+'<small>'+r.memSpeed+'Mbps · '+r.memBW+'GB/s</small></span><div class="meta">'+esc(r.memCh)+' · 24GB</div></td>'+
+      '<td><span class="ver">'+esc(r.rom)+'<small>读 '+r.ufsRead+' / 写 '+r.ufsWrite+' MB/s</small></span><div class="meta">'+esc(r.ufsSrc)+'</div></td>'+
+      '<td><span class="ver">'+r.battery+'mAh · '+r.charge+'W 有线<small>'+(r.wireless?r.wireless+'W 无线':'不支持无线')+'</small></span><div class="meta">'+esc(r.batTier)+' · '+esc(r.chgTier)+'</div></td>'+
+      '<td><span class="ver">'+esc(r.motorType)+'</span><div class="meta">'+esc(r.motor)+'</div><div class="meta">'+esc(r.speaker)+'</div></td>'+
+      '<td><span class="ver">'+r.weight+'g · '+r.thick+'mm</span><div class="meta">'+esc(r.ip)+'</div><div class="meta">3.5mm：'+r.jack+' · 触控 '+esc(r.touch)+'</div></td>'+
+      '<td><span class="ver">A '+r.ship+' → A '+r.cur+'<small>'+esc(r.ui)+'</small></span><div class="meta">Linux '+esc(r.kern)+' · '+esc(r.kbranch)+'</div></td>'+
+      '<td><span class="chip '+mlCls(r.ml)+'">'+esc(r.ml)+'</span><div class="meta">大版本 A '+(r.osu||'—')+' · 安全 '+r.sec+'</div></td>'+
+      '<td><span class="chip '+blCls(r.bl)+'">'+esc(r.bl)+'</span> <span class="chip '+nblCls(r.nbl)+'">'+esc(r.nbl)+'</span><div class="meta">'+esc(r.cool)+'</div></td>'+
+      '<td><span class="stars">'+star(r.tinker)+'</span></td>'+
+      '<td style="max-width:230px">'+esc(r.advice)+'</td>'+
+      '</tr>').join('')+'</tbody></table></div>';
+  }else{
+    $('#out').innerHTML='<div class="cards">'+rows.map(r=>'<div class="card" data-rank="'+r.rank+'">'+
+      '<div class="card-top"><div><span class="tier t-'+r.tier[0]+'">'+esc(r.tier)+'</span> <span class="meta" style="display:inline">#'+r.rank+' · '+esc(r.brand)+' · '+esc(r.node)+'</span>'+
+      '<h3>'+esc(r.model)+'</h3><div class="meta">'+esc(r.soc)+' · 24GB+1TB · '+priceTxt(r.price)+'</div></div><span class="stars">'+star(r.tinker)+'</span></div>'+
+      '<div class="grid">'+
+        '<div><div class="g-l">屏幕 / 刷新率</div><div class="g-v">'+r.screenSize+'″ · '+esc(r.resolution)+' · '+r.refresh+'Hz</div><div class="spec-row">'+esc(r.screenForm)+' · '+esc(r.cutout)+' · '+r.ppi+'PPI · '+esc(r.ltp)+'</div><div class="spec-row">'+esc(r.panel)+' · 峰值 '+r.peakBright+'nit</div></div>'+
+        '<div><div class="g-l">机身 / 防护</div><div class="g-v">'+r.weight+'g · '+r.thick+'mm · '+esc(r.ip)+'</div><div class="spec-row">3.5mm 耳机孔：'+r.jack+' · '+esc(r.pwm)+'</div><div class="spec-row">触控：'+esc(r.touch)+'</div></div>'+
+        '<div><div class="g-l">CPU 架构 / 大核</div><div class="g-v">'+esc(r.cpuArch)+' · '+r.cpuTop+'GHz</div><div class="spec-row">'+esc(r.cpuBig)+'</div></div>'+
+        '<div><div class="g-l">GPU / NPU</div><div class="g-v">'+esc(r.gpu)+'</div><div class="spec-row">'+esc(r.gpuClock)+' · '+esc(r.npu)+'</div></div>'+
+        '<div><div class="g-l">内存</div><div class="g-v">'+esc(r.ram)+'</div><div class="spec-row">'+r.memSpeed+'Mbps · '+r.memBW+'GB/s · '+esc(r.memCh)+'</div></div>'+
+        '<div><div class="g-l">闪存</div><div class="g-v">'+esc(r.rom)+'</div><div class="spec-row">读 '+r.ufsRead+' / 写 '+r.ufsWrite+' MB/s</div></div>'+
+        '<div><div class="g-l">电池 / 充电</div><div class="g-v">'+r.battery+'mAh · '+r.charge+'W 有线</div><div class="spec-row">'+(r.wireless?r.wireless+'W 无线充电':'不支持无线充电')+'</div></div>'+
+        '<div><div class="g-l">马达 / 扬声器</div><div class="g-v">'+esc(r.motorType)+'</div><div class="spec-row">'+esc(r.motor)+'<br>'+esc(r.speaker)+'</div></div>'+
+        '<div><div class="g-l">系统 / 内核</div><div class="g-v">A '+r.ship+' → A '+r.cur+' · '+esc(r.ui)+'</div><div class="spec-row">Linux '+esc(r.kern)+' · '+esc(r.kbranch)+'</div></div>'+
+        '<div><div class="g-l">维护 / 适配</div><div class="g-v"><span class="chip '+mlCls(r.ml)+'">'+esc(r.ml)+'</span> <span class="chip '+blCls(r.bl)+'">'+esc(r.bl)+'</span> <span class="chip '+nblCls(r.nbl)+'">'+esc(r.nbl)+'</span></div><div class="spec-row">大版本 A '+(r.osu||'—')+' · 安全 '+r.sec+' · '+esc(r.cool)+'</div></div>'+
+      '</div><div class="card-adv">'+esc(r.advice)+'</div></div>').join('')+'</div>';
+  }
+  $('#out').querySelectorAll('[data-rank]').forEach(el=>el.addEventListener('click',()=>detail(+el.dataset.rank)));
+}
+
+function detail(rank){
+  const r=DATA.find(x=>x.rank===rank);if(!r)return;
+  $('#dlg').innerHTML=
+    '<div class="dlg-h"><div><span class="tier t-'+r.tier[0]+'">'+esc(r.tier)+'</span> <span class="hint">性能排名 #'+r.rank+' · '+esc(r.cat)+'</span>'+
+    '<h2>'+esc(r.model)+'</h2><div class="meta">'+esc(r.release)+' 发布 · '+priceTxt(r.price)+' · '+esc(r.cool)+'</div></div>'+
+    '<button class="x" type="button" aria-label="关闭">×</button></div>'+
+    '<div class="dsec"><h3>处理器与计算</h3>'+
+      '<div class="dgrid">'+
+        '<div class="dcell"><div class="k">处理器</div><div class="v">'+esc(r.soc)+'</div></div>'+
+        '<div class="dcell"><div class="k">制程工艺</div><div class="v">'+esc(r.nodeFull)+'</div></div>'+
+        '<div class="dcell"><div class="k">CPU 架构</div><div class="v">'+esc(r.cpuArch)+'</div></div>'+
+        '<div class="dcell"><div class="k">最高主频</div><div class="v">'+r.cpuTop+' GHz</div></div>'+
+        '<div class="dcell"><div class="k">GPU</div><div class="v">'+esc(r.gpu)+'</div></div>'+
+        '<div class="dcell"><div class="k">GPU 特性</div><div class="v">'+esc(r.gpuClock)+'</div></div>'+
+        '<div class="dcell"><div class="k">NPU / AI</div><div class="v">'+esc(r.npu)+'</div></div>'+
+        '<div class="dcell"><div class="k">基带 / 无线</div><div class="v">'+esc(r.modem)+'<br>'+esc(r.wifi)+'</div></div>'+
+      '</div><p><b>核心规格：</b>'+esc(r.cpuBig)+'</p>'+
+      '<p><b>安兔兔参考：</b>'+esc(r.antutu)+' · <b>性能榜依据：</b>'+esc(r.basis)+'</p></div>'+
+    '<div class="dsec"><h3>内存与闪存</h3>'+
+      '<div class="dgrid">'+
+        '<div class="dcell"><div class="k">内存规格</div><div class="v">24GB '+esc(r.ram)+'</div></div>'+
+        '<div class="dcell"><div class="k">内存速率 / 带宽</div><div class="v">'+r.memSpeed+' Mbps · '+r.memBW+' GB/s</div></div>'+
+        '<div class="dcell"><div class="k">闪存规格</div><div class="v">1TB '+esc(r.rom)+'</div></div>'+
+        '<div class="dcell"><div class="k">顺序读 / 写</div><div class="v">'+r.ufsRead+' / '+r.ufsWrite+' MB/s</div></div>'+
+      '</div><p><b>通道与口径：</b>'+esc(r.memCh)+'；存储读写为公开标称或实测参考值，实际表现受器件批次与缓存策略影响。</p></div>'+
+    '<div class="dsec"><h3>屏幕与机身</h3>'+
+      '<div class="dgrid">'+
+        '<div class="dcell"><div class="k">屏幕尺寸 / 分辨率</div><div class="v">'+r.screenSize+' 英寸 · '+esc(r.resolution)+'（'+esc(r.resTier)+' · '+r.ppi+' PPI）</div></div>'+
+        '<div class="dcell"><div class="k">最高刷新率 / 调节</div><div class="v">'+r.refresh+' Hz · '+esc(r.ltp)+'</div></div>'+
+        '<div class="dcell"><div class="k">面板规格</div><div class="v">'+esc(r.panel)+'</div></div>'+
+        '<div class="dcell"><div class="k">屏幕形态 / 前摄</div><div class="v">'+esc(r.screenForm)+' · '+esc(r.cutout)+'</div></div>'+
+        '<div class="dcell"><div class="k">峰值亮度</div><div class="v">'+r.peakBright+' nit（'+esc(r.brightTier)+'）</div></div>'+
+        '<div class="dcell"><div class="k">亮度口径</div><div class="v">'+esc(r.brightNote)+'</div></div>'+
+        '<div class="dcell"><div class="k">调光 / 触控</div><div class="v">'+esc(r.pwm)+'<br>'+esc(r.touch)+'</div></div>'+
+        '<div class="dcell"><div class="k">防尘防水</div><div class="v">'+esc(r.ip)+'</div></div>'+
+        '<div class="dcell"><div class="k">重量 / 厚度</div><div class="v">'+r.weight+' g · '+r.thick+' mm</div></div>'+
+        '<div class="dcell"><div class="k">3.5mm 耳机孔</div><div class="v">'+r.jack+'</div></div>'+
+      '</div><p><b>对比提示：</b>局部峰值、HDR 峰值与全局激发亮度为不同统计口径；跨机型亮度比较请以具体口径为准，调光与触控数据未标注处保留为“未披露”。</p></div>'+
+    '<div class="dsec"><h3>续航、充电与影音</h3>'+
+      '<div class="dgrid">'+
+        '<div class="dcell"><div class="k">电池容量</div><div class="v">'+r.battery+' mAh</div></div>'+
+        '<div class="dcell"><div class="k">有线快充</div><div class="v">'+r.charge+' W</div></div>'+
+        '<div class="dcell"><div class="k">无线充电</div><div class="v">'+(r.wireless?r.wireless+' W':'不支持')+'</div></div>'+
+        '<div class="dcell"><div class="k">振感马达</div><div class="v">'+esc(r.motor)+'</div></div>'+
+      '</div><p><b>扬声器：</b>'+esc(r.speaker)+'</p></div>'+
+    '<div class="dsec"><h3>系统与维护</h3>'+
+      '<div class="dgrid">'+
+        '<div class="dcell"><div class="k">出厂 / 当前 Android</div><div class="v">Android '+r.ship+' → '+r.cur+'</div></div>'+
+        '<div class="dcell"><div class="k">当前系统 UI</div><div class="v">'+esc(r.ui)+'</div></div>'+
+        '<div class="dcell"><div class="k">Linux 内核（GKI 分支）</div><div class="v">'+esc(r.kern)+' · '+esc(r.kbranch)+'</div></div>'+
+        '<div class="dcell"><div class="k">内核信息核实程度</div><div class="v">'+esc(r.conf)+'</div></div>'+
+        '<div class="dcell"><div class="k">大版本升级上限</div><div class="v">Android '+(r.osu||'—')+'</div></div>'+
+        '<div class="dcell"><div class="k">安全更新截止（推算）</div><div class="v">'+r.sec+' 年</div></div>'+
+      '</div><p><span class="chip '+mlCls(r.ml)+'">'+esc(r.ml)+'</span> '+esc(r.mnote)+'</p></div>'+
+    '<div class="dsec"><h3>引导解锁与适配</h3>'+
+      '<div class="dgrid">'+
+        '<div class="dcell"><div class="k">官方引导解锁</div><div class="v"><span class="chip '+blCls(r.bl)+'">'+esc(r.bl)+'</span></div></div>'+
+        '<div class="dcell"><div class="k">免解锁权限管理</div><div class="v"><span class="chip '+nblCls(r.nbl)+'">'+esc(r.nbl)+'</span> · 可玩度 '+r.tinker+'/5</div></div>'+
+      '</div>'+
+      '<p><b>官方说明：</b>'+esc(r.bnote)+'</p>'+
+      '<p><b>引导解锁：</b>'+esc(r.cu)+'</p>'+
+      '<p><b>免解锁适配：</b>'+esc(r.nnote)+'</p>'+
+      (r.line&&r.line!=='—'?'<div class="redline"><b>版本提示：</b>'+esc(r.line)+'</div>':'')+'</div>'+
+    '<div class="dsec"><h3>选购备注</h3><div class="advice">'+esc(r.advice)+'</div></div>';
+  $('#mask').classList.add('on');
+  $('#dlg .x').addEventListener('click',close);
+}
+function close(){$('#mask').classList.remove('on');}
+$('#mask').addEventListener('click',e=>{if(e.target===$('#mask'))close();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+$('#q').addEventListener('input',e=>{F.q=e.target.value;render();});
+$('#sort').addEventListener('change',e=>{F.sort=e.target.value;render();});
+$('#viewTabs').querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+  $('#viewTabs').querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');F.view=b.dataset.v;render();
+}));
+$('#resetBtn').addEventListener('click',()=>{
+  Object.keys(F).forEach(k=>{F[k]=(k==='sort'?'rank':k==='view'?'table':'');});
+  $('#q').value='';$('#sort').value='rank';
+  $('#viewTabs').querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.v==='table'));
+  $('#quickBar').querySelectorAll('.qchip').forEach(x=>x.classList.remove('on'));
+  ['#facets','#facetsScreen'].forEach(sel=>{
+    $(sel).querySelectorAll('.facet-btn').forEach(x=>{x.classList.remove('on');x.querySelector('.facet-v').textContent='全部';});
+    $(sel).querySelectorAll('.facet-opt').forEach(x=>x.classList.toggle('on',x.dataset.v===''));
+  });
+  ['blTabs','nblTabs','priceTabs'].forEach(id=>$('#'+id).querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.v==='')));
+  render();
+});
+$('#themeBtn').addEventListener('click',()=>{
+  const h=document.documentElement;h.dataset.theme=h.dataset.theme==='light'?'dark':'light';
+});
+(function(){
+  const k=[
+    [DATA.length,'款 24GB+1TB 机型'],
+    [uniq('soc').length,'款旗舰平台'],
+    [DATA.filter(r=>r.node==='2nm'||r.node==='3nm').length,'款 2/3nm 制程'],
+    [DATA.filter(r=>r.battery>=7000).length,'款 7000mAh+ 电池'],
+    [DATA.filter(r=>r.charge>=120).length,'款 120W+ 有线快充'],
+    [DATA.filter(r=>r.refresh>=144).length,'款 144Hz+ 高刷屏'],
+    [DATA.filter(r=>r.tinker>=4).length,'款可玩度 4★ 及以上'],
+  ];
+  $('#kpis').innerHTML=k.map(x=>'<div class="kpi"><b><em>'+x[0]+'</em></b><span>'+x[1]+'</span></div>').join('');
+})();
+initFacets();
+if(window.innerWidth<720){F.view='card';$('#viewTabs').querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.v==='card'));}
+render();
+</script>
+</body>
+</html>

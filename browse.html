@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>索引中心 · fuchen365</title>
+<meta name="description" content="fuchen365 索引中心：按用法、平台、标签、分类地图、完整清单与最近更新浏览全部收录项目。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://fuchen365.github.io/browse.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="fuchen365 更新订阅" href="feed.xml">
+<link rel="stylesheet" href="assets/site.css?v=402e21b9">
+<style>
+  .map-hero{display:block;padding:30px 30px 24px}
+  .map-hero h1{font-size:30px;letter-spacing:-.7px;margin:8px 0 6px}
+  .map-hero p{color:var(--text-2);font-size:13.5px;max-width:840px;line-height:1.7}
+  .map-hero .specs{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .map-hero .specs span{font-size:11.5px;font-weight:600;color:var(--text-2);background:var(--surface-1);border:1px solid var(--line);border-radius:6px;padding:3px 9px}
+  .map-domain{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px 18px;margin:14px 0;scroll-margin-top:70px}
+  .md-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+  .md-head .mi{width:32px;height:32px;border-radius:9px;background:var(--primary-soft);border:1px solid var(--primary-line);color:var(--primary);display:grid;place-items:center;font-size:16px;flex-shrink:0}
+  .md-head h2{font-size:18px;margin:0}
+  .md-head em{font-style:normal;font-size:12px;color:var(--text-3);font-variant-numeric:tabular-nums}
+  .md-desc{color:var(--text-2);font-size:12.5px;margin:0 0 12px}
+  .md-cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .mcat{border:1px solid var(--line);border-radius:10px;background:var(--surface-1);padding:12px 14px;min-width:0}
+  .mcat-h{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}
+  .mcat-h a{font-size:13.5px;font-weight:700;color:var(--text);text-decoration:none}
+  .mcat-h a:hover{color:var(--primary)}
+  .mcat-h em{font-style:normal;font-size:11px;color:var(--text-3);font-variant-numeric:tabular-nums}
+  .mcat-d{font-size:11.5px;color:var(--text-3);line-height:1.55;margin-bottom:8px}
+  .msub{display:flex;flex-wrap:wrap;gap:6px}
+  .msub a{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;color:var(--text-2);
+    background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:3px 8px;text-decoration:none;transition:.13s}
+  .msub a:hover{border-color:var(--primary-line);color:var(--primary-ink);background:var(--primary-soft)}
+  .msub a b{font-size:10px;font-weight:600;color:var(--text-3);font-variant-numeric:tabular-nums}
+  .msub a:hover b{color:var(--primary-ink)}
+  @media(max-width:760px){.md-cats{grid-template-columns:1fr}.map-hero{padding:20px 16px 18px}.map-hero h1{font-size:23px}.map-domain{padding:14px}}
+
+
+  .plat-hero{display:block;padding:30px 30px 24px}
+  .plat-hero h1{font-size:30px;letter-spacing:-.7px;margin:8px 0 6px}
+  .plat-hero p{color:var(--text-2);font-size:13.5px;max-width:840px;line-height:1.7}
+  .plat-hero .specs{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .plat-hero .specs span{font-size:11.5px;font-weight:600;color:var(--text-2);background:var(--surface-1);border:1px solid var(--line);border-radius:6px;padding:3px 9px}
+  .plat-group{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+  .plat-group h2{font-size:14px;margin:0 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .plat-group h2 small{font-weight:500;color:var(--text-3);font-size:11.5px}
+  .plat-cloud{display:flex;flex-wrap:wrap;gap:7px}
+  .plat-pill{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:7px;font-size:12.5px;font-weight:600;
+    background:var(--surface-1);border:1px solid var(--line);color:var(--text-2);text-decoration:none;transition:.15s}
+  .plat-pill:hover{border-color:var(--primary-line);color:var(--primary);background:var(--primary-soft)}
+  .plat-pill.on{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+  .plat-pill b{font-size:10.5px;opacity:.7;font-weight:600;font-variant-numeric:tabular-nums}
+  .plat-detail{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+  .plat-detail h2{font-size:19px;margin:0 0 4px}
+  .plat-detail .pd-sub{font-size:12px;color:var(--text-3);margin-bottom:12px}
+  .plat-hint{padding:26px;text-align:center;color:var(--text-3);font-size:13px;background:var(--surface);border:1px dashed var(--line-2);border-radius:10px}
+  @media(max-width:680px){.plat-hero{padding:20px 16px 18px}.plat-hero h1{font-size:23px}.plat-group{padding:12px}.plat-detail{padding:12px}}
+
+
+  .tag-hero{display:block;padding:30px 30px 24px}
+  .tag-hero h1{font-size:30px;letter-spacing:-.7px;margin:8px 0 6px}
+  .tag-hero p{color:var(--text-2);font-size:13.5px;max-width:820px;line-height:1.7}
+  .tag-hero .specs{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .tag-hero .specs span{font-size:11.5px;font-weight:600;color:var(--text-2);background:var(--surface-1);border:1px solid var(--line);border-radius:6px;padding:3px 9px}
+  .tag-filter{display:flex;align-items:center;gap:8px;margin:16px 0;flex-wrap:wrap}
+  .tag-filter input{flex:1;min-width:220px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);font-size:13px;outline:none}
+  .tag-filter input:focus{border-color:var(--primary)}
+  .tag-group{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+  .tag-group h2{font-size:14px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+  .tag-group h2 small{font-weight:500;color:var(--text-3);font-size:11.5px}
+  .tag-cloud{display:flex;flex-wrap:wrap;gap:7px}
+  .tag-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:7px;font-size:12px;font-weight:500;
+    background:var(--surface-1);border:1px solid var(--line);color:var(--text-2);text-decoration:none;transition:.15s}
+  .tag-pill:hover{border-color:var(--primary-line);color:var(--primary);background:var(--primary-bg)}
+  .tag-pill.on,.tag-pill:target{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+  .tag-pill b{font-size:10.5px;opacity:.7;font-weight:600;font-variant-numeric:tabular-nums}
+  .tag-detail{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+  .tag-detail h2{font-size:19px;margin:0 0 4px}
+  .tag-detail .td-sub{font-size:12px;color:var(--text-3);margin-bottom:12px}
+  .tag-cross{display:flex;flex-wrap:wrap;gap:14px 24px;padding:10px 12px;background:var(--surface-1);border:1px solid var(--line);border-radius:8px;margin-bottom:14px}
+  .tag-cross h3{font-size:12px;color:var(--text-3);font-weight:600;margin:0 0 6px}
+  .tag-cross .cx{display:flex;flex-wrap:wrap;gap:6px}
+  .cx a{font-size:11.5px;padding:3px 8px;border-radius:6px;background:var(--surface);border:1px solid var(--line);color:var(--text-2);text-decoration:none}
+  .cx a:hover{border-color:var(--primary);color:var(--primary)}
+  .cx a b{opacity:.65;font-weight:500;margin-left:3px}
+  .tag-empty{padding:24px;text-align:center;color:var(--text-3);font-size:13px}
+  @media(max-width:680px){.tag-hero{padding:20px 16px 18px}.tag-hero h1{font-size:23px}.tag-cross{gap:10px}.tag-group{padding:12px}}
+
+  .bw-hero{display:block;padding:22px 26px 18px}
+  .bw-hero h1{font-size:clamp(22px,2.4vw,28px);font-weight:650;letter-spacing:-.5px;margin:6px 0 4px}
+  .bw-hero p#bwNote{color:var(--text-2);font-size:13px;line-height:1.6;margin:0}
+  .bw-view{margin-top:4px}
+  .bw-view>.hero{display:none!important}
+  .bw-sec{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px 12px;margin-top:12px;scroll-margin-top:76px}
+  .bw-sec h2{font-size:16px;font-weight:650;letter-spacing:-.2px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .bw-sec h2 a{color:var(--text);text-decoration:none}.bw-sec h2 a:hover{color:var(--primary)}
+  .bw-sec h2 small{font-size:11.5px;font-weight:500;color:var(--text-3)}
+  .bw-sec h3{font-size:12px;font-weight:650;color:var(--text-3);margin:14px 0 4px}
+  .bw-sec h3 small{font-weight:400;margin-left:4px}
+  .bw-desc{color:var(--text-2);font-size:12.5px;line-height:1.6;margin:4px 0 4px}
+  .bw-list{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 18px;padding:0;margin:0}
+  .bw-list li{display:flex;align-items:baseline;gap:7px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:12.5px;min-width:0}
+  .bw-list li>a:first-child{font-weight:600;color:var(--text);text-decoration:none;white-space:nowrap}
+  .bw-list li>a:first-child:hover{color:var(--primary)}
+  .bw-list .bd{color:var(--text-3);font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}
+  .bw-upd{grid-template-columns:1fr}
+  .bw-upd li{display:grid;grid-template-columns:84px minmax(120px,190px) minmax(0,1fr) auto;gap:10px;align-items:baseline}
+  .bw-date{font-size:11px;color:var(--text-3);font-variant-numeric:tabular-nums;font-family:ui-monospace,Menlo,monospace}
+  .bw-cat{font-size:11px;color:var(--text-3);text-decoration:none;white-space:nowrap}
+  .bw-cat:hover{color:var(--primary)}
+  @media(max-width:760px){.bw-list{grid-template-columns:1fr}.bw-upd li{grid-template-columns:80px minmax(0,1fr);}.bw-upd .bd,.bw-upd .bw-cat{display:none}.bw-hero{padding:16px 15px 14px}.bw-sec{padding:12px 13px 10px}}
+</style>
+<script src="assets/theme.js?v=5cdd2737"></script>
+<!-- THEME:START --><script src="assets/theme.js?v=5cdd2737"></script><!-- THEME:END --></head>
+<body id="top">
+<div class="scrim" id="scrim"></div>
+<aside class="sidebar" id="sidebar">
+  <div class="sb-top">
+    <a class="brand" href="index.html" title="返回首页">
+      <img class="logo" src="https://github.com/fuchen365.png?size=80" alt="fuchen365">
+      <span class="bt"><b>fuchen365</b><small>开源资源库 · 个人开发者</small></span>
+    </a>
+    <button class="sb-min" id="sbCollapse" type="button" title="收起 / 展开侧边栏" aria-label="收起或展开侧边栏">‹</button>
+  </div>
+  <div class="sb-search">
+    <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14"/></svg>
+    <input id="search" type="text" placeholder="搜索项目 / 分类" autocomplete="off" aria-label="搜索项目">
+  </div>
+  <nav class="sb-nav" id="sbNav" aria-label="分类导航"><div class="nav-label">导航</div><div class="nav-topics"><a class="nav-topic" href="index.html" title="返回首页"><span class="nl">首页</span></a></div><div class="nav-label dom-label">🤖 AI 与大模型</div><div class="nav-group"><div class="nav-cat-row"><a class="nav-cat" href="cat/?c=ai" title="本地推理、模型微调、Agent 框架、文档解析与 AI 客户端。"><span class="nl">AI 与大模型</span></a></div></div><div class="nav-label dom-label">🧩 应用与生态</div><div class="nav-group"><div class="nav-cat-row"><a class="nav-cat" href="cat/?c=apps" title="Android 应用：输入法、通讯、浏览器、影音、阅读、文件、安全与系统工具。"><span class="nl">手机应用</span></a></div></div><div class="nav-group"><div class="nav-cat-row"><a class="nav-cat" href="cat/?c=desktop" title="Windows / macOS / Linux 桌面软件：影音、图形、办公、系统工具、下载、安全与装机维护。"><span class="nl">电脑软件</span></a></div></div><div class="nav-group"><div class="nav-cat-row"><a class="nav-cat" href="cat/?c=closed" title="闭源但可免费使用的软件，与开源项目分开列示。"><span class="nl">闭源免费</span></a></div></div><div class="nav-label dom-label">🛠️ 开发与建站</div><div class="nav-group"><div class="nav-cat-row"><a class="nav-cat" href="cat/?c=dev" title="命令行与终端效率、构建与版本发布、前端与语言生态、逆向分析、容器与监控。"><span class="nl">开发工具与基础设施</span></a></div></div><div class="nav-label">专题</div><div class="nav-topics"><a class="nav-topic" href="topics/localai.html"><span class="nl">本地 AI 与编码</span></a><a class="nav-topic" href="topics/software.html"><span class="nl">可安装的软件</span></a><a class="nav-topic" href="topics/toolchain.html"><span class="nl">建站、服务器与开发</span></a><a class="nav-topic" href="topics/system.html"><span class="nl">ROM、移植与跨系统</span></a><a class="nav-topic" href="topics/pissarro.html"><span class="nl">MT6877 设备</span></a></div><div class="nav-label">索引</div><div class="nav-topics"><a class="nav-topic" href="browse.html?tab=use"><span class="nl">按用法找</span></a><a class="nav-topic" href="browse.html?tab=map"><span class="nl">分类地图</span></a><a class="nav-topic" href="browse.html?tab=projects"><span class="nl">完整清单</span></a></div></nav>
+  <div class="sb-foot">
+    <a href="mqqwpa://im/chat?chat_type=group&uin=1138777066&version=1" title="点击加入 QQ 群"><span class="f-label">QQ 群</span><b>1138777066</b></a>
+    <a href="https://github.com/fuchen365" target="_blank" rel="noopener">GitHub @fuchen365</a>
+  </div>
+</aside>
+<div class="layout">
+  <header class="topbar">
+    <button class="ham" id="ham" type="button" aria-label="打开分类导航">☰</button>
+    <div class="tb-path" id="tbPath"><a class="tb-home" href="index.html" title="返回首页">fuchen365</a><i>/</i><b>索引中心</b></div>
+    <nav class="tb-nav" aria-label="频道">
+      <a href="index.html">首页</a>
+      <span class="tb-sep"></span>
+      <a href="cat/?c=apps">手机应用</a>
+      <a href="cat/?c=desktop">电脑软件</a>
+      <a href="cat/?c=ai">AI</a>
+      <a href="cat/?c=dev">开发</a>
+      <span class="tb-sep"></span>
+      <a href="browse.html?tab=use">按用法找</a>
+      <a href="browse.html?tab=tags">索引</a>
+    </nav>
+    <div class="tb-tools">
+      <button class="tbtn tbtn-search" id="btnSearch" type="button" title="全站搜索 (/)"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14"/></svg><span>搜索</span></button></div>
+  </header>
+  <main class="page">
+    <section class="hero bw-hero">
+      <div class="eyebrow">索引 · 一页找完</div>
+      <h1>索引中心</h1>
+      <p id="bwNote"></p>
+      <div class="bw-tabs"><a class="bw-tab on" data-tab="use" href="?tab=use">按用法找</a><a class="bw-tab" data-tab="tags" href="?tab=tags">标签索引</a><a class="bw-tab" data-tab="map" href="?tab=map">分类地图</a><a class="bw-tab" data-tab="plats" href="?tab=plats">按平台</a><a class="bw-tab" data-tab="projects" href="?tab=projects">完整清单</a><a class="bw-tab" data-tab="updates" href="?tab=updates">最近更新</a></div>
+    </section>
+    <div class="bw-view" id="view-use"></div>
+    <div class="bw-view" id="view-tags" hidden>
+  <section class="hero tag-hero">
+    <div class="eyebrow">交叉索引 · 标签 / 分类 / 专题</div>
+    <h1>标签索引</h1>
+    <p>按平台、系统、场景与技术标签交叉索引。</p>
+  </section>
+  <div class="tag-filter"><input id="tagFilter" type="search" placeholder="筛选标签，例如 MT6877、离线、F-Droid、内核…" autocomplete="off" aria-label="筛选标签"></div>
+  <div id="tagDetail"></div>
+<section class="tag-group" data-group="cap"><h2>能力与场景<small>18 个标签 · 点击交叉查看</small></h2><div class="tag-cloud"><a class="tag-pill" id="t-%E5%91%BD%E4%BB%A4%E8%A1%8C%E5%B7%A5%E5%85%B7" href="#t-%E5%91%BD%E4%BB%A4%E8%A1%8C%E5%B7%A5%E5%85%B7" data-tag="命令行工具">命令行工具<b>71</b></a><a class="tag-pill" id="t-%E8%BD%BB%E9%87%8F" href="#t-%E8%BD%BB%E9%87%8F" data-tag="轻量">轻量<b>67</b></a><a class="tag-pill" id="t-%E9%9A%90%E7%A7%81%E4%BC%98%E5%85%88" href="#t-%E9%9A%90%E7%A7%81%E4%BC%98%E5%85%88" data-tag="隐私优先">隐私优先<b>60</b></a><a class="tag-pill" id="t-%E5%90%8C%E6%AD%A5%E4%B8%8E%E5%A4%87%E4%BB%BD" href="#t-%E5%90%8C%E6%AD%A5%E4%B8%8E%E5%A4%87%E4%BB%BD" data-tag="同步与备份">同步与备份<b>58</b></a><a class="tag-pill" id="t-%E5%BD%B1%E9%9F%B3%E4%B8%8E%E9%98%85%E8%AF%BB" href="#t-%E5%BD%B1%E9%9F%B3%E4%B8%8E%E9%98%85%E8%AF%BB" data-tag="影音与阅读">影音与阅读<b>48</b></a><a class="tag-pill" id="t-%E6%80%A7%E8%83%BD%E8%B0%83%E6%A0%A1" href="#t-%E6%80%A7%E8%83%BD%E8%B0%83%E6%A0%A1" data-tag="性能调校">性能调校<b>37</b></a><a class="tag-pill" id="t-%E4%B8%BB%E9%A2%98%E4%B8%8E%E7%BE%8E%E5%8C%96" href="#t-%E4%B8%BB%E9%A2%98%E4%B8%8E%E7%BE%8E%E5%8C%96" data-tag="主题与美化">主题与美化<b>36</b></a><a class="tag-pill" id="t-%E6%97%A0%E5%B9%BF%E5%91%8A" href="#t-%E6%97%A0%E5%B9%BF%E5%91%8A" data-tag="无广告">无广告<b>30</b></a><a class="tag-pill" id="t-%E6%BA%90%E7%A0%81%E6%9E%84%E5%BB%BA" href="#t-%E6%BA%90%E7%A0%81%E6%9E%84%E5%BB%BA" data-tag="源码构建">源码构建<b>30</b></a><a class="tag-pill" id="t-%E6%9C%AC%E5%9C%B0%E6%8E%A8%E7%90%86" href="#t-%E6%9C%AC%E5%9C%B0%E6%8E%A8%E7%90%86" data-tag="本地推理">本地推理<b>29</b></a><a class="tag-pill" id="t-%E5%8D%95%E4%BA%8C%E8%BF%9B%E5%88%B6" href="#t-%E5%8D%95%E4%BA%8C%E8%BF%9B%E5%88%B6" data-tag="单二进制">单二进制<b>27</b></a><a class="tag-pill" id="t-%E5%AE%8C%E5%85%A8%E7%A6%BB%E7%BA%BF" href="#t-%E5%AE%8C%E5%85%A8%E7%A6%BB%E7%BA%BF" data-tag="完全离线">完全离线<b>20</b></a><a class="tag-pill" id="t-%E8%87%AA%E5%8A%A8%E5%8C%96%E6%9E%84%E5%BB%BA" href="#t-%E8%87%AA%E5%8A%A8%E5%8C%96%E6%9E%84%E5%BB%BA" data-tag="自动化构建">自动化构建<b>16</b></a><a class="tag-pill" id="t-Docker" href="#t-Docker" data-tag="Docker">Docker<b>12</b></a><a class="tag-pill" id="t-%E8%BE%93%E5%85%A5%E6%B3%95" href="#t-%E8%BE%93%E5%85%A5%E6%B3%95" data-tag="输入法">输入法<b>9</b></a><a class="tag-pill" id="t-%E5%8F%AF%E5%88%B7%E6%88%90%E5%93%81" href="#t-%E5%8F%AF%E5%88%B7%E6%88%90%E5%93%81" data-tag="可刷成品">可刷成品<b>8</b></a><a class="tag-pill" id="t-%E6%97%A0%E9%9A%9C%E7%A2%8D%E4%B8%8E%E8%BE%85%E5%8A%A9" href="#t-%E6%97%A0%E9%9A%9C%E7%A2%8D%E4%B8%8E%E8%BE%85%E5%8A%A9" data-tag="无障碍与辅助">无障碍与辅助<b>3</b></a><a class="tag-pill" id="t-%E7%BD%91%E7%BB%9C%E4%B8%8E%E7%BB%84%E7%BD%91" href="#t-%E7%BD%91%E7%BB%9C%E4%B8%8E%E7%BB%84%E7%BD%91" data-tag="网络与组网">网络与组网<b>1</b></a></div></section><section class="tag-group" data-group="type"><h2>系统与类型<small>23 个标签 · 点击交叉查看</small></h2><div class="tag-cloud"><a class="tag-pill" id="t-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7" href="#t-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7" data-tag="开发工具">开发工具<b>130</b></a><a class="tag-pill" id="t-%E5%BC%80%E6%BA%90%E5%BA%94%E7%94%A8" href="#t-%E5%BC%80%E6%BA%90%E5%BA%94%E7%94%A8" data-tag="开源应用">开源应用<b>123</b></a><a class="tag-pill" id="t-%E6%A1%8C%E9%9D%A2%E8%BD%AF%E4%BB%B6" href="#t-%E6%A1%8C%E9%9D%A2%E8%BD%AF%E4%BB%B6" data-tag="桌面软件">桌面软件<b>78</b></a><a class="tag-pill" id="t-%E7%B3%BB%E7%BB%9F%E6%A8%A1%E5%9D%97" href="#t-%E7%B3%BB%E7%BB%9F%E6%A8%A1%E5%9D%97" data-tag="系统模块">系统模块<b>62</b></a><a class="tag-pill" id="t-%E5%86%85%E6%A0%B8" href="#t-%E5%86%85%E6%A0%B8" data-tag="内核">内核<b>61</b></a><a class="tag-pill" id="t-%E5%88%B7%E6%9C%BA%E5%B7%A5%E5%85%B7" href="#t-%E5%88%B7%E6%9C%BA%E5%B7%A5%E5%85%B7" data-tag="刷机工具">刷机工具<b>51</b></a><a class="tag-pill" id="t-F-Droid" href="#t-F-Droid" data-tag="F-Droid">F-Droid<b>43</b></a><a class="tag-pill" id="t-%E9%97%AD%E6%BA%90%E5%85%8D%E8%B4%B9" href="#t-%E9%97%AD%E6%BA%90%E5%85%8D%E8%B4%B9" data-tag="闭源免费">闭源免费<b>41</b></a><a class="tag-pill" id="t-AI%20%E4%B8%8E%E5%A4%A7%E6%A8%A1%E5%9E%8B" href="#t-AI%20%E4%B8%8E%E5%A4%A7%E6%A8%A1%E5%9E%8B" data-tag="AI 与大模型">AI 与大模型<b>40</b></a><a class="tag-pill" id="t-AOSP" href="#t-AOSP" data-tag="AOSP">AOSP<b>41</b></a><a class="tag-pill" id="t-HyperOS%20%2F%20MIUI" href="#t-HyperOS%20%2F%20MIUI" data-tag="HyperOS / MIUI">HyperOS / MIUI<b>34</b></a><a class="tag-pill" id="t-%E5%86%85%E6%A0%B8%E6%BA%90%E7%A0%81" href="#t-%E5%86%85%E6%A0%B8%E6%BA%90%E7%A0%81" data-tag="内核源码">内核源码<b>29</b></a><a class="tag-pill" id="t-%E7%A7%BB%E6%A4%8D%E4%B8%8E%E5%A4%8D%E5%88%BB" href="#t-%E7%A7%BB%E6%A4%8D%E4%B8%8E%E5%A4%8D%E5%88%BB" data-tag="移植与复刻">移植与复刻<b>27</b></a><a class="tag-pill" id="t-Root%20%E4%B8%8E%E9%9A%90%E8%97%8F" href="#t-Root%20%E4%B8%8E%E9%9A%90%E8%97%8F" data-tag="Root 与隐藏">Root 与隐藏<b>22</b></a><a class="tag-pill" id="t-%E8%B7%A8%E7%B3%BB%E7%BB%9F%E8%BF%90%E8%A1%8C" href="#t-%E8%B7%A8%E7%B3%BB%E7%BB%9F%E8%BF%90%E8%A1%8C" data-tag="跨系统运行">跨系统运行<b>22</b></a><a class="tag-pill" id="t-%E9%9A%90%E7%A7%81%E4%B8%8E%E5%AE%89%E5%85%A8" href="#t-%E9%9A%90%E7%A7%81%E4%B8%8E%E5%AE%89%E5%85%A8" data-tag="隐私与安全">隐私与安全<b>21</b></a><a class="tag-pill" id="t-Recovery" href="#t-Recovery" data-tag="Recovery">Recovery<b>18</b></a><a class="tag-pill" id="t-%E8%AE%BE%E5%A4%87%E6%A0%91" href="#t-%E8%AE%BE%E5%A4%87%E6%A0%91" data-tag="设备树">设备树<b>22</b></a><a class="tag-pill" id="t-%E5%9B%BA%E4%BB%B6%E4%B8%8E%E8%BD%AC%E5%82%A8" href="#t-%E5%9B%BA%E4%BB%B6%E4%B8%8E%E8%BD%AC%E5%82%A8" data-tag="固件与转储">固件与转储<b>13</b></a><a class="tag-pill" id="t-%E7%B1%BB%E5%8E%9F%E7%94%9F%20ROM" href="#t-%E7%B1%BB%E5%8E%9F%E7%94%9F%20ROM" data-tag="类原生 ROM">类原生 ROM<b>16</b></a><a class="tag-pill" id="t-Xposed%20%2F%20LSPosed" href="#t-Xposed%20%2F%20LSPosed" data-tag="Xposed / LSPosed">Xposed / LSPosed<b>9</b></a><a class="tag-pill" id="t-%E6%96%87%E6%A1%A3%E4%B8%8E%E5%8D%9A%E5%AE%A2" href="#t-%E6%96%87%E6%A1%A3%E4%B8%8E%E5%8D%9A%E5%AE%A2" data-tag="文档与博客">文档与博客<b>2</b></a><a class="tag-pill" id="t-%E9%9D%99%E6%80%81%E7%AB%99%E7%82%B9" href="#t-%E9%9D%99%E6%80%81%E7%AB%99%E7%82%B9" data-tag="静态站点">静态站点<b>1</b></a></div></section><section class="tag-group" data-group="chip"><h2>平台与芯片<small>13 个标签 · 点击交叉查看</small></h2><div class="tag-cloud"><a class="tag-pill" id="t-Android" href="#t-Android" data-tag="Android">Android<b>268</b></a><a class="tag-pill" id="t-Linux" href="#t-Linux" data-tag="Linux">Linux<b>69</b></a><a class="tag-pill" id="t-Windows" href="#t-Windows" data-tag="Windows">Windows<b>67</b></a><a class="tag-pill" id="t-MT6877" href="#t-MT6877" data-tag="MT6877">MT6877<b>55</b></a><a class="tag-pill" id="t-iOS" href="#t-iOS" data-tag="iOS">iOS<b>35</b></a><a class="tag-pill" id="t-pissarro" href="#t-pissarro" data-tag="pissarro">pissarro<b>32</b></a><a class="tag-pill" id="t-6.x%20GKI" href="#t-6.x%20GKI" data-tag="6.x GKI">6.x GKI<b>21</b></a><a class="tag-pill" id="t-ruby" href="#t-ruby" data-tag="ruby">ruby<b>14</b></a><a class="tag-pill" id="t-%E5%A4%A9%E7%8E%91%201080%20%2F%207050" href="#t-%E5%A4%A9%E7%8E%91%201080%20%2F%207050" data-tag="天玑 1080 / 7050">天玑 1080 / 7050<b>14</b></a><a class="tag-pill" id="t-%E5%A4%A9%E7%8E%91%20920" href="#t-%E5%A4%A9%E7%8E%91%20920" data-tag="天玑 920">天玑 920<b>14</b></a><a class="tag-pill" id="t-Kernel%204.19" href="#t-Kernel%204.19" data-tag="Kernel 4.19">Kernel 4.19<b>12</b></a><a class="tag-pill" id="t-Kernel%204.14" href="#t-Kernel%204.14" data-tag="Kernel 4.14">Kernel 4.14<b>11</b></a><a class="tag-pill" id="t-HarmonyOS" href="#t-HarmonyOS" data-tag="HarmonyOS">HarmonyOS<b>6</b></a></div></section><section class="tag-group" data-group="tech"><h2>语言与框架<small>17 个标签 · 点击交叉查看</small></h2><div class="tag-cloud"><a class="tag-pill" id="t-Kotlin" href="#t-Kotlin" data-tag="Kotlin">Kotlin<b>105</b></a><a class="tag-pill" id="t-C%20%2F%20C%2B%2B" href="#t-C%20%2F%20C%2B%2B" data-tag="C / C++">C / C++<b>99</b></a><a class="tag-pill" id="t-Java" href="#t-Java" data-tag="Java">Java<b>63</b></a><a class="tag-pill" id="t-Rust" href="#t-Rust" data-tag="Rust">Rust<b>55</b></a><a class="tag-pill" id="t-Python" href="#t-Python" data-tag="Python">Python<b>53</b></a><a class="tag-pill" id="t-TypeScript" href="#t-TypeScript" data-tag="TypeScript">TypeScript<b>40</b></a><a class="tag-pill" id="t-Go" href="#t-Go" data-tag="Go">Go<b>24</b></a><a class="tag-pill" id="t-JavaScript" href="#t-JavaScript" data-tag="JavaScript">JavaScript<b>20</b></a><a class="tag-pill" id="t-Dart" href="#t-Dart" data-tag="Dart">Dart<b>9</b></a><a class="tag-pill" id="t-Jetpack%20Compose" href="#t-Jetpack%20Compose" data-tag="Jetpack Compose">Jetpack Compose<b>8</b></a><a class="tag-pill" id="t-Swift" href="#t-Swift" data-tag="Swift">Swift<b>7</b></a><a class="tag-pill" id="t-Flutter" href="#t-Flutter" data-tag="Flutter">Flutter<b>3</b></a><a class="tag-pill" id="t-Tauri" href="#t-Tauri" data-tag="Tauri">Tauri<b>3</b></a><a class="tag-pill" id="t-Electron" href="#t-Electron" data-tag="Electron">Electron<b>2</b></a><a class="tag-pill" id="t-Node.js" href="#t-Node.js" data-tag="Node.js">Node.js<b>2</b></a><a class="tag-pill" id="t-React" href="#t-React" data-tag="React">React<b>2</b></a><a class="tag-pill" id="t-Vue" href="#t-Vue" data-tag="Vue">Vue<b>2</b></a></div></section><section class="tag-group" data-group="other"><h2>技术细节标签<small>316 个标签 · 点击交叉查看</small></h2><div class="tag-cloud"><a class="tag-pill" id="t-%E9%97%AD%E6%BA%90" href="#t-%E9%97%AD%E6%BA%90" data-tag="闭源">闭源<b>38</b></a><a class="tag-pill" id="t-%E8%B7%A8%E5%B9%B3%E5%8F%B0" href="#t-%E8%B7%A8%E5%B9%B3%E5%8F%B0" data-tag="跨平台">跨平台<b>37</b></a><a class="tag-pill" id="t-%E7%B1%BB%E5%8E%9F%E7%94%9F" href="#t-%E7%B1%BB%E5%8E%9F%E7%94%9F" data-tag="类原生">类原生<b>36</b></a><a class="tag-pill" id="t-%E5%BC%80%E6%BA%90" href="#t-%E5%BC%80%E6%BA%90" data-tag="开源">开源<b>27</b></a><a class="tag-pill" id="t-%E6%A8%A1%E5%9D%97" href="#t-%E6%A8%A1%E5%9D%97" data-tag="模块">模块<b>19</b></a><a class="tag-pill" id="t-%E5%91%BD%E4%BB%A4%E8%A1%8C" href="#t-%E5%91%BD%E4%BB%A4%E8%A1%8C" data-tag="命令行">命令行<b>16</b></a><a class="tag-pill" id="t-%E7%A6%BB%E7%BA%BF" href="#t-%E7%A6%BB%E7%BA%BF" data-tag="离线">离线<b>14</b></a><a class="tag-pill" id="t-%E6%BA%90%E7%A0%81%2F%E8%AE%BE%E5%A4%87%E6%A0%91%20%C2%B7%20%E9%9C%80%E8%87%AA%E8%A1%8C%E7%BC%96%E8%AF%91" href="#t-%E6%BA%90%E7%A0%81%2F%E8%AE%BE%E5%A4%87%E6%A0%91%20%C2%B7%20%E9%9C%80%E8%87%AA%E8%A1%8C%E7%BC%96%E8%AF%91" data-tag="源码/设备树 · 需自行编译">源码/设备树 · 需自行编译<b>10</b></a><a class="tag-pill" id="t-%E9%9A%90%E7%A7%81" href="#t-%E9%9A%90%E7%A7%81" data-tag="隐私">隐私<b>10</b></a><a class="tag-pill" id="t-GKUI%20%E7%A7%BB%E6%A4%8D" href="#t-GKUI%20%E7%A7%BB%E6%A4%8D" data-tag="GKUI 移植">GKUI 移植<b>9</b></a><a class="tag-pill" id="t-%E5%A4%9A%E6%A8%A1%E5%9E%8B" href="#t-%E5%A4%9A%E6%A8%A1%E5%9E%8B" data-tag="多模型">多模型<b>9</b></a><a class="tag-pill" id="t-%E6%8F%92%E4%BB%B6" href="#t-%E6%8F%92%E4%BB%B6" data-tag="插件">插件<b>9</b></a><a class="tag-pill" id="t-LineageOS" href="#t-LineageOS" data-tag="LineageOS">LineageOS<b>8</b></a><a class="tag-pill" id="t-Markdown" href="#t-Markdown" data-tag="Markdown">Markdown<b>8</b></a><a class="tag-pill" id="t-%E5%85%8D%20Root" href="#t-%E5%85%8D%20Root" data-tag="免 Root">免 Root<b>8</b></a><a class="tag-pill" id="t-%E5%85%8D%E8%B4%B9%E9%A2%9D%E5%BA%A6" href="#t-%E5%85%8D%E8%B4%B9%E9%A2%9D%E5%BA%A6" data-tag="免费额度">免费额度<b>8</b></a><a class="tag-pill" id="t-%E5%AE%98%E6%96%B9%E6%BA%90%E7%A0%81" href="#t-%E5%AE%98%E6%96%B9%E6%BA%90%E7%A0%81" data-tag="官方源码">官方源码<b>8</b></a><a class="tag-pill" id="t-4.19" href="#t-4.19" data-tag="4.19">4.19<b>7</b></a><a class="tag-pill" id="t-HyperOS" href="#t-HyperOS" data-tag="HyperOS">HyperOS<b>7</b></a><a class="tag-pill" id="t-LSPosed%20%E6%A8%A1%E5%9D%97" href="#t-LSPosed%20%E6%A8%A1%E5%9D%97" data-tag="LSPosed 模块">LSPosed 模块<b>7</b></a><a class="tag-pill" id="t-MCP" href="#t-MCP" data-tag="MCP">MCP<b>7</b></a><a class="tag-pill" id="t-Material%20You" href="#t-Material%20You" data-tag="Material You">Material You<b>7</b></a><a class="tag-pill" id="t-AOSP%20%E8%A1%8D%E7%94%9F" href="#t-AOSP%20%E8%A1%8D%E7%94%9F" data-tag="AOSP 衍生">AOSP 衍生<b>6</b></a><a class="tag-pill" id="t-KernelSU" href="#t-KernelSU" data-tag="KernelSU">KernelSU<b>6</b></a><a class="tag-pill" id="t-Zygisk" href="#t-Zygisk" data-tag="Zygisk">Zygisk<b>6</b></a><a class="tag-pill" id="t-iOS%20%E8%BF%90%E8%A1%8C%20Android" href="#t-iOS%20%E8%BF%90%E8%A1%8C%20Android" data-tag="iOS 运行 Android">iOS 运行 Android<b>6</b></a><a class="tag-pill" id="t-%E6%96%87%E4%BB%B6%E7%AE%A1%E7%90%86" href="#t-%E6%96%87%E4%BB%B6%E7%AE%A1%E7%90%86" data-tag="文件管理">文件管理<b>6</b></a><a class="tag-pill" id="t-%E6%9C%AC%E5%9C%B0%E4%BC%98%E5%85%88" href="#t-%E6%9C%AC%E5%9C%B0%E4%BC%98%E5%85%88" data-tag="本地优先">本地优先<b>6</b></a><a class="tag-pill" id="t-%E6%9C%AC%E5%9C%B0%E6%A8%A1%E5%9E%8B" href="#t-%E6%9C%AC%E5%9C%B0%E6%A8%A1%E5%9E%8B" data-tag="本地模型">本地模型<b>6</b></a><a class="tag-pill" id="t-%E6%A1%8C%E9%9D%A2%20Agent" href="#t-%E6%A1%8C%E9%9D%A2%20Agent" data-tag="桌面 Agent">桌面 Agent<b>6</b></a><a class="tag-pill" id="t-%E7%9F%A5%E8%AF%86%E5%BA%93" href="#t-%E7%9F%A5%E8%AF%86%E5%BA%93" data-tag="知识库">知识库<b>6</b></a><a class="tag-pill" id="t-%E7%BB%88%E7%AB%AF%20TUI" href="#t-%E7%BB%88%E7%AB%AF%20TUI" data-tag="终端 TUI">终端 TUI<b>6</b></a><a class="tag-pill" id="t-Android%20%E8%BF%90%E8%A1%8C%20Linux" href="#t-Android%20%E8%BF%90%E8%A1%8C%20Linux" data-tag="Android 运行 Linux">Android 运行 Linux<b>5</b></a><a class="tag-pill" id="t-Material%203" href="#t-Material%203" data-tag="Material 3">Material 3<b>5</b></a><a class="tag-pill" id="t-OCR" href="#t-OCR" data-tag="OCR">OCR<b>5</b></a><a class="tag-pill" id="t-Shell" href="#t-Shell" data-tag="Shell">Shell<b>5</b></a><a class="tag-pill" id="t-%E5%A4%9A%E5%B9%B3%E5%8F%B0" href="#t-%E5%A4%9A%E5%B9%B3%E5%8F%B0" data-tag="多平台">多平台<b>5</b></a><a class="tag-pill" id="t-%E6%97%A5%E5%8E%86" href="#t-%E6%97%A5%E5%8E%86" data-tag="日历">日历<b>5</b></a><a class="tag-pill" id="t-%E6%97%B6%E9%92%9F" href="#t-%E6%97%B6%E9%92%9F" data-tag="时钟">时钟<b>5</b></a><a class="tag-pill" id="t-%E6%9E%81%E7%AE%80" href="#t-%E6%9E%81%E7%AE%80" data-tag="极简">极简<b>5</b></a><a class="tag-pill" id="t-%E6%A1%8C%E9%9D%A2%E5%AE%A2%E6%88%B7%E7%AB%AF" href="#t-%E6%A1%8C%E9%9D%A2%E5%AE%A2%E6%88%B7%E7%AB%AF" data-tag="桌面客户端">桌面客户端<b>5</b></a><a class="tag-pill" id="t-%E7%B3%BB%E7%BB%9F%E5%BA%94%E7%94%A8" href="#t-%E7%B3%BB%E7%BB%9F%E5%BA%94%E7%94%A8" data-tag="系统应用">系统应用<b>5</b></a><a class="tag-pill" id="t-%E9%9D%9E%E5%AE%98%E6%96%B9%E6%9E%84%E5%BB%BA" href="#t-%E9%9D%9E%E5%AE%98%E6%96%B9%E6%9E%84%E5%BB%BA" data-tag="非官方构建">非官方构建<b>5</b></a><a class="tag-pill" id="t-4.14.186" href="#t-4.14.186" data-tag="4.14.186">4.14.186<b>4</b></a><a class="tag-pill" id="t-ADB" href="#t-ADB" data-tag="ADB">ADB<b>4</b></a><a class="tag-pill" id="t-Android%2013" href="#t-Android%2013" data-tag="Android 13">Android 13<b>4</b></a><a class="tag-pill" id="t-Android%2016" href="#t-Android%2016" data-tag="Android 16">Android 16<b>4</b></a><a class="tag-pill" id="t-GitHub%20Actions" href="#t-GitHub%20Actions" data-tag="GitHub Actions">GitHub Actions<b>4</b></a><a class="tag-pill" id="t-Hydrogen" href="#t-Hydrogen" data-tag="Hydrogen">Hydrogen<b>4</b></a><a class="tag-pill" id="t-KernelSU%20%E6%A8%A1%E5%9D%97" href="#t-KernelSU%20%E6%A8%A1%E5%9D%97" data-tag="KernelSU 模块">KernelSU 模块<b>4</b></a><a class="tag-pill" id="t-Launcher3" href="#t-Launcher3" data-tag="Launcher3">Launcher3<b>4</b></a><a class="tag-pill" id="t-OrangeFox" href="#t-OrangeFox" data-tag="OrangeFox">OrangeFox<b>4</b></a><a class="tag-pill" id="t-Pixel%20%E9%A3%8E%E6%A0%BC" href="#t-Pixel%20%E9%A3%8E%E6%A0%BC" data-tag="Pixel 风格">Pixel 风格<b>4</b></a><a class="tag-pill" id="t-QEMU" href="#t-QEMU" data-tag="QEMU">QEMU<b>4</b></a><a class="tag-pill" id="t-Root" href="#t-Root" data-tag="Root">Root<b>4</b></a><a class="tag-pill" id="t-Root%20%E6%96%B9%E6%A1%88" href="#t-Root%20%E6%96%B9%E6%A1%88" data-tag="Root 方案">Root 方案<b>4</b></a><a class="tag-pill" id="t-SSH" href="#t-SSH" data-tag="SSH">SSH<b>4</b></a><a class="tag-pill" id="t-TWRP" href="#t-TWRP" data-tag="TWRP">TWRP<b>4</b></a><a class="tag-pill" id="t-metamodule" href="#t-metamodule" data-tag="metamodule">metamodule<b>4</b></a><a class="tag-pill" id="t-%E5%85%8D%E8%B4%B9" href="#t-%E5%85%8D%E8%B4%B9" data-tag="免费">免费<b>4</b></a><a class="tag-pill" id="t-%E5%8A%A0%E5%AF%86" href="#t-%E5%8A%A0%E5%AF%86" data-tag="加密">加密<b>4</b></a><a class="tag-pill" id="t-%E5%8F%8D%E7%BC%96%E8%AF%91" href="#t-%E5%8F%8D%E7%BC%96%E8%AF%91" data-tag="反编译">反编译<b>4</b></a><a class="tag-pill" id="t-%E5%90%8C%E6%AD%A5" href="#t-%E5%90%8C%E6%AD%A5" data-tag="同步">同步<b>4</b></a><a class="tag-pill" id="t-%E5%90%AF%E5%8A%A8%E5%99%A8" href="#t-%E5%90%AF%E5%8A%A8%E5%99%A8" data-tag="启动器">启动器<b>4</b></a><a class="tag-pill" id="t-%E5%A4%9A%E5%8F%91%E8%A1%8C%E7%89%88" href="#t-%E5%A4%9A%E5%8F%91%E8%A1%8C%E7%89%88" data-tag="多发行版">多发行版<b>4</b></a><a class="tag-pill" id="t-%E5%AD%97%E5%B9%95" href="#t-%E5%AD%97%E5%B9%95" data-tag="字幕">字幕<b>4</b></a><a class="tag-pill" id="t-%E5%AE%9A%E6%97%B6%E4%BB%BB%E5%8A%A1" href="#t-%E5%AE%9A%E6%97%B6%E4%BB%BB%E5%8A%A1" data-tag="定时任务">定时任务<b>4</b></a><a class="tag-pill" id="t-%E5%B9%BF%E5%91%8A%E6%8B%A6%E6%88%AA" href="#t-%E5%B9%BF%E5%91%8A%E6%8B%A6%E6%88%AA" data-tag="广告拦截">广告拦截<b>4</b></a><a class="tag-pill" id="t-%E6%97%A0%E7%BD%91%E7%BB%9C%E6%9D%83%E9%99%90" href="#t-%E6%97%A0%E7%BD%91%E7%BB%9C%E6%9D%83%E9%99%90" data-tag="无网络权限">无网络权限<b>4</b></a><a class="tag-pill" id="t-%E6%97%A0%E8%BF%BD%E8%B8%AA" href="#t-%E6%97%A0%E8%BF%BD%E8%B8%AA" data-tag="无追踪">无追踪<b>4</b></a><a class="tag-pill" id="t-%E6%99%BA%E8%83%BD%E4%BD%93" href="#t-%E6%99%BA%E8%83%BD%E4%BD%93" data-tag="智能体">智能体<b>4</b></a><a class="tag-pill" id="t-%E6%AD%8C%E8%AF%8D" href="#t-%E6%AD%8C%E8%AF%8D" data-tag="歌词">歌词<b>4</b></a><a class="tag-pill" id="t-%E7%A6%BB%E7%BA%BF%E7%BC%93%E5%AD%98" href="#t-%E7%A6%BB%E7%BA%BF%E7%BC%93%E5%AD%98" data-tag="离线缓存">离线缓存<b>4</b></a><a class="tag-pill" id="t-%E7%BB%88%E7%AB%AF" href="#t-%E7%BB%88%E7%AB%AF" data-tag="终端">终端<b>4</b></a><a class="tag-pill" id="t-%E8%84%9A%E6%9C%AC" href="#t-%E8%84%9A%E6%9C%AC" data-tag="脚本">脚本<b>4</b></a><a class="tag-pill" id="t-%E8%87%AA%E5%8A%A8%E5%8C%96" href="#t-%E8%87%AA%E5%8A%A8%E5%8C%96" data-tag="自动化">自动化<b>4</b></a><a class="tag-pill" id="t-%E8%87%AA%E5%8A%A8%E5%A1%AB%E5%85%85" href="#t-%E8%87%AA%E5%8A%A8%E5%A1%AB%E5%85%85" data-tag="自动填充">自动填充<b>4</b></a><a class="tag-pill" id="t-%E8%87%AA%E5%AE%9A%E4%B9%89%E5%86%85%E6%A0%B8" href="#t-%E8%87%AA%E5%AE%9A%E4%B9%89%E5%86%85%E6%A0%B8" data-tag="自定义内核">自定义内核<b>4</b></a><a class="tag-pill" id="t-%E9%80%9A%E8%AE%AF%E5%BD%95" href="#t-%E9%80%9A%E8%AE%AF%E5%BD%95" data-tag="通讯录">通讯录<b>4</b></a><a class="tag-pill" id="t-%E9%94%A4%E5%AD%90%E5%A4%8D%E5%88%BB" href="#t-%E9%94%A4%E5%AD%90%E5%A4%8D%E5%88%BB" data-tag="锤子复刻">锤子复刻<b>4</b></a><a class="tag-pill" id="t-4.14" href="#t-4.14" data-tag="4.14">4.14<b>3</b></a><a class="tag-pill" id="t-4.19.191" href="#t-4.19.191" data-tag="4.19.191">4.19.191<b>3</b></a><a class="tag-pill" id="t-AI%20IDE" href="#t-AI%20IDE" data-tag="AI IDE">AI IDE<b>3</b></a><a class="tag-pill" id="t-AI%20%E7%BC%96%E7%A0%81" href="#t-AI%20%E7%BC%96%E7%A0%81" data-tag="AI 编码">AI 编码<b>3</b></a><a class="tag-pill" id="t-Android%2017" href="#t-Android%2017" data-tag="Android 17">Android 17<b>3</b></a><a class="tag-pill" id="t-Android%20%E8%BF%90%E8%A1%8C%20HarmonyOS" href="#t-Android%20%E8%BF%90%E8%A1%8C%20HarmonyOS" data-tag="Android 运行 HarmonyOS">Android 运行 HarmonyOS<b>3</b></a><a class="tag-pill" id="t-Android%20%E8%BF%90%E8%A1%8C%20Windows" href="#t-Android%20%E8%BF%90%E8%A1%8C%20Windows" data-tag="Android 运行 Windows">Android 运行 Windows<b>3</b></a><a class="tag-pill" id="t-CLI" href="#t-CLI" data-tag="CLI">CLI<b>3</b></a><a class="tag-pill" id="t-CNCF" href="#t-CNCF" data-tag="CNCF">CNCF<b>3</b></a><a class="tag-pill" id="t-GKUI" href="#t-GKUI" data-tag="GKUI">GKUI<b>3</b></a><a class="tag-pill" id="t-GPU%20%E5%8A%A0%E9%80%9F" href="#t-GPU%20%E5%8A%A0%E9%80%9F" data-tag="GPU 加速">GPU 加速<b>3</b></a><a class="tag-pill" id="t-GUI" href="#t-GUI" data-tag="GUI">GUI<b>3</b></a><a class="tag-pill" id="t-Git%20%E5%AE%A2%E6%88%B7%E7%AB%AF" href="#t-Git%20%E5%AE%A2%E6%88%B7%E7%AB%AF" data-tag="Git 客户端">Git 客户端<b>3</b></a><a class="tag-pill" id="t-HyperOS%204" href="#t-HyperOS%204" data-tag="HyperOS 4">HyperOS 4<b>3</b></a><a class="tag-pill" id="t-IDE" href="#t-IDE" data-tag="IDE">IDE<b>3</b></a><a class="tag-pill" id="t-JSON" href="#t-JSON" data-tag="JSON">JSON<b>3</b></a><a class="tag-pill" id="t-Magisk%20%E6%A8%A1%E5%9D%97" href="#t-Magisk%20%E6%A8%A1%E5%9D%97" data-tag="Magisk 模块">Magisk 模块<b>3</b></a><a class="tag-pill" id="t-OTA" href="#t-OTA" data-tag="OTA">OTA<b>3</b></a><a class="tag-pill" id="t-RSS" href="#t-RSS" data-tag="RSS">RSS<b>3</b></a><a class="tag-pill" id="t-Root%20%E9%9A%90%E8%97%8F" href="#t-Root%20%E9%9A%90%E8%97%8F" data-tag="Root 隐藏">Root 隐藏<b>3</b></a><a class="tag-pill" id="t-Shizuku" href="#t-Shizuku" data-tag="Shizuku">Shizuku<b>3</b></a><a class="tag-pill" id="t-Virtual%20A%2FB" href="#t-Virtual%20A%2FB" data-tag="Virtual A/B">Virtual A/B<b>3</b></a><a class="tag-pill" id="t-%E4%B8%80%E9%94%AE%E7%A7%BB%E6%A4%8D" href="#t-%E4%B8%80%E9%94%AE%E7%A7%BB%E6%A4%8D" data-tag="一键移植">一键移植<b>3</b></a><a class="tag-pill" id="t-%E4%B8%BB%E7%BA%BF%E5%86%85%E6%A0%B8" href="#t-%E4%B8%BB%E7%BA%BF%E5%86%85%E6%A0%B8" data-tag="主线内核">主线内核<b>3</b></a><a class="tag-pill" id="t-%E5%85%8D%20root" href="#t-%E5%85%8D%20root" data-tag="免 root">免 root<b>3</b></a><a class="tag-pill" id="t-%E5%8E%8B%E7%BC%A9%E5%8C%85" href="#t-%E5%8E%8B%E7%BC%A9%E5%8C%85" data-tag="压缩包">压缩包<b>3</b></a><a class="tag-pill" id="t-%E5%8E%8B%E7%BC%A9%E8%A7%A3%E5%8E%8B" href="#t-%E5%8E%8B%E7%BC%A9%E8%A7%A3%E5%8E%8B" data-tag="压缩解压">压缩解压<b>3</b></a><a class="tag-pill" id="t-%E5%8F%8C%E7%B3%BB%E7%BB%9F" href="#t-%E5%8F%8C%E7%B3%BB%E7%BB%9F" data-tag="双系统">双系统<b>3</b></a><a class="tag-pill" id="t-%E5%8F%AF%E5%AE%9A%E5%88%B6" href="#t-%E5%8F%AF%E5%AE%9A%E5%88%B6" data-tag="可定制">可定制<b>3</b></a><a class="tag-pill" id="t-%E5%9B%BA%E4%BB%B6%E8%BD%AC%E5%82%A8" href="#t-%E5%9B%BA%E4%BB%B6%E8%BD%AC%E5%82%A8" data-tag="固件转储">固件转储<b>3</b></a><a class="tag-pill" id="t-%E5%9B%BD%E5%86%85%E5%BC%80%E6%BA%90" href="#t-%E5%9B%BD%E5%86%85%E5%BC%80%E6%BA%90" data-tag="国内开源">国内开源<b>3</b></a><a class="tag-pill" id="t-%E5%9B%BE%E5%83%8F%E7%BC%96%E8%BE%91" href="#t-%E5%9B%BE%E5%83%8F%E7%BC%96%E8%BE%91" data-tag="图像编辑">图像编辑<b>3</b></a><a class="tag-pill" id="t-%E5%A4%9A%E6%96%87%E4%BB%B6%E7%BC%96%E8%BE%91" href="#t-%E5%A4%9A%E6%96%87%E4%BB%B6%E7%BC%96%E8%BE%91" data-tag="多文件编辑">多文件编辑<b>3</b></a><a class="tag-pill" id="t-%E5%A4%A9%E7%8E%91920" href="#t-%E5%A4%A9%E7%8E%91920" data-tag="天玑920">天玑920<b>3</b></a><a class="tag-pill" id="t-%E5%AF%86%E7%A0%81%E7%AE%A1%E7%90%86" href="#t-%E5%AF%86%E7%A0%81%E7%AE%A1%E7%90%86" data-tag="密码管理">密码管理<b>3</b></a><a class="tag-pill" id="t-%E5%BD%95%E9%9F%B3" href="#t-%E5%BD%95%E9%9F%B3" data-tag="录音">录音<b>3</b></a><a class="tag-pill" id="t-%E6%88%AA%E5%9B%BE" href="#t-%E6%88%AA%E5%9B%BE" data-tag="截图">截图<b>3</b></a><a class="tag-pill" id="t-%E6%89%8B%E6%9C%BA%E7%AB%AF" href="#t-%E6%89%8B%E6%9C%BA%E7%AB%AF" data-tag="手机端">手机端<b>3</b></a><a class="tag-pill" id="t-%E6%8B%A8%E5%8F%B7" href="#t-%E6%8B%A8%E5%8F%B7" data-tag="拨号">拨号<b>3</b></a><a class="tag-pill" id="t-%E6%8F%92%E4%BB%B6%E5%8C%96" href="#t-%E6%8F%92%E4%BB%B6%E5%8C%96" data-tag="插件化">插件化<b>3</b></a><a class="tag-pill" id="t-%E6%96%B0%20UI" href="#t-%E6%96%B0%20UI" data-tag="新 UI">新 UI<b>3</b></a><a class="tag-pill" id="t-%E6%9C%AC%E5%9C%9F%E5%8C%96" href="#t-%E6%9C%AC%E5%9C%9F%E5%8C%96" data-tag="本土化">本土化<b>3</b></a><a class="tag-pill" id="t-%E6%9C%AC%E5%9C%B0%E6%92%AD%E6%94%BE" href="#t-%E6%9C%AC%E5%9C%B0%E6%92%AD%E6%94%BE" data-tag="本地播放">本地播放<b>3</b></a><a class="tag-pill" id="t-%E6%9C%AC%E5%9C%B0%E6%96%87%E4%BB%B6" href="#t-%E6%9C%AC%E5%9C%B0%E6%96%87%E4%BB%B6" data-tag="本地文件">本地文件<b>3</b></a><a class="tag-pill" id="t-%E6%A0%BC%E5%BC%8F%E8%BD%AC%E6%8D%A2" href="#t-%E6%A0%BC%E5%BC%8F%E8%BD%AC%E6%8D%A2" data-tag="格式转换">格式转换<b>3</b></a><a class="tag-pill" id="t-%E6%A1%8C%E9%9D%A2%20AI%20%E5%8A%A9%E6%89%8B" href="#t-%E6%A1%8C%E9%9D%A2%20AI%20%E5%8A%A9%E6%89%8B" data-tag="桌面 AI 助手">桌面 AI 助手<b>3</b></a><a class="tag-pill" id="t-%E6%A1%8C%E9%9D%A2%E5%BA%94%E7%94%A8" href="#t-%E6%A1%8C%E9%9D%A2%E5%BA%94%E7%94%A8" data-tag="桌面应用">桌面应用<b>3</b></a><a class="tag-pill" id="t-%E6%BB%A4%E9%95%9C" href="#t-%E6%BB%A4%E9%95%9C" data-tag="滤镜">滤镜<b>3</b></a><a class="tag-pill" id="t-%E7%8B%AC%E7%AB%8B%E7%AA%97%E5%8F%A3" href="#t-%E7%8B%AC%E7%AB%8B%E7%AA%97%E5%8F%A3" data-tag="独立窗口">独立窗口<b>3</b></a><a class="tag-pill" id="t-%E7%9C%81%E7%94%B5" href="#t-%E7%9C%81%E7%94%B5" data-tag="省电">省电<b>3</b></a><a class="tag-pill" id="t-%E7%9F%AD%E4%BF%A1" href="#t-%E7%9F%AD%E4%BF%A1" data-tag="短信">短信<b>3</b></a><a class="tag-pill" id="t-%E8%84%9A%E6%9C%AC%E5%8C%96" href="#t-%E8%84%9A%E6%9C%AC%E5%8C%96" data-tag="脚本化">脚本化<b>3</b></a><a class="tag-pill" id="t-%E8%87%AA%E5%8A%A8%E4%B8%8B%E8%BD%BD" href="#t-%E8%87%AA%E5%8A%A8%E4%B8%8B%E8%BD%BD" data-tag="自动下载">自动下载<b>3</b></a><a class="tag-pill" id="t-%E8%A7%86%E9%A2%91%E5%89%AA%E8%BE%91" href="#t-%E8%A7%86%E9%A2%91%E5%89%AA%E8%BE%91" data-tag="视频剪辑">视频剪辑<b>3</b></a><a class="tag-pill" id="t-%E8%AF%AD%E6%B3%95%E9%AB%98%E4%BA%AE" href="#t-%E8%AF%AD%E6%B3%95%E9%AB%98%E4%BA%AE" data-tag="语法高亮">语法高亮<b>3</b></a><a class="tag-pill" id="t-%E8%B5%84%E6%BA%90%E5%8C%85" href="#t-%E8%B5%84%E6%BA%90%E5%8C%85" data-tag="资源包">资源包<b>3</b></a><a class="tag-pill" id="t-%E8%BD%BB%E9%87%8F%E6%B5%8F%E8%A7%88%E5%99%A8" href="#t-%E8%BD%BB%E9%87%8F%E6%B5%8F%E8%A7%88%E5%99%A8" data-tag="轻量浏览器">轻量浏览器<b>3</b></a><a class="tag-pill" id="t-%E9%9F%B3%E4%B9%90%E6%92%AD%E6%94%BE" href="#t-%E9%9F%B3%E4%B9%90%E6%92%AD%E6%94%BE" data-tag="音乐播放">音乐播放<b>3</b></a><a class="tag-pill" id="t-%E9%AA%9A%E6%89%B0%E6%8B%A6%E6%88%AA" href="#t-%E9%AA%9A%E6%89%B0%E6%8B%A6%E6%88%AA" data-tag="骚扰拦截">骚扰拦截<b>3</b></a><a class="tag-pill" id="t-6.6%20GKI" href="#t-6.6%20GKI" data-tag="6.6 GKI">6.6 GKI<b>2</b></a><a class="tag-pill" id="t-AI%20Agent" href="#t-AI%20Agent" data-tag="AI Agent">AI Agent<b>2</b></a><a class="tag-pill" id="t-AI%20%E5%B7%A5%E4%BD%9C%E5%8F%B0" href="#t-AI%20%E5%B7%A5%E4%BD%9C%E5%8F%B0" data-tag="AI 工作台">AI 工作台<b>2</b></a><a class="tag-pill" id="t-Actions" href="#t-Actions" data-tag="Actions">Actions<b>2</b></a><a class="tag-pill" id="t-Agent" href="#t-Agent" data-tag="Agent">Agent<b>2</b></a><a class="tag-pill" id="t-Agents" href="#t-Agents" data-tag="Agents">Agents<b>2</b></a><a class="tag-pill" id="t-Android%20%E5%AE%A2%E6%88%B7%E7%AB%AF" href="#t-Android%20%E5%AE%A2%E6%88%B7%E7%AB%AF" data-tag="Android 客户端">Android 客户端<b>2</b></a><a class="tag-pill" id="t-BT%20%E7%A3%81%E5%8A%9B" href="#t-BT%20%E7%A3%81%E5%8A%9B" data-tag="BT 磁力">BT 磁力<b>2</b></a><a class="tag-pill" id="t-Box64%20%2F%20Box86" href="#t-Box64%20%2F%20Box86" data-tag="Box64 / Box86">Box64 / Box86<b>2</b></a><a class="tag-pill" id="t-C%2FC%2B%2B" href="#t-C%2FC%2B%2B" data-tag="C/C++">C/C++<b>2</b></a><a class="tag-pill" id="t-CalDAV" href="#t-CalDAV" data-tag="CalDAV">CalDAV<b>2</b></a><a class="tag-pill" id="t-ColorOS" href="#t-ColorOS" data-tag="ColorOS">ColorOS<b>2</b></a><a class="tag-pill" id="t-DEX" href="#t-DEX" data-tag="DEX">DEX<b>2</b></a><a class="tag-pill" id="t-F-Droid%20%E5%AE%A2%E6%88%B7%E7%AB%AF" href="#t-F-Droid%20%E5%AE%A2%E6%88%B7%E7%AB%AF" data-tag="F-Droid 客户端">F-Droid 客户端<b>2</b></a><a class="tag-pill" id="t-Firehose" href="#t-Firehose" data-tag="Firehose">Firehose<b>2</b></a><a class="tag-pill" id="t-GApps" href="#t-GApps" data-tag="GApps">GApps<b>2</b></a><a class="tag-pill" id="t-GGUF" href="#t-GGUF" data-tag="GGUF">GGUF<b>2</b></a><a class="tag-pill" id="t-GKI%202.0" href="#t-GKI%202.0" data-tag="GKI 2.0">GKI 2.0<b>2</b></a><a class="tag-pill" id="t-GPL-3.0" href="#t-GPL-3.0" data-tag="GPL-3.0">GPL-3.0<b>2</b></a><a class="tag-pill" id="t-GPU%20%E6%B8%B2%E6%9F%93" href="#t-GPU%20%E6%B8%B2%E6%9F%93" data-tag="GPU 渲染">GPU 渲染<b>2</b></a><a class="tag-pill" id="t-KPM" href="#t-KPM" data-tag="KPM">KPM<b>2</b></a><a class="tag-pill" id="t-KernelSU%20%E8%A1%8D%E7%94%9F" href="#t-KernelSU%20%E8%A1%8D%E7%94%9F" data-tag="KernelSU 衍生">KernelSU 衍生<b>2</b></a><a class="tag-pill" id="t-LSPosed" href="#t-LSPosed" data-tag="LSPosed">LSPosed<b>2</b></a><a class="tag-pill" id="t-Legacy%20%C2%B7%20MIUI" href="#t-Legacy%20%C2%B7%20MIUI" data-tag="Legacy · MIUI">Legacy · MIUI<b>2</b></a><a class="tag-pill" id="t-Lua%20%E9%85%8D%E7%BD%AE" href="#t-Lua%20%E9%85%8D%E7%BD%AE" data-tag="Lua 配置">Lua 配置<b>2</b></a><a class="tag-pill" id="t-MCP%20%E5%AE%A2%E6%88%B7%E7%AB%AF" href="#t-MCP%20%E5%AE%A2%E6%88%B7%E7%AB%AF" data-tag="MCP 客户端">MCP 客户端<b>2</b></a><a class="tag-pill" id="t-MCP%20%E5%B7%A5%E5%85%B7" href="#t-MCP%20%E5%B7%A5%E5%85%B7" data-tag="MCP 工具">MCP 工具<b>2</b></a><a class="tag-pill" id="t-MT6877V" href="#t-MT6877V" data-tag="MT6877V">MT6877V<b>2</b></a><a class="tag-pill" id="t-MTP%20%2F%20adb" href="#t-MTP%20%2F%20adb" data-tag="MTP / adb">MTP / adb<b>2</b></a><a class="tag-pill" id="t-Magisk%2FKSU%20%E6%A8%A1%E5%9D%97" href="#t-Magisk%2FKSU%20%E6%A8%A1%E5%9D%97" data-tag="Magisk/KSU 模块">Magisk/KSU 模块<b>2</b></a><a class="tag-pill" id="t-Material" href="#t-Material" data-tag="Material">Material<b>2</b></a><a class="tag-pill" id="t-Material%20%E8%AE%BE%E8%AE%A1" href="#t-Material%20%E8%AE%BE%E8%AE%A1" data-tag="Material 设计">Material 设计<b>2</b></a><a class="tag-pill" id="t-OPPO" href="#t-OPPO" data-tag="OPPO">OPPO<b>2</b></a><a class="tag-pill" id="t-OpenAI%20%E5%85%BC%E5%AE%B9" href="#t-OpenAI%20%E5%85%BC%E5%AE%B9" data-tag="OpenAI 兼容">OpenAI 兼容<b>2</b></a><a class="tag-pill" id="t-OpenPGP" href="#t-OpenPGP" data-tag="OpenPGP">OpenPGP<b>2</b></a><a class="tag-pill" id="t-OpenStreetMap" href="#t-OpenStreetMap" data-tag="OpenStreetMap">OpenStreetMap<b>2</b></a><a class="tag-pill" id="t-PDF" href="#t-PDF" data-tag="PDF">PDF<b>2</b></a><a class="tag-pill" id="t-PEQM00" href="#t-PEQM00" data-tag="PEQM00">PEQM00<b>2</b></a><a class="tag-pill" id="t-Python%20%E8%84%9A%E6%9C%AC" href="#t-Python%20%E8%84%9A%E6%9C%AC" data-tag="Python 脚本">Python 脚本<b>2</b></a><a class="tag-pill" id="t-RAG" href="#t-RAG" data-tag="RAG">RAG<b>2</b></a><a class="tag-pill" id="t-RMX3771" href="#t-RMX3771" data-tag="RMX3771">RMX3771<b>2</b></a><a class="tag-pill" id="t-ROM%20%E5%B7%A5%E5%85%B7%E7%AE%B1" href="#t-ROM%20%E5%B7%A5%E5%85%B7%E7%AE%B1" data-tag="ROM 工具箱">ROM 工具箱<b>2</b></a><a class="tag-pill" id="t-ROM%20%E7%BC%96%E8%AF%91%E5%BF%85%E9%9C%80" href="#t-ROM%20%E7%BC%96%E8%AF%91%E5%BF%85%E9%9C%80" data-tag="ROM 编译必需">ROM 编译必需<b>2</b></a><a class="tag-pill" id="t-Rust%20%E5%8D%95%E4%BA%8C%E8%BF%9B%E5%88%B6" href="#t-Rust%20%E5%8D%95%E4%BA%8C%E8%BF%9B%E5%88%B6" data-tag="Rust 单二进制">Rust 单二进制<b>2</b></a><a class="tag-pill" id="t-Rust%20%E5%AE%9E%E7%8E%B0" href="#t-Rust%20%E5%AE%9E%E7%8E%B0" data-tag="Rust 实现">Rust 实现<b>2</b></a><a class="tag-pill" id="t-SUSFS" href="#t-SUSFS" data-tag="SUSFS">SUSFS<b>2</b></a><a class="tag-pill" id="t-SUSFS%20LKM" href="#t-SUSFS%20LKM" data-tag="SUSFS LKM">SUSFS LKM<b>2</b></a><a class="tag-pill" id="t-SystemUI" href="#t-SystemUI" data-tag="SystemUI">SystemUI<b>2</b></a><a class="tag-pill" id="t-Volla%20Quintus" href="#t-Volla%20Quintus" data-tag="Volla Quintus">Volla Quintus<b>2</b></a><a class="tag-pill" id="t-WIP" href="#t-WIP" data-tag="WIP">WIP<b>2</b></a><a class="tag-pill" id="t-WebDAV" href="#t-WebDAV" data-tag="WebDAV">WebDAV<b>2</b></a><a class="tag-pill" id="t-WebUI" href="#t-WebUI" data-tag="WebUI">WebUI<b>2</b></a><a class="tag-pill" id="t-WebView" href="#t-WebView" data-tag="WebView">WebView<b>2</b></a><a class="tag-pill" id="t-XNU" href="#t-XNU" data-tag="XNU">XNU<b>2</b></a><a class="tag-pill" id="t-Xposed" href="#t-Xposed" data-tag="Xposed">Xposed<b>2</b></a><a class="tag-pill" id="t-Xposed%20%E6%A8%A1%E5%9D%97" href="#t-Xposed%20%E6%A8%A1%E5%9D%97" data-tag="Xposed 模块">Xposed 模块<b>2</b></a><a class="tag-pill" id="t-Zygote" href="#t-Zygote" data-tag="Zygote">Zygote<b>2</b></a><a class="tag-pill" id="t-adb" href="#t-adb" data-tag="adb">adb<b>2</b></a><a class="tag-pill" id="t-iOS%20%2F%20Android" href="#t-iOS%20%2F%20Android" data-tag="iOS / Android">iOS / Android<b>2</b></a><a class="tag-pill" id="t-macOS" href="#t-macOS" data-tag="macOS">macOS<b>2</b></a><a class="tag-pill" id="t-payload.bin" href="#t-payload.bin" data-tag="payload.bin">payload.bin<b>2</b></a><a class="tag-pill" id="t-postmarketOS" href="#t-postmarketOS" data-tag="postmarketOS">postmarketOS<b>2</b></a><a class="tag-pill" id="t-ptrace" href="#t-ptrace" data-tag="ptrace">ptrace<b>2</b></a><a class="tag-pill" id="t-repo%20manifest" href="#t-repo%20manifest" data-tag="repo manifest">repo manifest<b>2</b></a><a class="tag-pill" id="t-root" href="#t-root" data-tag="root">root<b>2</b></a><a class="tag-pill" id="t-root%2FShizuku" href="#t-root%2FShizuku" data-tag="root/Shizuku">root/Shizuku<b>2</b></a><a class="tag-pill" id="t-super.img" href="#t-super.img" data-tag="super.img">super.img<b>2</b></a><a class="tag-pill" id="t-theloop" href="#t-theloop" data-tag="theloop">theloop<b>2</b></a><a class="tag-pill" id="t-%E4%B8%AA%E4%BA%BA%E5%85%8D%E8%B4%B9" href="#t-%E4%B8%AA%E4%BA%BA%E5%85%8D%E8%B4%B9" data-tag="个人免费">个人免费<b>2</b></a><a class="tag-pill" id="t-%E4%B8%AD%E6%96%87%E6%B1%89%E5%8C%96" href="#t-%E4%B8%AD%E6%96%87%E6%B1%89%E5%8C%96" data-tag="中文汉化">中文汉化<b>2</b></a><a class="tag-pill" id="t-%E4%BB%A3%E7%A0%81%E8%A1%A5%E5%85%A8" href="#t-%E4%BB%A3%E7%A0%81%E8%A1%A5%E5%85%A8" data-tag="代码补全">代码补全<b>2</b></a><a class="tag-pill" id="t-%E4%BB%BB%E5%8A%A1%E8%BF%90%E8%A1%8C" href="#t-%E4%BB%BB%E5%8A%A1%E8%BF%90%E8%A1%8C" data-tag="任务运行">任务运行<b>2</b></a><a class="tag-pill" id="t-%E4%BD%8E%E5%BB%B6%E8%BF%9F" href="#t-%E4%BD%8E%E5%BB%B6%E8%BF%9F" data-tag="低延迟">低延迟<b>2</b></a><a class="tag-pill" id="t-%E4%BD%8E%E8%B5%84%E6%BA%90%E5%8D%A0%E7%94%A8" href="#t-%E4%BD%8E%E8%B5%84%E6%BA%90%E5%8D%A0%E7%94%A8" data-tag="低资源占用">低资源占用<b>2</b></a><a class="tag-pill" id="t-%E5%81%A5%E5%BA%B7%E6%95%B0%E6%8D%AE" href="#t-%E5%81%A5%E5%BA%B7%E6%95%B0%E6%8D%AE" data-tag="健康数据">健康数据<b>2</b></a><a class="tag-pill" id="t-%E5%85%8D%E5%86%85%E6%A0%B8%E6%BA%90%E7%A0%81" href="#t-%E5%85%8D%E5%86%85%E6%A0%B8%E6%BA%90%E7%A0%81" data-tag="免内核源码">免内核源码<b>2</b></a><a class="tag-pill" id="t-%E5%85%8D%E8%B4%A6%E5%8F%B7" href="#t-%E5%85%8D%E8%B4%A6%E5%8F%B7" data-tag="免账号">免账号<b>2</b></a><a class="tag-pill" id="t-%E5%85%8D%E8%B4%B9%E4%BD%BF%E7%94%A8" href="#t-%E5%85%8D%E8%B4%B9%E4%BD%BF%E7%94%A8" data-tag="免费使用">免费使用<b>2</b></a><a class="tag-pill" id="t-%E5%85%8D%E8%B4%B9%E6%A1%A3" href="#t-%E5%85%8D%E8%B4%B9%E6%A1%A3" data-tag="免费档">免费档<b>2</b></a><a class="tag-pill" id="t-%E5%86%85%E6%A0%B8%20root" href="#t-%E5%86%85%E6%A0%B8%20root" data-tag="内核 root">内核 root<b>2</b></a><a class="tag-pill" id="t-%E5%86%85%E7%BD%AE%20GApps" href="#t-%E5%86%85%E7%BD%AE%20GApps" data-tag="内置 GApps">内置 GApps<b>2</b></a><a class="tag-pill" id="t-%E5%88%86%E5%B8%83%E5%BC%8F" href="#t-%E5%88%86%E5%B8%83%E5%BC%8F" data-tag="分布式">分布式<b>2</b></a><a class="tag-pill" id="t-%E5%88%92%E8%AF%8D%E7%BF%BB%E8%AF%91" href="#t-%E5%88%92%E8%AF%8D%E7%BF%BB%E8%AF%91" data-tag="划词翻译">划词翻译<b>2</b></a><a class="tag-pill" id="t-%E5%8A%9E%E5%85%AC%E5%A5%97%E4%BB%B6" href="#t-%E5%8A%9E%E5%85%AC%E5%A5%97%E4%BB%B6" data-tag="办公套件">办公套件<b>2</b></a><a class="tag-pill" id="t-%E5%8A%A0%E5%AF%86%E5%A4%87%E4%BB%BD" href="#t-%E5%8A%A0%E5%AF%86%E5%A4%87%E4%BB%BD" data-tag="加密备份">加密备份<b>2</b></a><a class="tag-pill" id="t-%E5%8A%A8%E6%80%81%E5%A3%81%E7%BA%B8" href="#t-%E5%8A%A8%E6%80%81%E5%A3%81%E7%BA%B8" data-tag="动态壁纸">动态壁纸<b>2</b></a><a class="tag-pill" id="t-%E5%8A%A8%E7%94%BB" href="#t-%E5%8A%A8%E7%94%BB" data-tag="动画">动画<b>2</b></a><a class="tag-pill" id="t-%E5%8D%95%E6%96%87%E4%BB%B6" href="#t-%E5%8D%95%E6%96%87%E4%BB%B6" data-tag="单文件">单文件<b>2</b></a><a class="tag-pill" id="t-%E5%8E%BB%E5%B9%BF%E5%91%8A" href="#t-%E5%8E%BB%E5%B9%BF%E5%91%8A" data-tag="去广告">去广告<b>2</b></a><a class="tag-pill" id="t-%E5%8E%BB%E9%81%A5%E6%B5%8B" href="#t-%E5%8E%BB%E9%81%A5%E6%B5%8B" data-tag="去遥测">去遥测<b>2</b></a><a class="tag-pill" id="t-%E5%8F%8C%E5%8D%A1" href="#t-%E5%8F%8C%E5%8D%A1" data-tag="双卡">双卡<b>2</b></a><a class="tag-pill" id="t-%E5%8F%AF%E5%95%86%E7%94%A8" href="#t-%E5%8F%AF%E5%95%86%E7%94%A8" data-tag="可商用">可商用<b>2</b></a><a class="tag-pill" id="t-%E5%8F%AF%E8%87%AA%E6%89%98%E7%AE%A1" href="#t-%E5%8F%AF%E8%87%AA%E6%89%98%E7%AE%A1" data-tag="可自托管">可自托管<b>2</b></a><a class="tag-pill" id="t-%E5%90%8E%E5%8F%B0%E6%92%AD%E6%94%BE" href="#t-%E5%90%8E%E5%8F%B0%E6%92%AD%E6%94%BE" data-tag="后台播放">后台播放<b>2</b></a><a class="tag-pill" id="t-%E5%9B%BE%E5%BA%93%E6%8E%A8%E8%8D%90" href="#t-%E5%9B%BE%E5%BA%93%E6%8E%A8%E8%8D%90" data-tag="图库推荐">图库推荐<b>2</b></a><a class="tag-pill" id="t-%E5%9B%BE%E5%BA%93%E7%9B%B8%E5%86%8C" href="#t-%E5%9B%BE%E5%BA%93%E7%9B%B8%E5%86%8C" data-tag="图库相册">图库相册<b>2</b></a><a class="tag-pill" id="t-%E5%9C%A8%E7%BA%BF%E9%9F%B3%E4%B9%90" href="#t-%E5%9C%A8%E7%BA%BF%E9%9F%B3%E4%B9%90" data-tag="在线音乐">在线音乐<b>2</b></a><a class="tag-pill" id="t-%E5%A2%9E%E9%87%8F%20OTA" href="#t-%E5%A2%9E%E9%87%8F%20OTA" data-tag="增量 OTA">增量 OTA<b>2</b></a><a class="tag-pill" id="t-%E5%A4%9A%E5%86%85%E6%A0%B8" href="#t-%E5%A4%9A%E5%86%85%E6%A0%B8" data-tag="多内核">多内核<b>2</b></a><a class="tag-pill" id="t-%E5%A4%9A%E5%8D%8F%E8%AE%AE" href="#t-%E5%A4%9A%E5%8D%8F%E8%AE%AE" data-tag="多协议">多协议<b>2</b></a><a class="tag-pill" id="t-%E5%A4%9A%E5%BC%95%E6%93%8E" href="#t-%E5%A4%9A%E5%BC%95%E6%93%8E" data-tag="多引擎">多引擎<b>2</b></a><a class="tag-pill" id="t-%E5%A4%9A%E6%9C%BA%E5%9E%8B" href="#t-%E5%A4%9A%E6%9C%BA%E5%9E%8B" data-tag="多机型">多机型<b>2</b></a><a class="tag-pill" id="t-%E5%A4%9A%E6%9E%B6%E6%9E%84" href="#t-%E5%A4%9A%E6%9E%B6%E6%9E%84" data-tag="多架构">多架构<b>2</b></a><a class="tag-pill" id="t-%E5%A4%9A%E6%A0%87%E7%AD%BE" href="#t-%E5%A4%9A%E6%A0%87%E7%AD%BE" data-tag="多标签">多标签<b>2</b></a><a class="tag-pill" id="t-%E5%A4%9A%E6%A0%BC%E5%BC%8F" href="#t-%E5%A4%9A%E6%A0%BC%E5%BC%8F" data-tag="多格式">多格式<b>2</b></a><a class="tag-pill" id="t-%E5%A4%9A%E6%A8%A1%E5%9E%8B%E5%B9%B6%E7%AD%94" href="#t-%E5%A4%9A%E6%A8%A1%E5%9E%8B%E5%B9%B6%E7%AD%94" data-tag="多模型并答">多模型并答<b>2</b></a><a class="tag-pill" id="t-%E5%A4%9A%E8%AF%AD%E8%A8%80" href="#t-%E5%A4%9A%E8%AF%AD%E8%A8%80" data-tag="多语言">多语言<b>2</b></a><a class="tag-pill" id="t-%E5%A4%A9%E6%B0%94" href="#t-%E5%A4%A9%E6%B0%94" data-tag="天气">天气<b>2</b></a><a class="tag-pill" id="t-%E5%A4%A9%E7%8E%911080" href="#t-%E5%A4%A9%E7%8E%911080" data-tag="天玑1080">天玑1080<b>2</b></a><a class="tag-pill" id="t-%E5%A4%A9%E7%8E%917050" href="#t-%E5%A4%A9%E7%8E%917050" data-tag="天玑7050">天玑7050<b>2</b></a><a class="tag-pill" id="t-%E5%AE%9E%E9%AA%8C%E6%80%A7" href="#t-%E5%AE%9E%E9%AA%8C%E6%80%A7" data-tag="实验性">实验性<b>2</b></a><a class="tag-pill" id="t-%E5%AF%BC%E5%87%BA" href="#t-%E5%AF%BC%E5%87%BA" data-tag="导出">导出<b>2</b></a><a class="tag-pill" id="t-%E5%B0%8F%E7%A8%8B%E5%BA%8F" href="#t-%E5%B0%8F%E7%A8%8B%E5%BA%8F" data-tag="小程序">小程序<b>2</b></a><a class="tag-pill" id="t-%E5%B7%A5%E4%BD%9C%E6%B5%81" href="#t-%E5%B7%A5%E4%BD%9C%E6%B5%81" data-tag="工作流">工作流<b>2</b></a><a class="tag-pill" id="t-%E5%BA%94%E7%94%A8%E5%95%86%E5%BA%97" href="#t-%E5%BA%94%E7%94%A8%E5%95%86%E5%BA%97" data-tag="应用商店">应用商店<b>2</b></a><a class="tag-pill" id="t-%E5%BA%94%E7%94%A8%E7%AE%A1%E7%90%86" href="#t-%E5%BA%94%E7%94%A8%E7%AE%A1%E7%90%86" data-tag="应用管理">应用管理<b>2</b></a><a class="tag-pill" id="t-%E5%BD%95%E5%B1%8F" href="#t-%E5%BD%95%E5%B1%8F" data-tag="录屏">录屏<b>2</b></a><a class="tag-pill" id="t-%E6%89%8B%E5%86%99%E7%AC%94%E8%AE%B0" href="#t-%E6%89%8B%E5%86%99%E7%AC%94%E8%AE%B0" data-tag="手写笔记">手写笔记<b>2</b></a><a class="tag-pill" id="t-%E6%89%B9%E9%87%8F" href="#t-%E6%89%B9%E9%87%8F" data-tag="批量">批量<b>2</b></a><a class="tag-pill" id="t-%E6%89%B9%E9%87%8F%E5%A4%84%E7%90%86" href="#t-%E6%89%B9%E9%87%8F%E5%A4%84%E7%90%86" data-tag="批量处理">批量处理<b>2</b></a><a class="tag-pill" id="t-%E6%89%B9%E9%87%8F%E9%87%8D%E5%91%BD%E5%90%8D" href="#t-%E6%89%B9%E9%87%8F%E9%87%8D%E5%91%BD%E5%90%8D" data-tag="批量重命名">批量重命名<b>2</b></a><a class="tag-pill" id="t-%E6%8A%93%E5%8C%85" href="#t-%E6%8A%93%E5%8C%85" data-tag="抓包">抓包<b>2</b></a><a class="tag-pill" id="t-%E6%8B%9F%E7%89%A9%E8%AE%BE%E8%AE%A1" href="#t-%E6%8B%9F%E7%89%A9%E8%AE%BE%E8%AE%A1" data-tag="拟物设计">拟物设计<b>2</b></a><a class="tag-pill" id="t-%E6%8C%81%E7%BB%AD%E6%9B%B4%E6%96%B0" href="#t-%E6%8C%81%E7%BB%AD%E6%9B%B4%E6%96%B0" data-tag="持续更新">持续更新<b>2</b></a><a class="tag-pill" id="t-%E6%8E%A8%E8%8D%90" href="#t-%E6%8E%A8%E8%8D%90" data-tag="推荐">推荐<b>2</b></a><a class="tag-pill" id="t-%E6%90%9C%E7%B4%A2" href="#t-%E6%90%9C%E7%B4%A2" data-tag="搜索">搜索<b>2</b></a><a class="tag-pill" id="t-%E6%95%B0%E6%8D%AE%E8%A7%A3%E5%AF%86" href="#t-%E6%95%B0%E6%8D%AE%E8%A7%A3%E5%AF%86" data-tag="数据解密">数据解密<b>2</b></a><a class="tag-pill" id="t-%E6%96%87%E4%BB%B6%E6%90%9C%E7%B4%A2" href="#t-%E6%96%87%E4%BB%B6%E6%90%9C%E7%B4%A2" data-tag="文件搜索">文件搜索<b>2</b></a><a class="tag-pill" id="t-%E6%96%87%E4%BB%B6%E7%AE%A1%E7%90%86%E5%99%A8" href="#t-%E6%96%87%E4%BB%B6%E7%AE%A1%E7%90%86%E5%99%A8" data-tag="文件管理器">文件管理器<b>2</b></a><a class="tag-pill" id="t-%E6%97%A0%E8%B4%A6%E5%8F%B7" href="#t-%E6%97%A0%E8%B4%A6%E5%8F%B7" data-tag="无账号">无账号<b>2</b></a><a class="tag-pill" id="t-%E6%97%A5%E5%BF%97%E5%88%86%E6%9E%90" href="#t-%E6%97%A5%E5%BF%97%E5%88%86%E6%9E%90" data-tag="日志分析">日志分析<b>2</b></a><a class="tag-pill" id="t-%E6%9C%AC%E5%9C%B0%E8%BF%90%E8%A1%8C" href="#t-%E6%9C%AC%E5%9C%B0%E8%BF%90%E8%A1%8C" data-tag="本地运行">本地运行<b>2</b></a><a class="tag-pill" id="t-%E6%9C%AC%E5%9C%B0%E9%9F%B3%E4%B9%90" href="#t-%E6%9C%AC%E5%9C%B0%E9%9F%B3%E4%B9%90" data-tag="本地音乐">本地音乐<b>2</b></a><a class="tag-pill" id="t-%E6%9E%84%E5%BB%BA%E6%8F%90%E9%80%9F" href="#t-%E6%9E%84%E5%BB%BA%E6%8F%90%E9%80%9F" data-tag="构建提速">构建提速<b>2</b></a><a class="tag-pill" id="t-%E6%A0%87%E6%B3%A8" href="#t-%E6%A0%87%E6%B3%A8" data-tag="标注">标注<b>2</b></a><a class="tag-pill" id="t-%E6%A1%8C%E9%9D%A2%E4%B8%8E%20Web" href="#t-%E6%A1%8C%E9%9D%A2%E4%B8%8E%20Web" data-tag="桌面与 Web">桌面与 Web<b>2</b></a><a class="tag-pill" id="t-%E6%A1%8C%E9%9D%A2%E7%8E%AF%E5%A2%83" href="#t-%E6%A1%8C%E9%9D%A2%E7%8E%AF%E5%A2%83" data-tag="桌面环境">桌面环境<b>2</b></a><a class="tag-pill" id="t-%E6%AD%8C%E5%8D%95" href="#t-%E6%AD%8C%E5%8D%95" data-tag="歌单">歌单<b>2</b></a><a class="tag-pill" id="t-%E6%B2%B9%E7%8C%B4%E8%84%9A%E6%9C%AC" href="#t-%E6%B2%B9%E7%8C%B4%E8%84%9A%E6%9C%AC" data-tag="油猴脚本">油猴脚本<b>2</b></a><a class="tag-pill" id="t-%E6%BA%90%E7%A0%81%E9%95%9C%E5%83%8F" href="#t-%E6%BA%90%E7%A0%81%E9%95%9C%E5%83%8F" data-tag="源码镜像">源码镜像<b>2</b></a><a class="tag-pill" id="t-%E7%8B%AC%E7%AB%8B%E6%A8%A1%E5%9D%97" href="#t-%E7%8B%AC%E7%AB%8B%E6%A8%A1%E5%9D%97" data-tag="独立模块">独立模块<b>2</b></a><a class="tag-pill" id="t-%E7%94%B5%E5%AD%90%E4%B9%A6%E9%98%85%E8%AF%BB" href="#t-%E7%94%B5%E5%AD%90%E4%B9%A6%E9%98%85%E8%AF%BB" data-tag="电子书阅读">电子书阅读<b>2</b></a><a class="tag-pill" id="t-%E7%94%B5%E8%84%91%E8%BF%90%E8%A1%8C%20Android" href="#t-%E7%94%B5%E8%84%91%E8%BF%90%E8%A1%8C%20Android" data-tag="电脑运行 Android">电脑运行 Android<b>2</b></a><a class="tag-pill" id="t-%E7%9B%B8%E6%9C%BA" href="#t-%E7%9B%B8%E6%9C%BA" data-tag="相机">相机<b>2</b></a><a class="tag-pill" id="t-%E7%A3%81%E7%9B%98%E5%88%86%E6%9E%90" href="#t-%E7%A3%81%E7%9B%98%E5%88%86%E6%9E%90" data-tag="磁盘分析">磁盘分析<b>2</b></a><a class="tag-pill" id="t-%E7%A6%BB%E7%BA%BF%20OCR" href="#t-%E7%A6%BB%E7%BA%BF%20OCR" data-tag="离线 OCR">离线 OCR<b>2</b></a><a class="tag-pill" id="t-%E7%A6%BB%E7%BA%BF%E4%BC%98%E5%85%88" href="#t-%E7%A6%BB%E7%BA%BF%E4%BC%98%E5%85%88" data-tag="离线优先">离线优先<b>2</b></a><a class="tag-pill" id="t-%E7%A6%BB%E7%BA%BF%E5%9C%B0%E5%9B%BE" href="#t-%E7%A6%BB%E7%BA%BF%E5%9C%B0%E5%9B%BE" data-tag="离线地图">离线地图<b>2</b></a><a class="tag-pill" id="t-%E7%A6%BB%E7%BA%BF%E6%92%AD%E6%94%BE" href="#t-%E7%A6%BB%E7%BA%BF%E6%92%AD%E6%94%BE" data-tag="离线播放">离线播放<b>2</b></a><a class="tag-pill" id="t-%E7%A7%81%E5%AF%86%E7%9B%B8%E5%86%8C" href="#t-%E7%A7%81%E5%AF%86%E7%9B%B8%E5%86%8C" data-tag="私密相册">私密相册<b>2</b></a><a class="tag-pill" id="t-%E7%AC%94%E8%AE%B0" href="#t-%E7%AC%94%E8%AE%B0" data-tag="笔记">笔记<b>2</b></a><a class="tag-pill" id="t-%E7%B1%BB%E5%8E%9F%E7%94%9F%E9%80%82%E9%85%8D" href="#t-%E7%B1%BB%E5%8E%9F%E7%94%9F%E9%80%82%E9%85%8D" data-tag="类原生适配">类原生适配<b>2</b></a><a class="tag-pill" id="t-%E7%B3%BB%E7%BB%9F%E5%A2%9E%E5%BC%BA" href="#t-%E7%B3%BB%E7%BB%9F%E5%A2%9E%E5%BC%BA" data-tag="系统增强">系统增强<b>2</b></a><a class="tag-pill" id="t-%E7%BB%BF%E8%89%B2%E7%89%88" href="#t-%E7%BB%BF%E8%89%B2%E7%89%88" data-tag="绿色版">绿色版<b>2</b></a><a class="tag-pill" id="t-%E7%BC%96%E8%AF%91%E7%BC%93%E5%AD%98" href="#t-%E7%BC%96%E8%AF%91%E7%BC%93%E5%AD%98" data-tag="编译缓存">编译缓存<b>2</b></a><a class="tag-pill" id="t-%E8%84%9A%E6%9C%AC%E6%89%A9%E5%B1%95" href="#t-%E8%84%9A%E6%9C%AC%E6%89%A9%E5%B1%95" data-tag="脚本扩展">脚本扩展<b>2</b></a><a class="tag-pill" id="t-%E8%87%AA%E5%8A%A8%E6%9B%B4%E6%96%B0" href="#t-%E8%87%AA%E5%8A%A8%E6%9B%B4%E6%96%B0" data-tag="自动更新">自动更新<b>2</b></a><a class="tag-pill" id="t-%E8%87%AA%E5%B8%A6%E6%A8%A1%E5%9E%8B" href="#t-%E8%87%AA%E5%B8%A6%E6%A8%A1%E5%9E%8B" data-tag="自带模型">自带模型<b>2</b></a><a class="tag-pill" id="t-%E8%A7%A3%E5%8C%85%2F%E6%89%93%E5%8C%85" href="#t-%E8%A7%A3%E5%8C%85%2F%E6%89%93%E5%8C%85" data-tag="解包/打包">解包/打包<b>2</b></a><a class="tag-pill" id="t-%E8%AE%A1%E7%AE%97%E5%99%A8" href="#t-%E8%AE%A1%E7%AE%97%E5%99%A8" data-tag="计算器">计算器<b>2</b></a><a class="tag-pill" id="t-%E8%AE%A2%E9%98%85" href="#t-%E8%AE%A2%E9%98%85" data-tag="订阅">订阅<b>2</b></a><a class="tag-pill" id="t-%E8%AE%A2%E9%98%85%E7%AE%A1%E7%90%86" href="#t-%E8%AE%A2%E9%98%85%E7%AE%A1%E7%90%86" data-tag="订阅管理">订阅管理<b>2</b></a><a class="tag-pill" id="t-%E8%AE%B0%E8%B4%A6" href="#t-%E8%AE%B0%E8%B4%A6" data-tag="记账">记账<b>2</b></a><a class="tag-pill" id="t-%E8%AF%8D%E5%85%B8" href="#t-%E8%AF%8D%E5%85%B8" data-tag="词典">词典<b>2</b></a><a class="tag-pill" id="t-%E8%B0%83%E8%AF%95" href="#t-%E8%B0%83%E8%AF%95" data-tag="调试">调试<b>2</b></a><a class="tag-pill" id="t-%E8%B4%B4%E5%9B%BE" href="#t-%E8%B4%B4%E5%9B%BE" data-tag="贴图">贴图<b>2</b></a><a class="tag-pill" id="t-%E9%80%86%E5%90%91" href="#t-%E9%80%86%E5%90%91" data-tag="逆向">逆向<b>2</b></a><a class="tag-pill" id="t-%E9%80%9A%E8%A1%8C%E5%AF%86%E9%92%A5" href="#t-%E9%80%9A%E8%A1%8C%E5%AF%86%E9%92%A5" data-tag="通行密钥">通行密钥<b>2</b></a><a class="tag-pill" id="t-%E9%99%8D%E5%99%AA" href="#t-%E9%99%8D%E5%99%AA" data-tag="降噪">降噪<b>2</b></a><a class="tag-pill" id="t-%E9%9A%90%E7%A7%81%E5%8A%A0%E5%9B%BA" href="#t-%E9%9A%90%E7%A7%81%E5%8A%A0%E5%9B%BA" data-tag="隐私加固">隐私加固<b>2</b></a><a class="tag-pill" id="t-%E9%9A%90%E7%A7%81%E5%8F%8B%E5%A5%BD" href="#t-%E9%9A%90%E7%A7%81%E5%8F%8B%E5%A5%BD" data-tag="隐私友好">隐私友好<b>2</b></a><a class="tag-pill" id="t-%E9%9C%80%20Root" href="#t-%E9%9C%80%20Root" data-tag="需 Root">需 Root<b>2</b></a><a class="tag-pill" id="t-%E9%9D%99%E9%BB%98%E5%AE%89%E8%A3%85" href="#t-%E9%9D%99%E9%BB%98%E5%AE%89%E8%A3%85" data-tag="静默安装">静默安装<b>2</b></a><a class="tag-pill" id="t-%E9%9F%B3%E8%A7%86%E9%A2%91%E4%B8%8B%E8%BD%BD" href="#t-%E9%9F%B3%E8%A7%86%E9%A2%91%E4%B8%8B%E8%BD%BD" data-tag="音视频下载">音视频下载<b>2</b></a><a class="tag-pill" id="t-%E9%AB%98%E5%BA%A6%E5%8F%AF%E5%AE%9A%E5%88%B6" href="#t-%E9%AB%98%E5%BA%A6%E5%8F%AF%E5%AE%9A%E5%88%B6" data-tag="高度可定制">高度可定制<b>2</b></a><a class="tag-pill" id="t-%E9%AB%98%E9%80%9A%20EDL" href="#t-%E9%AB%98%E9%80%9A%20EDL" data-tag="高通 EDL">高通 EDL<b>2</b></a></div></section>
+  
+</div>
+    <div class="bw-view" id="view-map" hidden>
+  <section class="hero map-hero">
+    <div class="eyebrow">分类地图 · 三级导航</div>
+    <h1>分类地图</h1>
+    <p>领域 · 分类 · 分组，三级索引。</p>
+    <div class="specs" id="mapSpecs"><span>领域导航</span><span>分类索引</span></div>
+  </section>
+  <div id="mapBody"></div>
+  
+</div>
+    <div class="bw-view" id="view-plats" hidden>
+  <section class="hero plat-hero">
+    <div class="eyebrow">平台索引 · 移动端 / 电脑端 / Web 与服务端</div>
+    <h1>平台索引</h1>
+    <p>移动端 / 电脑端 / Web 与服务端。</p>
+  </section>
+  <section class="plat-group"><h2>Web 与服务端<small>浏览器里使用，或部署到服务器上长期运行</small></h2><div class="plat-cloud"><a class="plat-pill" id="p-web" href="#p-web" data-plat="Web" title="网页应用、前端库、静态站点与建站工具">Web<b>8</b></a><a class="plat-pill" id="p-server" href="#p-server" data-plat="服务端" title="自托管服务、服务器软件与运维面板">服务端<b>10</b></a></div></section><section class="plat-group"><h2>电脑端<small>在自己电脑上直接使用的桌面应用与命令行工具</small></h2><div class="plat-cloud"><a class="plat-pill" id="p-linux" href="#p-linux" data-plat="Linux" title="支持 Linux 的桌面应用、命令行工具与主线内核移植">Linux<b>222</b></a><a class="plat-pill" id="p-windows" href="#p-windows" data-plat="Windows" title="支持 Windows 的桌面应用与命令行工具">Windows<b>244</b></a><a class="plat-pill" id="p-macos" href="#p-macos" data-plat="macOS" title="支持 macOS 的桌面应用与命令行工具">macOS<b>227</b></a><a class="plat-pill" id="p-cross" href="#p-cross" data-plat="跨平台" title="同时覆盖手机与电脑多个端的项目，如 Flutter、uni-app、RustDesk">跨平台<b>1</b></a></div></section><section class="plat-group"><h2>通用<small>库、协议、教程与模型，不绑定具体系统</small></h2><div class="plat-cloud"><a class="plat-pill" id="p-common" href="#p-common" data-plat="通用" title="跨平台库、框架、学习教程与模型">通用<b>30</b></a></div></section><section class="plat-group"><h2>移动端<small>手机上安装或刷入的项目</small></h2><div class="plat-cloud"><a class="plat-pill" id="p-android" href="#p-android" data-plat="Android" title="手机与平板的 App、类原生 ROM、内核、Recovery、模块与手机端工具">Android<b>353</b></a><a class="plat-pill" id="p-ios" href="#p-ios" data-plat="iOS" title="在 iPhone / iPad 上运行 Android 或 Linux 的跨系统项目">iOS<b>15</b></a></div></section>
+  <div id="platDetail"><div class="plat-hint">选择上面的平台，查看该平台下的全部项目。</div></div>
+  
+</div>
+    <div class="bw-view" id="view-projects" hidden></div>
+    <div class="bw-view" id="view-updates" hidden></div>
+    <footer>
+      <div>fuchen365 · 开发资源库 <span class="foot-contact">交流群 <a class="foot-qq" href="mqqwpa://im/chat?chat_type=group&uin=1138777066&version=1" title="点击加入 QQ 群">1138777066</a> <a class="foot-mail" href="mailto:fuchen365@qq.com" title="发送邮件">邮箱 fuchen365@qq.com</a></span></div>
+      <a class="gh-link" href="https://github.com/fuchen365" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2.01-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.43.88.09-.66.4-1.26.87-1.57-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.76.12 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
+        GitHub @fuchen365
+      </a>
+    </footer>
+  </main>
+</div>
+<script src="data.js?v=fa72317b"></script>
+<script src="assets/tag-data.js?v=4f3f7381"></script>
+<script>var BROWSE_CFG={"useOrder": ["phone", "pc", "web", "read", "setup", "flash", "code"], "useMeta": {"phone": ["手机应用", "安装 Android 应用或从应用商店 / F-Droid 获取"], "pc": ["电脑软件", "下载桌面安装包、便携版或命令行工具"], "web": ["网页工具", "通过浏览器访问或安装浏览器扩展"], "read": ["文档资料", "文档、清单与教程"], "setup": ["需部署配置", "需要 Docker、服务器、运行环境或 API Key"], "flash": ["需刷机 Root", "需要解锁、Root、刷 Recovery 或刷入模块 / ROM"], "code": ["源码编译", "源码、内核或库，需要自行编译或写代码调用"]}, "catOrder": ["ai", "apps", "desktop", "closed", "dev", "build", "modules", "mods", "tools", "crossos", "aosp",  "kernel", "roms"], "catTitle": {"ai": "AI 与大模型", "apps": "手机应用", "desktop": "电脑软件", "closed": "闭源免费", "dev": "开发工具与基础设施", "build": "App 开发 · 建站 · 服务器", "modules": "Root 与系统模块", "mods": "HyperOS / MIUI 魔改模块", "tools": "刷机与系统工具", "crossos": "跨系统运行", "aosp": "AOSP 与类原生", "kernel": "设备内核与设备树", "roms": "设备 ROM 与固件"}, "subOrder": {"ai": ["本地推理与运行时", "AI 编码 Agent", "Agent 编排与自动化", "自主 Agent 与浏览器执行", "模型框架与微调", "文档解析与 RAG", "AI 工作台与客户端", "语音与生成"], "apps": ["终端与 Linux", "应用管理与分析", "桌面与启动器", "应用安装与更新", "输入法", "浏览器", "通讯与短信", "日历", "时钟", "录音与语音", "图库与相册", "照片整理与智能相册", "阅读与资讯", "音乐播放", "播客与音频", "视频播放", "天气", "计算器", "记账", "健康与睡眠", "地图与出行", "知识管理与笔记", "备份与同步", "文件管理", "文件传输", "下载与传输", "加密与隐写", "安全与密码", "网络与代理", "链接清理", "AI 助手与客户端", "游戏与游戏空间", "实用工具"], "desktop": ["影音播放与剪辑", "图形与设计", "办公与阅读", "笔记与知识", "系统与效率", "截图与录屏", "文件与磁盘", "下载与传输", "网络与安全", "装机与维护", "远程与串流", "开发与数据库"], "closed": ["AI 编码与开发", "桌面 AI 工作台", "开发与 API 工具", "AI 助手与客户端", "桌面效率与工具", "小众精品", "Android 系统与工具", "Android 应用与浏览"], "dev": ["命令行与终端效率", "构建、版本与发布", "开发工具链", "前端框架与库", "Python 生态", "编程语言与运行时", "库、框架与运行时", "网页应用与可视化", "逆向分析与调试", "容器与构建", "安全与密钥", "数据与分析", "监控与可观测", "GitHub 工具", "学习资料与开发者服务"], "build": ["Android 开发与基础组件", "跨平台 App 开发", "静态站点与博客", "文档站框架", "建站程序与 CMS", "后端框架与微服务", "HTML / CSS 增强", "内容创作与知识库"], "modules": ["Magisk", "KernelSU 及分支", "APatch", "Xposed 框架", "Zygisk 实现", "内核级隐藏（SuSFS）", "VFS 路径重定向", "性能与频率调节", "安装器模块", "桌面与系统界面", "多任务与侧边栏", "系统动画美化", "来电与通知", "小米推送", "小米云服务", "小米 AI 适配", "钱包与登录适配"], "mods": ["HyperOS 系统增强", "Kakashi · HyperOS 魔改", "Kakashi · MIUI 旧版 Mod"], "tools": ["MTK 刷写、解锁与救砖", "刷机匣（GeekFlashTool）", "内核构建与 root 工具", "镜像解包、打包与签名", "Recovery 与刷机", "刷机与调试"], "crossos": ["Android 运行 Linux", "电脑运行 Android", "Android 运行 Windows", "Android 运行 iOS", "iOS 运行 Android", "Android 运行 HarmonyOS"], "aosp": ["AOSP 源码与参考实现", "类原生 ROM 源码清单", "系统应用源码", "类原生生态组件"], "kernel": ["pissarro（天玑920）内核", "天玑920 同级机型", "ruby（天玑1080 / 7050）", "6.x GKI 与设备树", "MT6877 官方内核源", "MT6877 设备树与恢复", "MT6877 固件与转储", "主线 Linux 与底层固件", "其他平台内核源码"], "roms": ["pissarro 类原生 ROM", "pissarro 自定义内核", "Recovery 与刷机"]}};(function(){
+  var S=window.SITE_DATA||{}, C=BROWSE_CFG;
+  function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function cut(t,n){t=String(t||'').trim();return t.length<=n?t:t.slice(0,n).replace(/[，。；、 ]+$/,'')+'…'}
+  var seen=new Set(), all=[];
+  C.catOrder.forEach(function(k){(S[k]||[]).forEach(function(a){if(!seen.has(a.full)){seen.add(a.full);all.push(a)}})});
+  function byDev(a,b){return (b.stars||0)-(a.stars||0)||String(a.name).localeCompare(String(b.name))}
+  // 按用法
+  var byUse={}; all.forEach(function(a){(byUse[a.use]=byUse[a.use]||[]).push(a)});
+  document.getElementById('view-use').innerHTML=C.useOrder.map(function(u){
+    var rows=(byUse[u]||[]).slice().sort(byDev);
+    return '<section class="use-sec" id="use-'+u+'"><div class="use-head"><h2>'+esc(C.useMeta[u][0])+'</h2></div>'+
+      '<p class="use-desc">'+esc(C.useMeta[u][1])+'</p><div class="use-list">'+rows.map(function(a){
+        return '<a class="use-item" href="'+esc(a.url)+'" target="_blank" rel="noopener"><span style="min-width:0"><span class="nm">'+esc(a.name)+'</span>'+
+          '<span class="nd">'+esc(a.need||C.catTitle[a.__pk]||'')+'</span></span><span class="tag">'+esc(C.useMeta[a.use][0])+'</span></a>';
+      }).join('')+'</div></section>';
+  }).join('');
+  // 完整清单
+  document.getElementById('view-projects').innerHTML=C.catOrder.map(function(k){
+    var arr=S[k]||[]; if(!arr.length)return '';
+    var g={}; arr.forEach(function(a){(g[a.sub||'其他']=g[a.sub||'其他']||[]).push(a)});
+    var order=C.subOrder[k]||[];
+    var subs=Object.keys(g).sort(function(a,b){var ia=order.indexOf(a),ib=order.indexOf(b);return (ia<0?999:ia)-(ib<0?999:ib)||a.localeCompare(b)});
+    var body=subs.map(function(sub){
+      var rows=g[sub].slice().sort(byDev);
+      return '<h3>'+esc(sub)+'</h3><ul class="bw-list">'+rows.map(function(a){
+        return '<li><a href="'+esc(a.url)+'" target="_blank" rel="noopener">'+esc(a.name)+'</a><span class="bd">'+esc(cut(a.brief||a.intro||a.desc,56))+'</span></li>';
+      }).join('')+'</ul>';
+    }).join('');
+    return '<section class="bw-sec" id="cat-'+k+'"><h2><a href="cat/?c='+k+'">'+esc(C.catTitle[k])+'</a></h2>'+body+'</section>';
+  }).join('');
+  // 最近更新
+  var sorted=all.slice().sort(function(a,b){return (b.update||'').localeCompare(a.update||'')||byDev(a,b)});
+  var months={}; sorted.forEach(function(a){var m=(a.update||'').slice(0,7)||'未知';(months[m]=months[m]||[]).push(a)});
+  document.getElementById('view-updates').innerHTML=Object.keys(months).map(function(m){
+    var rows=months[m];
+    return '<section class="bw-sec"><h2>'+esc(m)+' </h2><ul class="bw-list bw-upd">'+rows.map(function(a){
+      return '<li><span class="bw-date">'+esc(a.update||'')+'</span><a href="'+esc(a.url)+'" target="_blank" rel="noopener">'+esc(a.name)+'</a>'+
+        '<span class="bd">'+esc(cut(a.brief||a.intro||a.desc,40))+'</span><a class="bw-cat" href="cat/?c='+esc(a.__pk)+'">'+esc(C.catTitle[a.__pk]||'')+'</a></li>';
+    }).join('')+'</ul></section>';
+  }).join('');
+})();</script>
+<script>
+(function(){
+  var notes={"use": "按用途分成 7 类，每项都标明用前要做什么。", "tags": "按能力、类型、平台与技术标签交叉查找。", "map": "领域 → 分类 → 分组，三级索引。", "plats": "移动端 / 电脑端 / Web 与服务端。", "projects": "全部收录项目，按分类与分组列出。", "updates": "按上游更新日期倒序。"};
+  var tabs=['use','tags','map','plats','projects','updates'];
+  function current(){
+    var p=new URLSearchParams(location.search);
+    var t=p.get('tab')||'';
+    var h=location.hash||'';
+    if(!t&&/^#(t-|q-)/.test(h))t='tags';
+    if(!t&&/^#use-/.test(h))t='use';
+    if(tabs.indexOf(t)<0)t='use';
+    return t;
+  }
+  function show(t){
+    tabs.forEach(function(x){
+      var el=document.getElementById('view-'+x); if(el)el.hidden=(x!==t);
+      var a=document.querySelector('.bw-tab[data-tab="'+x+'"]'); if(a)a.classList.toggle('on',x===t);
+    });
+    var n=document.getElementById('bwNote'); if(n)n.textContent=notes[t]||'';
+  }
+  show(current());
+  document.querySelectorAll('.bw-tab').forEach(function(a){
+    a.addEventListener('click',function(e){
+      if(e.metaKey||e.ctrlKey||e.shiftKey)return;
+      e.preventDefault();
+      var t=a.getAttribute('data-tab');
+      show(t);
+      history.replaceState(null,'',location.pathname+'?tab='+t);
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+  });
+  // 侧栏与抽屉
+  var body=document.body;
+  if(localStorage.getItem('fc_sb_collapsed')==='1')body.classList.add('collapsed');
+  var sc=document.getElementById('sbCollapse'); if(sc)sc.addEventListener('click',function(){body.classList.toggle('collapsed');localStorage.setItem('fc_sb_collapsed',body.classList.contains('collapsed')?'1':'0');});
+  var hm=document.getElementById('ham'), scr=document.getElementById('scrim');
+  if(hm)hm.addEventListener('click',function(){body.classList.toggle('sb-open');});
+  if(scr)scr.addEventListener('click',function(){body.classList.remove('sb-open');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')body.classList.remove('sb-open');});
+  var si=document.getElementById('search');
+  if(si){si.addEventListener('focus',function(){var b=document.getElementById('btnSearch');if(b){si.blur();b.click();}});}
+})();
+</script>
+<script>
+(function(){
+
+const CAT_NAME={"ai": "AI 与大模型", "dev": "开发者工具", "build": "开发建站", "closed": "闭源免费", "apps": "手机应用", "desktop": "电脑软件", "tools": "刷机工具", "crossos": "跨系统运行", "aosp": "类原生", "mods": "HyperOS 魔改", "modules": "系统模块", "kernel": "设备内核与设备树", "roms": "设备 ROM 与固件"};
+const TOPIC_URL={"localai": "topics/localai.html", "web": "topics/toolchain.html", "server": "topics/toolchain.html", "reverse": "topics/toolchain.html", "rust": "topics/toolchain.html", "fdroid": "topics/software.html", "picks": "topics/software.html", "crossos": "topics/system.html", "aosp": "topics/system.html", "mods": "topics/system.html", "device": "topics/pissarro.html", "mt6877": "topics/pissarro.html"};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const shortName=a=>a.name.replace(/[-_]Releases?$/i,'');
+const LIC_O='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.4 5l-2.8 14"/></svg>';
+const LIC_SKIP=new Set(['开源','开源应用','闭源免费','闭源软件']);
+const LIC_C='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V7.6a4 4 0 018 0v2.9"/></svg>';
+const REL_DL_IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>';
+const REL_SITE_IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg>';
+const LANG_COLOR={Kotlin:'#b088ff',Java:'#d68a3c',C:'#9aa5b1','C++':'#f34b7d',TypeScript:'#4f9cf0',
+  JavaScript:'#f1e05a',Rust:'#f2a37f',Dart:'#22c7bf',Shell:'#89e051',Python:'#4a9de0',Makefile:'#5f8f3a',
+  'C#':'#4f8f3f',HTML:'#e34c26',CSS:'#8b6bd9',Go:'#22b8dd',XML:'#5b9bd5',PHP:'#7b8bd6',Ruby:'#d0555c',
+  Swift:'#f05138',Lua:'#4f7fe0',Svelte:'#ff5a2b',SCSS:'#d16ba5',Vue:'#41b883',Zig:'#ec915c',
+  Clojure:'#db5855',QML:'#44a51c',Batchfile:'#a6c93a','Vim Script':'#199f4b',Meson:'#5aa84f',
+  'Jupyter Notebook':'#DA5B0B',Dockerfile:'#566b74',Nix:'#8b8bff',Other:'#80868b',None:'#80868b'};
+const BRIEF_SOFT=[['军规级文本加密','离线文本加密'],['功能最全的','功能齐全的'],['最贴近通用 AI 工作台定位的','通用的'],
+  ['现代、功能完整的',''],['现代强化分支','分支'],['现代重写版','重写版'],['热门的',''],['著名的',''],
+  ['超轻量','轻量'],['极简','轻量'],['小而美','轻巧'],['一站式','统一'],['真正的',''],['非常好用',''],['最','较']];
+function topSplit(t,seps){
+  const out=[];let buf='',dep=0;
+  for(const ch of t){
+    if('（(['.includes(ch))dep++;
+    else if('）)]'.includes(ch))dep=Math.max(0,dep-1);
+    if(dep===0&&seps.includes(ch)){if(buf.trim())out.push(buf.trim());buf='';}
+    else buf+=ch;
+  }
+  if(buf.trim())out.push(buf.trim());
+  return out;
+}
+function shortIntro(a){
+  if(a.brief)return a.brief;
+  let t=String(a.intro||a.desc||'').trim();
+  const nm=shortName(a);
+  if(nm&&t.toLowerCase().startsWith(nm.toLowerCase())){
+    const rest=t.slice(nm.length).replace(/^\s*(?:[（(][^）)]*[）)])?\s*[：:]\s*/,'');
+    if(rest!==t.slice(nm.length))t=rest;
+  }
+  if((t.indexOf('：')<28||t.indexOf(':')<28)&&!/^(把|基于|面向|用|无需|通过)/.test(t))
+    t=t.replace(/^[^\s：:][^：:]{0,30}[：:]\s*/,'');
+  for(const [x,y] of BRIEF_SOFT)t=t.split(x).join(y);
+  const head=topSplit(t,'。；;')[0]||t;
+  const c1=topSplit(head,'：:');
+  let s;
+  if(c1.length>1&&c1[0].length>=10&&c1[0].length<=52)s=c1[0];
+  else{
+    const segs=topSplit(head,'，,');
+    s=segs[0]||head;
+    if(s.length<14&&segs[1])s+='，'+segs[1];
+    if(s.length>52){
+      let acc='';
+      for(const seg of segs){const c=acc?acc+'，'+seg:seg;if(c.length<=52)acc=c;else break;}
+      if(acc.length>=16)s=acc;
+      if(s.length>52){
+        const sub=topSplit(s,'、');acc='';
+        for(const seg of sub){const c=acc?acc+'、'+seg:seg;if(c.length<=52)acc=c;else break;}
+        s=acc.length>=14?acc:s.slice(0,52);
+      }
+    }
+  }
+  if((s.match(/（/g)||[]).length>(s.match(/）/g)||[]).length&&s.includes('（'))s=s.slice(0,s.lastIndexOf('（'));
+  if((s.match(/\(/g)||[]).length>(s.match(/\)/g)||[]).length&&s.includes('('))s=s.slice(0,s.lastIndexOf('('));
+  s=s.replace(/[，、,；;：:（( \/]+$/,'').replace(/(?:与|和|及|或|查看|支持|包含|提供|包括)$/,'').replace(/[，、,；;：:（( \/]+$/,'');
+  return s?s+'。':'—';
+}
+const ALL=[];
+Object.entries(SITE_DATA).forEach(([k,arr])=>arr.forEach(a=>{
+  if(!ALL.some(x=>x.full===a.full)){a.__pk=k;ALL.push(a);}
+}));
+const BY_FULL=Object.fromEntries(ALL.map(a=>[a.full,a]));
+function badge(q,cls,title,inner){
+  return '<a class="'+cls+'" href="#q-'+encodeURIComponent(q)+'" title="'+esc(title)+'">'+inner+'</a>';
+}
+function tagLink(t,ctrl){
+  return '<a class="feat'+(ctrl?' ctrl':(/源码|设备树/.test(t)?' srcb':''))+'" href="#'+encodeURIComponent('t-'+t)+'" title="筛选「'+esc(t)+'」标签的全部项目">'+esc(t)+'</a>';
+}
+function renderList(title,rows,cross){
+  const box=document.getElementById('tagDetail');
+  const list=rows.map(a=>{
+    const lc=LANG_COLOR[a.lang]||'#80868b';
+    const pk=a.__pk||'';
+    const extra=(a.also||[]).filter(t=>t!==pk&&(CAT_NAME[t]||TOPIC_URL[t])).map(t=>
+      TOPIC_URL[t]?'<a class="x-tag" href="'+TOPIC_URL[t]+'">'+esc(t==='mt6877'?'MT6877 家族':t)+'</a>'
+        :'<a class="x-tag" href="cat/?c='+t+'">'+esc(CAT_NAME[t])+'</a>').join('');
+    const ctSet=new Set(a.tags||[]);
+    const allFeats=[...(a.tags||[]),...(a.feats||[])].filter((v,i,arr)=>v&&arr.indexOf(v)===i&&!LIC_SKIP.has(v));
+    const tags=allFeats.slice(0,4).map(t=>tagLink(t,ctSet.has(t))).join('')+
+      (allFeats.length>4?'<button type="button" class="feat-more" data-open="1" data-all="'+esc(allFeats.join('|'))+'" data-ctrl="'+esc([...ctSet].join('|'))+'" title="点击展开全部标签">+'+(allFeats.length-4)+'</button>':'');
+    const isSite=a.host==='site';
+    const fresh=!!(a.update&&!a.archived&&(Date.now()-new Date(a.update+'T00:00:00').getTime())<=30*864e5);
+    const relLabel=a.no_release?(isSite?'官网':''):(a.host==='gitlab'?'下载':'发布页');
+    const isClosed=pk==='closed'||(a.tags||[]).includes('闭源免费');
+    const lic=isClosed?badge('closed','lic lic-c','筛选闭源免费项目',LIC_C+'闭源免费')
+                      :badge('open','lic lic-o','筛选开源项目',LIC_O+'开源');
+    const regionTag=a.region==='国内'?badge('cn','region-tag','筛选中国开发者项目','中国开发者'):'';
+    const hostTag=a.host==='gitlab'?badge('gitlab','host-tag','筛选 GitLab 托管项目','GitLab')
+      :(a.host==='gitee'?badge('gitee','host-tag','筛选 Gitee 托管项目','Gitee'):'');
+    const pick=a.featured?badge('featured','c-pick','筛选精选项目','精选'):'';
+    const arch=a.archived?badge('archived','archived-tag','筛选已归档项目','已归档'):'';
+    return '<article class="card"><div class="c-head">'+lic+'<h4><a href="'+esc(a.url)+'" target="_blank" rel="noopener">'+esc(shortName(a))+'</a></h4>'+
+      pick+arch+regionTag+hostTag+extra+'<span class="c-date'+(fresh?' fresh':'')+'"'+(fresh?' title="近 30 天有更新"':'')+'>'+(a.update||'—')+'</span></div>'+
+      '<p class="intro">'+esc(shortIntro(a))+'</p><div class="c-foot"><div class="feats">'+tags+'</div>'+
+      '<div class="c-meta">'+(a.lang&&a.lang!=='—'?'<span class="lang"><i style="background:'+lc+'"></i>'+esc(a.lang)+'</span>':'')+
+      (a.host==='site'||isClosed?'':(a.host==='gitlab'?'<span class="cnt">GitLab</span>':'<span class="cnt">★ '+(a.stars||0)+'</span>'))+
+      (relLabel?'<a class="c-rel" href="'+esc(a.rel_url||a.url)+'" target="_blank" rel="noopener" title="'+(isSite?'打开官网':'打开发布页，获取最新版本 / 安装包')+'">'+(isSite?REL_SITE_IC:REL_DL_IC)+esc(relLabel)+'</a>':'')+
+      (a.fdroid?'<a class="fdroid" href="'+esc(a.fdroid)+'" target="_blank" rel="noopener">F-Droid</a>':'')+
+      '</div></div></article>';
+  }).join('');
+  box.innerHTML='<section class="tag-detail" id="tag-current"><h2>'+esc(title)+' <small style="font-size:13px;color:var(--text-3);font-weight:500">· '+rows.length+' 个项目</small></h2>'+
+    cross+'<div class="cards">'+list+'</div></section>';
+}
+const DEVICE_RE=/mt6877|pissarro|ruby|note\s*11|天玑\s*9[02]0|天玑\s*1080|天玑\s*7050|hydrogen/i;
+const GENERIC_PLATS=['跨平台','Web','Linux','Windows','macOS','服务端','通用'];
+const CLOSED_SET=new Set(((window.SITE_DATA||{}).closed||[]).map(a=>a.full));
+function devRank(a){
+  const blob=[a.full||'',a.name||'',a.intro||a.desc||''].join(' ');
+  const devBound=DEVICE_RE.test(blob)?1:0;
+  const generic=(a.platforms||[]).some(p=>GENERIC_PLATS.includes(p))?0:1;
+  const stale=(a.update&&a.update<'2024-01-01')?1:0;
+  return [Number(!!a.archived),Number(CLOSED_SET.has(a.full)),devBound,generic,Number(!!a.no_release),stale,-Math.min(Math.max(a.stars||0,0),200000)];
+}
+const byDev=(a,b)=>{const x=devRank(a),y=devRank(b);for(let i=0;i<x.length;i++){if(x[i]!==y[i])return x[i]-y[i];}return String(a.name||'').localeCompare(String(b.name||''))};
+function renderTag(tag){
+  const info=TAG_MAP[tag];
+  document.querySelectorAll('.tag-pill').forEach(p=>p.classList.toggle('on',p.dataset.tag===tag));
+  if(!info){document.getElementById('tagDetail').innerHTML='';return;}
+  let cross='';
+  if(info.c.length||info.t.length){
+    cross='<div class="tag-cross">';
+    if(info.c.length)cross+='<div><h3>相关分类</h3><div class="cx">'+info.c.map(([k,,n])=>'<a href="cat/?c='+k+'">'+esc(CAT_NAME[k]||k)+'<b>'+n+'</b></a>').join('')+'</div></div>';
+    if(info.t.length)cross+='<div><h3>相关专题</h3><div class="cx">'+info.t.map(([k,kk,n])=>'<a href="'+TOPIC_URL[k]+'">'+esc(kk)+'<b>'+n+'</b></a>').join('')+'</div></div>';
+    cross+='</div>';
+  }
+  const rows=ALL.filter(a=>(a.tags||[]).includes(tag)||(a.feats||[]).includes(tag))
+    .sort(byDev);
+  renderList(tag,rows,cross);
+}
+const QUERIES={
+  'open':a=>a.__pk!=='closed'&&!(a.tags||[]).includes('闭源免费'),
+  'closed':a=>a.__pk==='closed'||(a.tags||[]).includes('闭源免费'),
+  'cn':a=>a.region==='国内',
+  'archived':a=>!!a.archived,
+  'gitlab':a=>a.host==='gitlab',
+  'gitee':a=>a.host==='gitee',
+  'featured':a=>!!a.featured
+};
+const QUERY_NAME={open:'开源项目',closed:'闭源免费',cn:'中国开发者',archived:'已归档',gitlab:'GitLab 托管',gitee:'Gitee 托管',featured:'设备精选'};
+function renderQuery(q){
+  const fn=QUERIES[q];
+  document.querySelectorAll('.tag-pill').forEach(p=>p.classList.remove('on'));
+  const rows=fn?ALL.filter(fn).sort(byDev):[];
+  renderList(QUERY_NAME[q]||q,rows,'<div class="tag-cross"><div><h3>筛选维度</h3><div class="cx"><a href="index.html">全部项目</a><a href="browse.html?tab=tags">返回标签索引</a></div></div></div>');
+}
+function applyHash(){
+  const h=decodeURIComponent(location.hash.replace(/^#/,'')||'');
+  let hit=false;
+  if(h.startsWith('t-')){renderTag(h.slice(2));hit=true;}
+  else if(h.startsWith('q-')){renderQuery(h.slice(2));hit=true;}
+  else{renderTag('');document.querySelectorAll('.tag-pill').forEach(p=>p.classList.remove('on'));}
+  if(hit)setTimeout(()=>{
+    const el=document.getElementById('tagDetail');
+    if(el)window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-108,behavior:'smooth'});
+  },60);
+}
+document.addEventListener('click',e=>{
+  const btn=e.target.closest('.feat-more');
+  if(!btn)return;
+  e.preventDefault();
+  const box=btn.parentElement;
+  const all=(btn.dataset.all||'').split('|').filter(Boolean);
+  const ctSet=new Set((btn.dataset.ctrl||'').split('|').filter(Boolean));
+  const attrs='data-all="'+btn.dataset.all+'" data-ctrl="'+btn.dataset.ctrl+'"';
+  if(btn.dataset.open==='1'){
+    box.innerHTML=all.map(t=>tagLink(t,ctSet.has(t))).join('')+'<button type="button" class="feat-more" data-open="0" '+attrs+'>收起</button>';
+  }else{
+    box.innerHTML=all.slice(0,4).map(t=>tagLink(t,ctSet.has(t))).join('')+'<button type="button" class="feat-more" data-open="1" '+attrs+'>+'+(all.length-4)+'</button>';
+  }
+});
+window.addEventListener('hashchange',applyHash);
+document.addEventListener('DOMContentLoaded',()=>{
+  applyHash();
+  const f=document.getElementById('tagFilter');
+  f.addEventListener('input',()=>{
+    const q=f.value.trim().toLowerCase();
+    document.querySelectorAll('.tag-group').forEach(g=>{
+      let n=0;g.querySelectorAll('.tag-pill').forEach(p=>{
+        const ok=!q||p.dataset.tag.toLowerCase().includes(q);
+        p.style.display=ok?'':'none';if(ok)n++;
+      });
+      g.style.display=n?'':'none';
+    });
+  });
+  const bt=document.getElementById('backtop');
+  if(bt)bt.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+});
+
+})();
+</script>
+<script>
+(function(){
+
+const SECTIONS=[{"id": "ai", "key": "ai", "ic": "🤖", "title": "AI 与大模型", "desc": "本地推理、模型微调、Agent 框架、文档解析与 AI 客户端。"}, {"id": "apps", "key": "apps", "ic": "📱", "title": "手机应用", "desc": "Android 应用：输入法、通讯、浏览器、影音、阅读、文件、安全与系统工具。"}, {"id": "desktop", "key": "desktop", "ic": "💻", "title": "电脑软件", "desc": "Windows / macOS / Linux 桌面软件：影音、图形、办公、系统工具、下载、安全与装机维护。"}, {"id": "closed", "key": "closed", "ic": "🔒", "title": "闭源免费", "desc": "闭源但可免费使用的软件，与开源项目分开列示。"}, {"id": "dev", "key": "dev", "ic": "🛠️", "title": "开发工具与基础设施", "desc": "命令行与终端效率、构建与版本发布、前端与语言生态、逆向分析、容器与监控。"}, {"id": "build", "key": "build", "ic": "🧱", "title": "App 开发 · 建站 · 服务器", "desc": "App 与跨端开发、静态站点与文档框架、建站程序、后端框架与内容工具。"}, {"id": "modules", "key": "modules", "ic": "🧩", "title": "Root 与系统模块", "desc": "Magisk / KernelSU / APatch 等 root 方案、Zygisk / LSPosed 框架与功能模块。"}, {"id": "mods", "key": "mods", "ic": "🪄", "title": "HyperOS / MIUI 魔改模块", "desc": "HyperCeiler 等系统增强与 Kakashi 魔改模块合集。"}, {"id": "tools", "key": "tools", "ic": "🧰", "title": "刷机与系统工具", "desc": "MTK 刷写、解锁与救砖，镜像解包与重签名，内核编译与刷机匣。"}, {"id": "crossos", "key": "crossos", "ic": "🔄", "title": "跨系统运行", "desc": "Android 运行 Windows / Linux / iOS / HarmonyOS，iOS 运行 Android，电脑运行 Android。"}, {"id": "aosp", "key": "aosp", "ic": "🧩", "title": "AOSP 与类原生", "desc": "AOSP 生态：GApps 安装包与类原生配套组件。"}, {"id": "kernel", "key": "kernel", "ic": "🧪", "title": "设备内核与设备树", "desc": "同平台机型的 4.14 / 4.19 内核源码、6.x GKI、设备树、固件转储与主线 Linux 移植。"}, {"id": "roms", "key": "roms", "ic": "📦", "title": "设备 ROM 与固件", "desc": "pissarro 类原生 ROM、自定义内核与第三方 Recovery 发布。"}];
+const SUB_ORDER={"ai":["本地推理与运行时","AI 编码 Agent","Agent 编排与自动化","自主 Agent 与浏览器执行","模型框架与微调","文档解析与 RAG","AI 工作台与客户端","语音与生成"],"dev":["命令行与终端效率","构建、版本与发布","开发工具链","前端框架与库","Python 生态","编程语言与运行时","库、框架与运行时","网页应用与可视化","逆向分析与调试","容器与构建","安全与密钥","数据与分析","监控与可观测","GitHub 工具","学习资料与开发者服务"],"build":["Android 开发与基础组件","跨平台 App 开发","静态站点与博客","文档站框架","建站程序与 CMS","后端框架与微服务","HTML / CSS 增强","内容创作与知识库"],"closed":["AI 编码与开发","桌面 AI 工作台","开发与 API 工具","AI 助手与客户端","桌面效率与工具","小众精品","Android 系统与工具","Android 应用与浏览"],"desktop":["影音播放与剪辑","图形与设计","办公与阅读","笔记与知识","系统与效率","截图与录屏","文件与磁盘","下载与传输","网络与安全","装机与维护","远程与串流","开发与数据库"],"apps":["终端与 Linux","应用管理与分析","桌面与启动器","应用安装与更新","输入法","浏览器","通讯与短信","日历","时钟","录音与语音","图库与相册","照片整理与智能相册","阅读与资讯","音乐播放","播客与音频","视频播放","天气","计算器","记账","健康与睡眠","地图与出行","知识管理与笔记","备份与同步","文件管理","文件传输","下载与传输","加密与隐写","安全与密码","网络与代理","链接清理","AI 助手与客户端","游戏与游戏空间","实用工具"],"tools":["MTK 刷写、解锁与救砖","刷机匣（GeekFlashTool）","内核构建与 root 工具","镜像解包、打包与签名","Recovery 与刷机","刷机与调试"],"crossos":["Android 运行 Linux","电脑运行 Android","Android 运行 Windows","Android 运行 iOS","iOS 运行 Android","Android 运行 HarmonyOS"],"aosp":["AOSP 源码与参考实现","类原生 ROM 源码清单","系统应用源码","类原生生态组件"],"mods":["HyperOS 系统增强","Kakashi · HyperOS 魔改","Kakashi · MIUI 旧版 Mod"],"modules":["Magisk","KernelSU 及分支","APatch","Xposed 框架","Zygisk 实现","内核级隐藏（SuSFS）","VFS 路径重定向","性能与频率调节","安装器模块","桌面与系统界面","多任务与侧边栏","系统动画美化","来电与通知","小米推送","小米云服务","小米 AI 适配","钱包与登录适配"],"kernel":["pissarro（天玑920）内核","天玑920 同级机型","ruby（天玑1080 / 7050）","6.x GKI 与设备树","MT6877 官方内核源","MT6877 设备树与恢复","MT6877 固件与转储","主线 Linux 与底层固件","其他平台内核源码"],"roms":["pissarro 类原生 ROM","pissarro 自定义内核","Recovery 与刷机"]};
+const DOMAINS=[{"id": "ai", "ic": "🤖", "name": "AI 与大模型", "desc": "本地推理、模型微调、Agent、RAG 与 AI 客户端", "cats": ["ai"]}, {"id": "app", "ic": "🧩", "name": "应用与生态", "desc": "手机应用、电脑软件与闭源免费工具", "cats": ["apps", "desktop", "closed"]}, {"id": "dev", "ic": "🛠️", "name": "开发与建站", "desc": "命令行与开发工具、App 开发与建站框架", "cats": ["dev", "build"]}];
+const DATA_KEYS=['ai','dev','build','apps','desktop','closed','tools','crossos','aosp',,'mods','modules','kernel','roms'];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const subOf=(a,key)=>a.sub;
+const subRank=(key,sub)=>{const o=SUB_ORDER[key];const i=o?o.indexOf(sub):-1;return i<0?999:i};
+function itemsFor(key){
+  const out=[],seen=new Set();
+  DATA_KEYS.forEach(k=>(SITE_DATA[k]||[]).forEach(a=>{
+    if(k===key||(a.also||[]).includes(key)){if(!seen.has(a.full)){seen.add(a.full);out.push(a)}}
+  }));
+  return out;
+}
+(function(){
+  const all=new Set(); DATA_KEYS.forEach(k=>(SITE_DATA[k]||[]).forEach(a=>all.add(a.full)));
+  const specs=document.getElementById('mapSpecs');
+  if(specs) specs.innerHTML='<span>'+DOMAINS.length+' 个领域</span><span>'+SECTIONS.length+' 个分类</span><span>'+all.size+' 个项目</span><span>3 级导航</span>';
+  const body=document.getElementById('mapBody');
+  body.innerHTML=DOMAINS.map(dom=>{
+    const secs=dom.cats.map(k=>SECTIONS.find(x=>x.key===k)).filter(Boolean);
+    if(!secs.length) return '';
+    let tot=0; secs.forEach(sec=>tot+=itemsFor(sec.key).length);
+    const cats=secs.map(sec=>{
+      const items=itemsFor(sec.key);
+      const subs=[];
+      items.forEach(a=>{const sb=subOf(a,sec.key);if(!subs.includes(sb))subs.push(sb)});
+      subs.sort((a,b)=>subRank(sec.key,a)-subRank(sec.key,b));
+      const chips=subs.map((sub,i)=>{
+        const n=items.filter(a=>subOf(a,sec.key)===sub).length;
+        const anchor=`sub-${sec.key}-${i}`;
+        return `<a href="cat/?c=${sec.key}#${anchor}" title="跳到「${esc(sub)}」分组">${esc(sub)}<b>${n}</b></a>`;
+      }).join('');
+      return `<div class="mcat"><div class="mcat-h"><a href="cat/?c=${sec.key}">${esc(sec.ic||'')} ${esc(sec.title)}</a></div><p class="mcat-d">${esc(sec.desc)}</p><div class="msub">${chips}</div></div>`;
+    }).join('');
+    return `<section class="map-domain" id="d-${dom.id}"><div class="md-head"><span class="mi">${dom.ic}</span><h2>${esc(dom.name)}</h2><em>${tot} 项 · ${secs.length} 个分类</em></div><p class="md-desc">${esc(dom.desc)}</p><div class="md-cats">${cats}</div></section>`;
+  }).join('');
+})();
+(function(){
+  function jump(){
+    const h=location.hash.replace(/^#/,'');
+    const el=h&&document.getElementById(h);
+    if(el)setTimeout(()=>el.scrollIntoView({block:'start'}),60);
+  }
+  window.addEventListener('hashchange',jump);
+  jump();
+})();
+
+})();
+</script>
+<script>
+(function(){
+
+const CAT_NAME={"ai": "AI 与大模型", "dev": "开发者工具", "build": "开发建站", "closed": "闭源免费", "apps": "手机应用", "desktop": "电脑软件", "tools": "刷机工具", "crossos": "跨系统运行", "aosp": "类原生", "mods": "HyperOS 魔改", "modules": "系统模块", "kernel": "设备内核与设备树", "roms": "设备 ROM 与固件"};
+const TOPIC_URL={"localai": "topics/localai.html", "web": "topics/toolchain.html", "server": "topics/toolchain.html", "reverse": "topics/toolchain.html", "rust": "topics/toolchain.html", "fdroid": "topics/software.html", "picks": "topics/software.html", "crossos": "topics/system.html", "aosp": "topics/system.html", "mods": "topics/system.html", "device": "topics/pissarro.html", "mt6877": "topics/pissarro.html"};
+const TOPIC_NAME={"localai": "本地 AI 与编码", "web": "静态站点与建站", "server": "服务器与编译链", "reverse": "Android 逆向与调试", "rust": "Rust 项目", "fdroid": "F-Droid", "picks": "特色应用收集", "crossos": "跨系统运行", "aosp": "AOSP 与类原生", "mods": "HyperOS 魔改", "device": "设备专题", "mt6877": "同平台内核参考"};
+const PLAT_DESC={"Web": "网页应用、前端库、静态站点与建站工具", "服务端": "自托管服务、服务器软件与运维面板", "Linux": "支持 Linux 的桌面应用、命令行工具与主线内核移植", "Windows": "支持 Windows 的桌面应用与命令行工具", "macOS": "支持 macOS 的桌面应用与命令行工具", "跨平台": "同时覆盖手机与电脑多个端的项目，如 Flutter、uni-app、RustDesk", "通用": "跨平台库、框架、学习教程与模型", "Android": "手机与平板的 App、类原生 ROM、内核、Recovery、模块与手机端工具", "iOS": "在 iPhone / iPad 上运行 Android 或 Linux 的跨系统项目", "HarmonyOS": "HarmonyOS / OpenHarmony 相关项目"};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LIC_SKIP=new Set(['开源','开源应用','闭源免费','闭源软件']);
+const LIC_O='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.4 5l-2.8 14"/></svg>';
+const LIC_C='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V7.6a4 4 0 018 0v2.9"/></svg>';
+const LANG_COLOR={Kotlin:'#b088ff',Java:'#d68a3c',C:'#9aa5b1','C++':'#f34b7d',TypeScript:'#4f9cf0',
+  JavaScript:'#f1e05a',Rust:'#f2a37f',Dart:'#22c7bf',Shell:'#89e051',Python:'#4a9de0',Makefile:'#5f8f3a',
+  'C#':'#4f8f3f',HTML:'#e34c26',CSS:'#8b6bd9',Go:'#22b8dd',XML:'#5b9bd5',PHP:'#7b8bd6',Ruby:'#d0555c',
+  Swift:'#f05138',Lua:'#4f7fe0',Svelte:'#ff5a2b',SCSS:'#d16ba5',Vue:'#41b883',Zig:'#ec915c',
+  Clojure:'#db5855',QML:'#44a51c',Batchfile:'#a6c93a','Vim Script':'#199f4b',Meson:'#5aa84f',
+  'Jupyter Notebook':'#DA5B0B',Dockerfile:'#566b74',Nix:'#8b8bff',Other:'#80868b',None:'#80868b'};
+const ALL=[];
+Object.entries(SITE_DATA).forEach(([k,arr])=>arr.forEach(a=>{
+  if(!ALL.some(x=>x.full===a.full)){a.__pk=k;ALL.push(a);}
+}));
+function badge(q,cls,title,inner){
+  return '<a class="'+cls+'" href="browse.html?tab=tags#q-'+encodeURIComponent(q)+'" title="'+esc(title)+'">'+inner+'</a>';
+}
+function tagLink(t,ctrl){
+  return '<a class="feat'+(ctrl?' ctrl':(/源码|设备树/.test(t)?' srcb':''))+'" href="browse.html?tab=tags#'+encodeURIComponent('t-'+t)+'" title="筛选「'+esc(t)+'」标签的全部项目">'+esc(t)+'</a>';
+}
+function card(a){
+  const lc=LANG_COLOR[a.lang]||'#80868b';
+  const pk=a.__pk||'';
+  const isClosed=pk==='closed'||(a.tags||[]).includes('闭源免费');
+  const lic=isClosed?badge('closed','lic lic-c','筛选闭源免费项目',LIC_C+'闭源免费')
+                    :badge('open','lic lic-o','筛选开源项目',LIC_O+'开源');
+  const mainCat=(CAT_NAME[pk]&&!TOPIC_URL[pk])?'<a class="x-tag" href="cat/?c='+pk+'" title="打开主分类页">'+esc(CAT_NAME[pk])+'</a>':'';
+  const extra=mainCat+(a.also||[]).filter(t=>t!==pk&&(CAT_NAME[t]||TOPIC_URL[t])).map(t=>
+    TOPIC_URL[t]?'<a class="x-tag" href="'+TOPIC_URL[t]+'">'+esc(TOPIC_NAME[t]||t)+'</a>'
+      :'<a class="x-tag" href="cat/?c='+t+'">'+esc(CAT_NAME[t])+'</a>').join('');
+  const ctSet=new Set(a.tags||[]);
+  const allFeats=[...(a.tags||[]),...(a.feats||[])].filter((v,i,arr)=>v&&arr.indexOf(v)===i&&!LIC_SKIP.has(v));
+  const tags=allFeats.slice(0,4).map(t=>tagLink(t,ctSet.has(t))).join('')+
+    (allFeats.length>4?'<button type="button" class="feat-more" data-open="1" data-all="'+esc(allFeats.join('|'))+'" data-ctrl="'+esc([...ctSet].join('|'))+'" title="点击展开全部标签">+'+(allFeats.length-4)+'</button>':'');
+  const regionTag=a.region==='国内'?badge('cn','region-tag','筛选中国开发者项目','中国开发者'):'';
+  const hostTag=a.host==='gitlab'?badge('gitlab','host-tag','筛选 GitLab 托管项目','GitLab')
+    :(a.host==='gitee'?badge('gitee','host-tag','筛选 Gitee 托管项目','Gitee'):'');
+  const pick='';
+  const arch=a.archived?badge('archived','archived-tag','筛选已归档项目','已归档'):'';
+  return '<article class="card"><div class="c-head">'+lic+'<h4><a href="'+esc(a.url)+'" target="_blank" rel="noopener">'+esc(a.name)+'</a></h4>'+
+    pick+arch+regionTag+hostTag+extra+'<span class="c-date">'+(a.update||'—')+'</span></div>'+
+    '<p class="intro">'+esc(a.intro)+'</p><div class="c-foot"><div class="feats">'+tags+'</div>'+
+    '<div class="c-meta"><span class="lang"><i style="background:'+lc+'"></i>'+esc(a.lang)+'</span>'+
+    (isClosed?'':'<span class="cnt">★ '+(a.stars||0)+'</span>')+'</div></div></article>';
+}
+document.addEventListener('click',e=>{
+  const btn=e.target.closest('.feat-more');
+  if(!btn)return;
+  e.preventDefault();
+  const box=btn.parentElement;
+  const all=(btn.dataset.all||'').split('|').filter(Boolean);
+  const ctSet=new Set((btn.dataset.ctrl||'').split('|').filter(Boolean));
+  const attrs='data-all="'+btn.dataset.all+'" data-ctrl="'+btn.dataset.ctrl+'"';
+  if(btn.dataset.open==='1'){
+    box.innerHTML=all.map(t=>tagLink(t,ctSet.has(t))).join('')+'<button type="button" class="feat-more" data-open="0" '+attrs+'>收起</button>';
+  }else{
+    box.innerHTML=all.slice(0,4).map(t=>tagLink(t,ctSet.has(t))).join('')+'<button type="button" class="feat-more" data-open="1" '+attrs+'>+'+(all.length-4)+'</button>';
+  }
+});
+const DEVICE_RE=/mt6877|pissarro|ruby|note\s*11|天玑\s*9[02]0|天玑\s*1080|天玑\s*7050|hydrogen/i;
+const GENERIC_PLATS=['跨平台','Web','Linux','Windows','macOS','服务端','通用'];
+const CLOSED_SET=new Set(((window.SITE_DATA||{}).closed||[]).map(a=>a.full));
+function devRank(a){
+  const blob=[a.full||'',a.name||'',a.intro||a.desc||''].join(' ');
+  const devBound=DEVICE_RE.test(blob)?1:0;
+  const generic=(a.platforms||[]).some(p=>GENERIC_PLATS.includes(p))?0:1;
+  const stale=(a.update&&a.update<'2024-01-01')?1:0;
+  return [Number(!!a.archived),Number(CLOSED_SET.has(a.full)),devBound,generic,Number(!!a.no_release),stale,-Math.min(Math.max(a.stars||0,0),200000)];
+}
+const byDev=(a,b)=>{const x=devRank(a),y=devRank(b);for(let i=0;i<x.length;i++){if(x[i]!==y[i])return x[i]-y[i];}return String(a.name||'').localeCompare(String(b.name||''))};
+function renderPlat(plat){
+  const box=document.getElementById('platDetail');
+  if(!plat){box.innerHTML='<div class="plat-hint">选择上面的平台，查看该平台下的全部项目。</div>';return;}
+  document.querySelectorAll('.plat-pill').forEach(p=>p.classList.toggle('on',p.dataset.plat===plat));
+  const rows=ALL.filter(a=>(a.platforms||[]).includes(plat))
+    .sort(byDev);
+  box.innerHTML='<section class="plat-detail"><h2>'+esc(plat)+' <small style="font-size:13px;color:var(--text-3);font-weight:500">· '+rows.length+' 个项目</small></h2>'+
+    '<div class="pd-sub">'+esc(PLAT_DESC[plat]||'')+'</div><div class="cards">'+rows.map(card).join('')+'</div></section>';
+}
+document.querySelectorAll('.plat-pill').forEach(p=>p.addEventListener('click',e=>{
+  e.preventDefault();
+  const plat=p.dataset.plat;
+  history.replaceState(null,'','#'+p.id);
+  renderPlat(plat);
+  window.scrollTo({top:boxTop(),behavior:'smooth'});
+}));
+function boxTop(){const el=document.getElementById('platDetail');return el.getBoundingClientRect().top+window.scrollY-70;}
+function applyHash(){
+  const slug=location.hash.replace(/^#/,'');
+  const el=slug?document.getElementById(slug):null;
+  const active=el&&el.classList.contains('plat-pill')?el.dataset.plat:'';
+  renderPlat(active);
+  if(active)setTimeout(()=>window.scrollTo({top:boxTop(),behavior:'smooth'}),60);
+}
+window.addEventListener('hashchange',applyHash);
+applyHash();
+const bt=document.getElementById('backtop'); if(bt){bt.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));}
+
+})();
+</script>
+<!-- SITE_SEARCH:START -->
+<link rel="stylesheet" href="assets/search.css?v=560c791c">
+<div class="ss-overlay" id="ssOverlay" hidden>
+  <div class="ss-panel" role="dialog" aria-modal="true" aria-label="全站搜索">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14"/></svg>
+      <input id="ssInput" type="text" placeholder="搜索全站项目、内核、机型或分类…" autocomplete="off" aria-label="全站搜索">
+      <span class="ss-count" id="ssCount"></span>
+      <button class="ss-close" id="ssClose" type="button" aria-label="关闭搜索">Esc</button>
+    </div>
+    <div class="ss-hint" id="ssHint"></div>
+    <div class="ss-results" id="ssResults"></div>
+  </div>
+</div>
+<script src="assets/site-search.js?v=23ae232b"></script>
+<!-- SITE_SEARCH:END -->
+</body>
+</html>

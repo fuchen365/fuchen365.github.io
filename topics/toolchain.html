@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>fuchen365 · 逆向调试与 Rust</title>
+<meta name="description" content="fuchen365 专题：逆向调试与 Rust。Android 逆向调试与 Rust 项目生态。">
+<meta property="og:title" content="fuchen365 · 逆向调试与 Rust">
+<meta property="og:url" content="https://fuchen365.github.io/topics/toolchain.html">
+<link rel="canonical" href="https://fuchen365.github.io/topics/toolchain.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="fuchen365 更新订阅" href="../feed.xml">
+<link rel="stylesheet" href="../assets/site.css?v=402e21b9">
+<style>
+  /* ---- 专题页 ---- */
+  .topic-hero .specs{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px}
+  .specs span{font-size:11px;font-weight:600;color:var(--text-2);background:var(--surface-1);
+    border:1px solid var(--line);border-radius:5px;padding:3px 8px}
+  .topic-hero{grid-template-columns:1fr}
+  .topic-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+  .topic-nav a{display:flex;align-items:center;gap:11px;background:var(--surface);border:1px solid var(--line);
+    border-radius:6px;padding:12px 14px;text-decoration:none;transition:.15s;min-width:0}
+  .topic-nav a:hover{border-color:var(--primary-line);box-shadow:var(--e2)}
+  .topic-nav .ti{width:36px;height:36px;border-radius:9px;background:var(--primary-soft);border:1px solid var(--primary-line);
+    color:var(--primary);display:grid;place-items:center;flex-shrink:0}
+  .topic-nav .ti svg{width:19px;height:19px}
+  .topic-nav .tt{flex:1;min-width:0}
+  .topic-nav .tt b{display:block;font-size:13px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .topic-nav .tt small{display:-webkit-box;font-size:11px;color:var(--text-3);margin-top:2px;line-height:1.45;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .topic-nav .tn{font-size:19px;font-weight:600;color:var(--text);flex-shrink:0;font-variant-numeric:tabular-nums}
+  .topic-nav a:hover .tn{color:var(--primary)}
+  .nav-back{display:flex;align-items:center;gap:8px;padding:6px 8px;margin-bottom:1px;border-radius:6px;
+    font-size:13px;font-weight:500;color:var(--text-2);text-decoration:none;transition:.12s;min-width:0}
+  .nav-back:hover{background:var(--surface-2);color:var(--text)}
+  .nav-back span:last-child{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nav-tier{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;font-size:13px;
+    font-weight:500;color:var(--text-2);text-decoration:none;transition:.12s;min-width:0}
+  .nav-tier:hover{background:var(--surface-2);color:var(--text)}
+  .nav-tier.active{background:var(--surface-2);color:var(--text);font-weight:600}
+  .nav-tier .ni{width:18px;height:18px;display:grid;place-items:center;flex-shrink:0;color:currentColor}
+  .nav-tier .ni svg{width:16px;height:16px}
+  .nav-tier .nl{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nav-tier .nc{font-size:11px;font-weight:500;color:var(--text-3);flex-shrink:0;font-variant-numeric:tabular-nums}
+  .nav-tier.active .nc{color:var(--text-2)}
+  body.collapsed .nav-back,body.collapsed .nav-tier{justify-content:center;padding:8px 0}
+  body.collapsed .nav-back span:last-child,body.collapsed .nav-tier .nl,body.collapsed .nav-tier .nc{display:none}
+  @media(max-width:900px){.topic-hero{grid-template-columns:1fr}.topic-stats{grid-template-columns:repeat(4,1fr)}}
+  @media(max-width:680px){
+    .topic-nav{grid-template-columns:1fr;gap:7px}
+    .topic-stats{display:none}
+    .topic-hero .specs{margin-top:10px;gap:5px}
+    .specs span{font-size:10.5px;padding:2px 7px}
+    .topic-hero .hero-actions{margin-top:10px}
+  }
+
+  /* ---- 决策表 ---- */
+  .decision .blk-head{display:flex;align-items:baseline;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+  .decision .blk-head b{font-size:15px;color:var(--text)}
+  .decision .blk-head small{font-size:12px;color:var(--text-3)}
+  .d-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--e1)}
+  .d-table{width:100%;min-width:720px;border-collapse:collapse;font-size:12.5px}
+  .d-table th{text-align:left;font-size:11.5px;font-weight:600;color:var(--text-3);padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--surface-1)}
+  .d-table td{padding:9px 12px;border-bottom:1px solid var(--line);color:var(--text-2);line-height:1.55;vertical-align:top}
+  .d-table tr:last-child td{border-bottom:0}
+  .d-table td.dg{color:var(--text);font-weight:650;white-space:nowrap}
+  .d-table td.df{color:var(--primary);font-weight:600}
+  .d-table a.dl{color:var(--primary);font-weight:600;border-bottom:1px solid var(--primary-line);transition:.13s}
+  .d-table a.dl:hover{color:var(--primary-hov);border-bottom-color:var(--primary)}
+  .d-table td.da a.dl{font-weight:500}
+  @media(max-width:680px){
+    .d-table{min-width:0}
+    .d-table th:nth-child(3),.d-table td:nth-child(3){display:none}
+    .d-table td.dg{white-space:normal}
+    .d-table th,.d-table td{padding:8px 9px;font-size:12px}
+  }
+</style>
+</head>
+<body id="top">
+<div class="scrim" id="scrim"></div>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sb-top">
+    <a class="brand" href="https://github.com/fuchen365" target="_blank" rel="noopener" title="打开 GitHub 主页">
+      <img class="logo" src="https://github.com/fuchen365.png?size=80" alt="fuchen365">
+      <span class="bt"><b>fuchen365</b><small>开源资源库 · 个人开发者</small></span>
+    </a>
+    <button class="sb-min" id="sbCollapse" type="button" title="收起 / 展开侧边栏" aria-label="收起或展开侧边栏">‹</button>
+  </div>
+  <div class="sb-search">
+    <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14"/></svg>
+    <input id="search" type="text" placeholder="搜索建站、服务器与开发项目" autocomplete="off" aria-label="搜索专题项目">
+  </div>
+  <nav class="sb-nav" id="sbNav" aria-label="专题导航"></nav>
+  <div class="sb-foot">
+    <a href="mqqwpa://im/chat?chat_type=group&uin=1138777066&version=1" title="点击加入 QQ 群"><span class="f-label">QQ 群</span><b>1138777066</b></a>
+    <a href="https://github.com/fuchen365" target="_blank" rel="noopener">GitHub @fuchen365</a>
+  </div>
+</aside>
+
+<div class="layout">
+    <header class="topbar">
+    <button class="ham" id="ham" type="button" aria-label="打开分类导航">☰</button>
+    <div class="tb-path" id="tbPath"><a class="tb-home" href="../index.html#top" title="返回首页">fuchen365</a><i>/</i><b>逆向调试与 Rust</b></div>
+    <nav class="tb-nav" aria-label="频道">
+      <a href="../index.html" >首页</a>
+      <span class="tb-sep"></span>
+      <a href="localai.html">AI</a>
+      <a href="../cat/?c=apps">应用</a>
+      <a href="../cat/?c=desktop">电脑软件</a>
+      <a href="../cat/?c=closed">闭源免费</a>
+      <span class="tb-sep"></span>
+      <a href="../cat/?c=dev">开发工具</a>
+      <a href="toolchain.html">建站</a>
+      <span class="tb-sep"></span>
+      <a href="../browse.html?tab=map">地图</a>
+      <a href="../browse.html?tab=plats">平台</a>
+      <a href="../browse.html?tab=tags">标签</a>
+      <div class="tb-more" id="tbMore">
+        <button class="tb-more-btn" id="tbMoreBtn" type="button" aria-haspopup="true" aria-expanded="false">更多<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="tb-menu" id="tbMenu" role="menu">
+          <div class="tb-menu-col">
+            <h5>精选专题</h5>
+            <a href="localai.html">本地 AI 与编码</a>
+            <a href="software.html">可安装的软件</a>
+            <a href="toolchain.html">建站、服务器与开发</a>
+            <a href="system.html">ROM、移植与跨系统</a>
+            <a href="pissarro.html">MT6877 设备</a>
+          </div>
+          <div class="tb-menu-col">
+            <h5>常用分类</h5>
+            <a href="../cat/?c=ai">AI 与大模型</a>
+            <a href="../cat/?c=apps">手机应用</a>
+            <a href="../cat/?c=desktop">电脑软件</a>
+            <a href="../cat/?c=closed">闭源免费</a>
+            <a href="../cat/?c=dev">开发工具与基础设施</a>
+          </div>
+          <div class="tb-menu-col">
+            <h5>索引</h5>
+            <a href="../browse.html?tab=use">按用法找</a>
+            <a href="../browse.html?tab=tags">标签索引</a>
+            <a href="../browse.html?tab=map">分类地图</a>
+            <a href="../browse.html?tab=plats">按平台</a>
+            <a href="../browse.html?tab=projects">完整清单</a>
+            <a href="../browse.html?tab=updates">最近更新</a>
+          </div>
+          <div class="tb-menu-col">
+            <h5>显示</h5>
+            <button type="button" class="tb-menu-act" id="btnCompact">紧凑</button>
+          </div>
+      </div>
+    </nav>
+    <div class="tb-tools">
+      <button class="tbtn tbtn-search" id="btnSearch" type="button" title="全站搜索 (/)"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14"/></svg><span>搜索</span></button>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero topic-hero">
+      <div class="hero-l">
+        <div class="eyebrow">专题 · 独立合集</div>
+        <h1>逆向调试与 Rust</h1>
+        <p>Android 逆向调试与 Rust 项目生态。</p>
+        <div class="specs"><span>静态站点与建站</span><span>服务器与编译链</span><span>Android 逆向</span><span>Rust 生态</span></div>
+        <div class="hero-actions">
+          
+        </div>
+      </div>
+    </section>
+
+    <section class="blk">
+      <div class="topic-nav" id="topicNav"><a href="#reverse-decompile"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></span><span class="tt"><b>反编译与重打包</b><small>Apktool 解包重打包、jadx 直接看 Java 反编译、dex2jar 转 JAR。</small></span></a><a href="#reverse-dynamic"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></span><span class="tt"><b>动态插桩与抓包</b><small>frida 运行时插桩、mitmproxy 抓 HTTPS 请求、perfetto 看系统与应用的性能追踪。</small></span></a><a href="#reverse-sign"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></span><span class="tt"><b>签名与校验</b><small>uber-apk-signer 给重打包 APK 签名对齐，avbroot 处理 Android Verified Boot 签名与 OTA。</small></span></a><a href="#reverse-image"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5-9 5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></span><span class="tt"><b>镜像解包与固件分析</b><small>payload_dumper / payload-dumper-go 拆 OTA，Android-Image-Kitchen、MIO-KITCHEN 改 boot / super，sdat2img、lpunpack、erofs-tools 解分区格式，DumprX 做固件转储。</small></span></a><a href="#reverse-app"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.9.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.9l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.9.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.9-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.9V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></span><span class="tt"><b>应用分析与调试</b><small>AppManager 查组件与权限、LibChecker 看原生库与 SDK、ActivityManager 启动隐藏 Activity、Hail 冻结、ReVanced Manager 打补丁。</small></span></a><a href="#rust-learn"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></span><span class="tt"><b>入门与进阶</b><small>官方三件套 Book / Rustlings / Rust by Example，加上中文版、Rust 语言圣经与 Google 的 Comprehensive Rust，按学习顺序编排。</small></span></a><a href="#rust-tool"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 005.4-5.4l-2.5 2.5-2.2-2.2z"/></svg></span><span class="tt"><b>工具链与构建</b><small>Rust 生态的实用工具：sccache、mise、just、uv、Ruff、Deno、Turborepo 等，全部有现成 Release 可装。</small></span></a><a href="#rust-cli"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12.5 15H17"/></svg></span><span class="tt"><b>命令行与终端</b><small>Nushell、tokei、dust、bottom、bandwhich、sd、gitui 补上统计、磁盘、监控与 Git 的缺口；站内 ripgrep、bat、eza、fd、zoxide、starship、yazi、xh、zellij、atuin、delta 同样是 Rust 项目，一起列在这里便于对照。</small></span></a><a href="#rust-web"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5-9 5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></span><span class="tt"><b>Web、服务与数据</b><small>reqwest、SeaORM 等 Rust 库的参照收录；Meilisearch、Qdrant 都是可直接下载使用的 Rust 实现。</small></span></a><a href="#rust-gui"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></span><span class="tt"><b>桌面、GUI 与编辑器</b><small>Zed 编辑器用 Rust 从零写起；WinRust 把 Windows 外壳整个用 Rust 重写。</small></span></a><a href="#rust-sys"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 16l9 5 9-5"/></svg></span><span class="tt"><b>本地 AI、系统与跨平台</b><small>OpenCode 是 Rust 写的终端编码 Agent，Jan 本地离线跑大模型，Anki 与 touchHLE 的核心也用 Rust 重写。</small></span></a><a href="#rust-android"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg></span><span class="tt"><b>Android 与设备工具</b><small>站内本来就有的 Rust 设备工具：penumbra 走 MTK 刷写协议，avbroot 重签 OTA 与 AVB，skyward 是Rust 编写的 Recovery，Droidlog 收日志，pissarro-skyward 是本机的 Skyward 适配。</small></span></a><a href="#rust-graphics"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></span><span class="tt"><b>浏览器、图形与设计</b><small>Graphite 是 2D 创作工具，Rnote 做手绘笔记，Typst 排版文档，Ruffle 跑 Flash，全部可直接下载。</small></span></a><a href="#rust-system"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></span><span class="tt"><b>Rust 重写的系统、工具与服务</b><small>终端有 Alacritty / WezTerm，远程桌面有 RustDesk，文件管理器有 Spacedrive；Rust 编译器本体也收录在此供参照。</small></span></a></div>
+    </section>
+
+    
+    <section class="blk decision"><div class="blk-head"><b>按目标选建站、服务器与开发工具</b><small>建站、运维、逆向与 Rust 的选型对照。</small></div><div class="d-wrap"><table class="d-table"><thead><tr><th>目标</th><th>首选</th><th>也可看</th><th>说明</th></tr></thead><tbody><tr><td class="dg">看 APK 的代码与结构</td><td class="df"><a class="dl" href="https://github.com/skylot/jadx" target="_blank" rel="noopener" title="打开项目仓库">jadx</a></td><td class="da"><a class="dl" href="https://github.com/iBotPeaches/Apktool" target="_blank" rel="noopener" title="打开项目仓库">Apktool</a>、<a class="dl" href="https://github.com/pxb1988/dex2jar" target="_blank" rel="noopener" title="打开项目仓库">dex2jar</a></td><td class="dw">jadx 反编译 dex，Apktool 还原资源，dex2jar 转 JAR。</td></tr><tr><td class="dg">改包再重打包</td><td class="df"><a class="dl" href="https://github.com/iBotPeaches/Apktool" target="_blank" rel="noopener" title="打开项目仓库">Apktool</a></td><td class="da"><a class="dl" href="https://github.com/patrickfav/uber-apk-signer" target="_blank" rel="noopener" title="打开项目仓库">uber-apk-signer</a>、<a class="dl" href="https://mt2.cn/" target="_blank" rel="noopener" title="打开项目仓库">MT管理器</a></td><td class="dw">Apktool 改资源与清单，重打包后用 uber-apk-signer 签名；手机上用 MT管理器。</td></tr><tr><td class="dg">抓 HTTPS 接口请求</td><td class="df"><a class="dl" href="https://github.com/mitmproxy/mitmproxy" target="_blank" rel="noopener" title="打开项目仓库">mitmproxy</a></td><td class="da"><a class="dl" href="https://github.com/frida/frida" target="_blank" rel="noopener" title="打开项目仓库">frida</a>、<a class="dl" href="https://github.com/google/perfetto" target="_blank" rel="noopener" title="打开项目仓库">perfetto</a></td><td class="dw">mitmproxy 抓包改包，frida 做运行时 Hook 绕过证书校验，perfetto 看系统调用。</td></tr><tr><td class="dg">运行时 Hook 与调试</td><td class="df"><a class="dl" href="https://github.com/frida/frida" target="_blank" rel="noopener" title="打开项目仓库">frida</a></td><td class="da"><a class="dl" href="https://github.com/mitmproxy/mitmproxy" target="_blank" rel="noopener" title="打开项目仓库">mitmproxy</a>、<a class="dl" href="https://github.com/google/perfetto" target="_blank" rel="noopener" title="打开项目仓库">perfetto</a></td><td class="dw">frida 注入脚本看参数与返回值，是逆向动态分析主力。</td></tr><tr><td class="dg">拆 OTA 固件</td><td class="df"><a class="dl" href="https://github.com/ssut/payload-dumper-go" target="_blank" rel="noopener" title="打开项目仓库">payload-dumper-go</a></td><td class="da"><a class="dl" href="https://github.com/vm03/payload_dumper" target="_blank" rel="noopener" title="打开项目仓库">payload_dumper</a>、<a class="dl" href="https://github.com/xpirt/sdat2img" target="_blank" rel="noopener" title="打开项目仓库">sdat2img</a></td><td class="dw">go 版拆 payload.bin 较快，Python 版兼容更广，sdat2img 转 ext4。</td></tr><tr><td class="dg">解 super 分区</td><td class="df"><a class="dl" href="https://github.com/unix3dgforce/lpunpack" target="_blank" rel="noopener" title="打开项目仓库">lpunpack</a></td><td class="da"><a class="dl" href="https://github.com/LonelyFool/lpunpack_and_lpmake" target="_blank" rel="noopener" title="打开项目仓库">lpunpack_and_lpmake</a>、<a class="dl" href="https://github.com/sekaiacg/erofs-tools" target="_blank" rel="noopener" title="打开项目仓库">erofs-tools</a></td><td class="dw">lpunpack 拆 dynamic 分区，lpmake 回打包，erofs 工具处理 EROFS。</td></tr><tr><td class="dg">重签 OTA 与 AVB</td><td class="df"><a class="dl" href="https://github.com/chenxiaolong/avbroot" target="_blank" rel="noopener" title="打开项目仓库">avbroot</a></td><td class="da"><a class="dl" href="https://github.com/osm0sis/Android-Image-Kitchen" target="_blank" rel="noopener" title="打开项目仓库">Android-Image-Kitchen</a>、<a class="dl" href="https://github.com/patrickfav/uber-apk-signer" target="_blank" rel="noopener" title="打开项目仓库">uber-apk-signer</a></td><td class="dw">avbroot 处理 OTA 与 AVB 签名，Image-Kitchen 改 boot，uber-apk-signer 签 APK。</td></tr><tr><td class="dg">查已装应用的组件与权限</td><td class="df"><a class="dl" href="https://github.com/MuntashirAkon/AppManager" target="_blank" rel="noopener" title="打开项目仓库">AppManager</a></td><td class="da"><a class="dl" href="https://github.com/LibChecker/LibChecker" target="_blank" rel="noopener" title="打开项目仓库">LibChecker</a>、<a class="dl" href="https://github.com/sdex/ActivityManager" target="_blank" rel="noopener" title="打开项目仓库">ActivityManager</a></td><td class="dw">AppManager 看权限、组件与跟踪器，LibChecker 看原生库，ActivityManager 起隐藏页面。</td></tr><tr><td class="dg">Rust 入门</td><td class="df">Rust 程序设计语言 + <a class="dl" href="https://github.com/rust-lang/rustlings" target="_blank" rel="noopener" title="打开项目仓库">Rustlings</a></td><td class="da">Rust 语言圣经 / Comprehensive Rust</td><td class="dw">Book 前 10 章配合 Rustlings，覆盖所有权与错误处理。</td></tr><tr><td class="dg">做 2D 图像 / 设计</td><td class="df"><a class="dl" href="https://github.com/GraphiteEditor/Graphite" target="_blank" rel="noopener" title="打开项目仓库">Graphite</a></td><td class="da"><a class="dl" href="https://github.com/flxzt/rnote" target="_blank" rel="noopener" title="打开项目仓库">Rnote（手绘笔记）</a></td><td class="dw">面向 2D 创作的开源图像工具。</td></tr><tr><td class="dg">排版与文档</td><td class="df"><a class="dl" href="https://github.com/typst/typst" target="_blank" rel="noopener" title="打开项目仓库">Typst</a></td><td class="da">—</td><td class="dw">Markdown 式标记即可编译出 PDF / SVG，编译速度极快。</td></tr><tr><td class="dg">刷机与设备工具</td><td class="df"><a class="dl" href="https://github.com/shomykohai/penumbra" target="_blank" rel="noopener" title="打开项目仓库">penumbra</a></td><td class="da"><a class="dl" href="https://github.com/chenxiaolong/avbroot" target="_blank" rel="noopener" title="打开项目仓库">avbroot</a>、<a class="dl" href="https://github.com/kirklin/skyward" target="_blank" rel="noopener" title="打开项目仓库">skyward</a>、<a class="dl" href="https://github.com/starf233-2/Droidlog" target="_blank" rel="noopener" title="打开项目仓库">Droidlog</a></td><td class="dw">MTK 刷写、OTA 重签与 Recovery 都有现成 Release 可下载。</td></tr></tbody></table></div></section>
+
+    <div class="toolbar">
+      <div class="filters" id="filters" role="group" aria-label="快捷筛选">
+        <button class="chip on" data-f="all" type="button">全部</button>
+        <button class="chip" data-f="release" type="button">有发布页</button>
+        <button class="chip" data-f="active" type="button">未归档</button>
+        <button class="chip" data-f="recent" type="button">近 30 天更新</button>
+      </div>
+    </div>
+    <div class="facet-bar" id="facetBar"></div>
+    <div id="main"></div>
+    <div class="empty" id="empty">没有匹配的项目。</div>
+
+    <footer>
+      <div>fuchen365 · 逆向调试与 Rust · <a href="../index.html#top">返回首页</a> <span class="foot-contact">交流群 <a class="foot-qq" href="mqqwpa://im/chat?chat_type=group&uin=1138777066&version=1" title="点击加入 QQ 群">1138777066</a> <a class="foot-mail" href="mailto:fuchen365@qq.com" title="发送邮件">邮箱 fuchen365@qq.com</a></span></div>
+      <a class="gh-link" href="https://github.com/fuchen365" target="_blank" rel="noopener">GitHub @fuchen365</a>
+    </footer>
+  </main>
+</div>
+
+<div class="backtop" id="backtop" title="回到顶部">↑</div>
+
+<script src="../data.js?v=ba5046e1"></script>
+<script src="../assets/cards.js?v=4be95768"></script>
+<script>
+
+const TOPIC='toolchain';
+const GROUPS=[{"id": "reverse-decompile", "ic": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"4\" width=\"6.5\" height=\"6.5\" rx=\"1.5\"/><rect x=\"13.5\" y=\"4\" width=\"6.5\" height=\"6.5\" rx=\"1.5\"/><rect x=\"4\" y=\"13.5\" width=\"6.5\" height=\"6.5\" rx=\"1.5\"/><rect x=\"13.5\" y=\"13.5\" width=\"6.5\" height=\"6.5\" rx=\"1.5\"/></svg>", "title": "反编译与重打包", "desc": "Apktool 解包重打包、jadx 直接看 Java 反编译、dex2jar 转 JAR。", "subs": ["反编译与重打包"], "topic": "reverse"}, {"id": "reverse-dynamic", "ic": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 7h10M18 7h2M4 17h2M10 17h10\"/><circle cx=\"16\" cy=\"7\" r=\"2\"/><circle cx=\"8\" cy=\"17\" r=\"2\"/></svg>", "title": "动态插桩与抓包", "desc": "frida 运行时插桩、mitmproxy 抓 HTTPS 请求、perfetto 看系统与应用的性能追踪。", "subs": ["动态插桩与抓包"], "topic": "reverse"}, {"id": "reverse-sign", "ic": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"5\" y=\"10\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M8 10V7a4 4 0 018 0v3\"/></svg>", "title": "签名与校验", "desc": "uber-apk-signer 给重打包 APK 签名对齐，avbroot 处理 Android Verified Boot 签名与 OTA。", "subs": ["签名与校验"], "topic": "reverse"}, {"id": "reverse-image", "ic": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 8l9-5 9 5-9 5z\"/><path d=\"M3 8v8l9 5 9-5V8\"/><path d=\"M12 13v8\"/></svg>", "title": "镜像解包与固件分析", "desc": "payload_dumper / payload-dumper-go 拆 OTA，Android-Image-Kitchen、MIO-KITCHEN 改 boot / super，sdat2img、lpunpack、erofs-tools 解分区格式，DumprX 做固件转储。", "subs": ["镜像解包与固件分析"], "topic": "reverse"}, {"id": "reverse-app", "ic": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 00.3 1.9l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.9.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.9l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.9.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.9-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.9V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z\"/></svg>", "title": "应用分析与调试", "desc": "AppManager 查组件与权限、LibChecker 看原生库与 SDK、ActivityManager 启动隐藏 Activity、Hail 冻结、ReVanced Manager 打补丁。", "subs": ["应用分析与调试"], "topic": "reverse"}, {"id": "rust-learn", "ic": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"4\" width=\"6.5\" height=\"6.5\" rx=\"1.5\"/><rect x=\"13.5\" y=\"4\" width=\"6.5\" height=\"6.5\" rx=\"1.5\"/><rect x=\"4\" y=\"13.5\" width=\"6.5\" height=\"6.5\" rx=\"1.5\"/><rect x=\"13.5\" y=\"13.5\" width=\"6.5\" height=\"6.5\" rx=\"1.5\"/></svg>", "title": "入门与进阶", "desc": "官方三件套 Book / Rustlings / Rust by Example，加上中文版、Rust 语言圣经与 Google 的 Comprehensive Rust，按学习顺序编排。", "subs": ["入门与进阶"], "topic": "rust"}, {"id": "rust-tool", "ic": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14.7 6.3a4 4 0 00-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 005.4-5.4l-2.5 2.5-2.2-2.2z\"/></svg>", "title": "工具链与构建", "desc": "Rust 生态的实用工具：sccache、mise、just、uv、Ruff、Deno、Turborepo 等，全部有现成 Release 可装。", "subs": ["工具链与构建"], "topic": "rust"}, {"id": "rust-cli", "ic": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M7 9l3 3-3 3M12.5 15H17\"/></svg>", "title": "命令行与终端", "desc": "Nushell、tokei、dust、bottom、bandwhich、sd、gitui 补上统计、磁盘、监控与 Git 的缺口；站内 ripgrep、bat、eza、fd、zoxide、starship、yazi、xh、zellij、atuin、delta 同样是 Rust 项目，一起列在这里便于对照。", "subs": ["命令行与终端"], "topic": "rust"}, {"id": "rust-web", "ic": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 8l9-5 9 5-9 5z\"/><path d=\"M3 8v8l9 5 9-5V8\"/><path d=\"M12 13v8\"/></svg>", "title": "Web、服务与数据", "desc": "reqwest、SeaORM 等 Rust 库的参照收录；Meilisearch、Qdrant 都是可直接下载使用的 Rust 实现。", "subs": ["Web、服务与数据"], "topic": "rust"}, {"id": "rust-gui", "ic": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 7h10M18 7h2M4 17h2M10 17h10\"/><circle cx=\"16\" cy=\"7\" r=\"2\"/><circle cx=\"8\" cy=\"17\" r=\"2\"/></svg>", "title": "桌面、GUI 与编辑器", "desc": "Zed 编辑器用 Rust 从零写起；WinRust 把 Windows 外壳整个用 Rust 重写。", "subs": ["桌面、GUI 与编辑器"], "topic": "rust"}, {"id": "rust-sys", "ic": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l9 5-9 5-9-5z\"/><path d=\"M3 12l9 5 9-5\"/><path d=\"M3 16l9 5 9-5\"/></svg>", "title": "本地 AI、系统与跨平台", "desc": "OpenCode 是 Rust 写的终端编码 Agent，Jan 本地离线跑大模型，Anki 与 touchHLE 的核心也用 Rust 重写。", "subs": ["本地 AI、系统与跨平台"], "topic": "rust"}, {"id": "rust-android", "ic": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"7\" y=\"3\" width=\"10\" height=\"18\" rx=\"2\"/><path d=\"M11 18h2\"/></svg>", "title": "Android 与设备工具", "desc": "站内本来就有的 Rust 设备工具：penumbra 走 MTK 刷写协议，avbroot 重签 OTA 与 AVB，skyward 是Rust 编写的 Recovery，Droidlog 收日志，pissarro-skyward 是本机的 Skyward 适配。", "subs": ["Android 与设备工具"], "topic": "rust"}, {"id": "rust-graphics", "ic": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 7h10M18 7h2M4 17h2M10 17h10\"/><circle cx=\"16\" cy=\"7\" r=\"2\"/><circle cx=\"8\" cy=\"17\" r=\"2\"/></svg>", "title": "浏览器、图形与设计", "desc": "Graphite 是 2D 创作工具，Rnote 做手绘笔记，Typst 排版文档，Ruffle 跑 Flash，全部可直接下载。", "subs": ["浏览器、图形与设计"], "topic": "rust"}, {"id": "rust-system", "ic": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"4\" width=\"6.5\" height=\"6.5\" rx=\"1.5\"/><rect x=\"13.5\" y=\"4\" width=\"6.5\" height=\"6.5\" rx=\"1.5\"/><rect x=\"4\" y=\"13.5\" width=\"6.5\" height=\"6.5\" rx=\"1.5\"/><rect x=\"13.5\" y=\"13.5\" width=\"6.5\" height=\"6.5\" rx=\"1.5\"/></svg>", "title": "Rust 重写的系统、工具与服务", "desc": "终端有 Alacritty / WezTerm，远程桌面有 RustDesk，文件管理器有 Spacedrive；Rust 编译器本体也收录在此供参照。", "subs": ["Rust 重写的系统、工具与服务"], "topic": "rust"}];
+const ITEMS_ALL=[];
+DATA_KEYS.forEach(k=>(SITE_DATA[k]||[]).forEach(a=>{if((a.also||[]).includes(TOPIC)||k===TOPIC)ITEMS_ALL.push(a)}));
+const ITEMS_BY_GROUP={};
+GROUPS.forEach(g=>{
+  ITEMS_BY_GROUP[g.id]=ITEMS_ALL.filter(a=>g.dev?a.dev===g.dev:(g.names?g.names.includes(a.name):(g.subs||[]).includes((a.subs&&a.subs[g.topic||TOPIC])||a.sub)));
+  if(g.names&&!g.dev)ITEMS_BY_GROUP[g.id].sort((a,b)=>g.names.indexOf(a.name)-g.names.indexOf(b.name));
+});
+const SUB_ANCHORS={};
+GROUPS.forEach(g=>SUB_ANCHORS[g.id]=g.id);
+
+let FILTER='all';
+function matchFilter(a){
+  if(FILTER==='release')return !a.no_release;
+  if(FILTER==='active')return !a.archived;
+  if(FILTER==='recent')return (a.update||'')>=new Date(Date.now()-30*864e5).toISOString().slice(0,10);
+  return true;
+}
+document.getElementById('filters').addEventListener('click',e=>{
+  const b=e.target.closest('.chip'); if(!b)return;
+  FILTER=b.dataset.f;
+  document.querySelectorAll('#filters .chip').forEach(c=>c.classList.toggle('on',c===b));
+  render(searchEl.value);
+});
+
+function render(q=''){
+  q=q.trim().toLowerCase();
+  const main=document.getElementById('main');
+  let shown=0, html='';
+  GROUPS.forEach(g=>{
+    const items=ITEMS_BY_GROUP[g.id].filter(a=>matchFilter(a)&&matchFacets(a)&&(!q||a.dataText.includes(q)));
+    shown+=items.length;
+    if((q||facetActive())&&!items.length)return;
+    const cards=items.map(a=>cardHTML(a,TOPIC)).join('');
+    html+=`<section id="${g.id}" class="sec">
+      <div class="sec-head"><div class="ic">${g.ic}</div><h2>${esc(g.title)}</h2><a class="sec-link" href="https://fuchen365.github.io/cat/?c=dev" title="打开该类目的全部收录">开发工具分类</a></div>
+      <p class="sec-desc">${esc(g.desc)}</p>
+      ${cards?`<div class="cards">${cards}</div>`:'<div class="empty" style="display:block;padding:24px">该分组下没有匹配项目</div>'}
+    </section>`;
+  });
+  main.innerHTML=html;
+  document.getElementById('empty').style.display=(q&&shown===0)?'block':'none';
+  requestAnimationFrame(updateSpy);
+}
+
+// ===== 侧边栏 =====
+(function(){
+  let h='<div class="nav-label">专题</div><a class="nav-back" href="../index.html" title="返回首页"><span>首页</span></a><a class="nav-back" href="localai.html" title="打开本地 AI 与编码"><span>本地 AI 与编码</span></a><a class="nav-back" href="software.html" title="打开可安装的软件"><span>可安装的软件</span></a><a class="nav-back" href="system.html" title="打开ROM、移植与跨系统"><span>ROM、移植与跨系统</span></a><a class="nav-back" href="pissarro.html" title="打开MT6877 设备"><span>MT6877 设备</span></a><div class="nav-label">本页分组</div>';
+  GROUPS.forEach(g=>{
+      h+=`<div class="nav-group">
+      <a class="nav-tier" href="#${g.id}" data-sec="${g.id}" title="${esc(g.title)}"><span class="ni">${g.ic}</span><span class="nl">${esc(g.title)}</span></a>
+    </div>`;
+  });
+  document.getElementById('sbNav').innerHTML=h;
+})();
+
+// ===== 统计 =====
+(function(){
+  GROUPS.forEach(g=>{
+    const n=ITEMS_BY_GROUP[g.id].length;
+  });
+})();
+
+// ===== 滚动高亮 & 顶栏路径 =====
+let spyRaf=0;
+function updateSpy(){
+  spyRaf=0;
+  const line=108;
+  let curSec=null;
+  document.querySelectorAll('#main section.sec').forEach(sec=>{if(sec.getBoundingClientRect().top<=line)curSec=sec;});
+  document.querySelectorAll('.nav-tier').forEach(a=>a.classList.toggle('active', !!curSec&&a.dataset.sec===curSec.id));
+  const p=document.getElementById('tbPath');
+  const TITLE='逆向调试与 Rust';
+  let h='<a class="tb-home" href="../index.html#top" title="返回首页">fuchen365</a><i>/</i><b>'+TITLE+'</b>';
+  if(curSec){
+    const g=GROUPS.find(x=>x.id===curSec.id);
+    if(g)h+='<i>/</i><span>'+esc(g.title)+'</span>';
+  }
+  p.innerHTML=h;
+}
+window.addEventListener('scroll',()=>{if(!spyRaf)spyRaf=requestAnimationFrame(updateSpy)},{passive:true});
+
+// ===== 搜索 =====
+const searchEl=document.getElementById('search');
+let timer;
+searchEl.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(()=>render(searchEl.value),120)});
+document.addEventListener('keydown',e=>{
+  if(e.key==='/'&&!/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)){e.preventDefault();searchEl.focus();}
+});
+
+// ===== 抽屉 / 折叠 / 紧凑 =====
+const body=document.body;
+if(localStorage.getItem('fc_sb_collapsed')==='1')body.classList.add('collapsed');
+document.getElementById('sbCollapse').addEventListener('click',()=>{
+  body.classList.toggle('collapsed');
+  localStorage.setItem('fc_sb_collapsed',body.classList.contains('collapsed')?'1':'0');
+});
+document.getElementById('ham').addEventListener('click',()=>body.classList.toggle('sb-open'));
+document.getElementById('scrim').addEventListener('click',()=>body.classList.remove('sb-open'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')body.classList.remove('sb-open');});
+
+const closeMore=()=>{const m=document.getElementById('tbMore');if(m){m.classList.remove('open');const b=document.getElementById('tbMoreBtn');if(b)b.setAttribute('aria-expanded','false');}};
+const cbtn=document.getElementById('btnCompact');
+if(localStorage.getItem('fc_compact')==='1')body.classList.add('compact');
+const syncCompact=()=>{cbtn.textContent=body.classList.contains('compact')?'舒适':'紧凑';};
+syncCompact();
+cbtn.addEventListener('click',()=>{
+  closeMore();
+  body.classList.toggle('compact');
+  localStorage.setItem('fc_compact',body.classList.contains('compact')?'1':'0');
+  syncCompact();
+});
+
+document.getElementById('sidebar').addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]'); if(!a)return;
+  const id=a.getAttribute('href').slice(1); if(!id)return;
+  e.preventDefault();
+  body.classList.remove('sb-open');
+  const go=()=>{const t=document.getElementById(id);if(t){t.scrollIntoView({behavior:'smooth',block:'start'});history.replaceState(null,'','#'+id);}};
+  if(searchEl.value.trim()){searchEl.value='';render('');requestAnimationFrame(()=>requestAnimationFrame(go));}
+  else go();
+});
+
+const bt=document.getElementById('backtop');
+window.addEventListener('scroll',()=>bt.classList.toggle('show',window.scrollY>400),{passive:true});
+bt.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+
+render();
+initFacetBar(ITEMS_ALL,()=>render(searchEl.value));
+
+</script>
+</body>
+</html>

@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>fuchen365 · 开发资源库</title>
+<meta name="description" content="fuchen365 · 开发资源库：面向个人开发者的开源项目索引，覆盖 AI 与大模型、开发与建站、服务与自托管、应用与生态、设备与系统等方向，可按分类、专题、平台与标签交叉查找。">
+<meta name="keywords" content="fuchen365,开源项目,个人开发者,开发工具,开源App,F-Droid,自托管,AI工具,建站,Android ROM,类原生ROM">
+<meta name="robots" content="index,follow">
+<meta name="author" content="fuchen365">
+<link rel="canonical" href="https://fuchen365.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="fuchen365 更新订阅" href="feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="fuchen365 · 开发资源库">
+<meta property="og:description" content="面向个人开发者的开源资源库：开发工具、开源 App、建站与自托管、AI 与大模型，以及类原生 ROM 与内核；按分类、专题、平台与标签交叉查找。">
+<meta property="og:url" content="https://fuchen365.github.io/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="fuchen365 · 开发资源库">
+<meta name="twitter:description" content="面向个人开发者的开源资源库：开发工具、开源 App、建站与自托管、AI 与大模型，以及类原生 ROM 与内核；按分类、专题、平台与标签交叉查找。">
+<link rel="stylesheet" href="assets/site.css?v=402e21b9">
+<!-- THEME:START --><script src="assets/theme.js?v=5cdd2737"></script><!-- THEME:END --></head>
+<body id="top">
+<div class="scrim" id="scrim"></div>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sb-top">
+    <a class="brand" href="https://github.com/fuchen365" target="_blank" rel="noopener" title="打开 GitHub 主页">
+      <img class="logo" src="https://github.com/fuchen365.png?size=80" alt="fuchen365">
+      <span class="bt"><b>fuchen365</b><small>开源资源库 · 个人开发者</small></span>
+    </a>
+    <button class="sb-min" id="sbCollapse" type="button" title="收起 / 展开侧边栏" aria-label="收起或展开侧边栏">‹</button>
+  </div>
+  <div class="sb-search">
+    <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14"/></svg>
+    <input id="search" type="text" placeholder="搜索项目 / 分类" autocomplete="off" aria-label="搜索项目">
+  </div>
+  <nav class="sb-nav" id="sbNav" aria-label="分类导航"></nav>
+  <div class="sb-foot">
+    <a href="mqqwpa://im/chat?chat_type=group&uin=1138777066&version=1" title="点击加入 QQ 群"><span class="f-label">QQ 群</span><b>1138777066</b></a>
+    <a href="https://github.com/fuchen365" target="_blank" rel="noopener">GitHub @fuchen365</a>
+  </div>
+</aside>
+
+<div class="layout">
+  <header class="topbar">
+    <button class="ham" id="ham" type="button" aria-label="打开分类导航">☰</button>
+    <div class="tb-path" id="tbPath"><a class="tb-home" href="#top" title="返回首页">fuchen365</a><i>/</i><b>全部项目</b></div>
+    <nav class="tb-nav" aria-label="频道">
+      <a href="index.html" class="on">首页</a>
+      <span class="tb-sep"></span>
+      <a href="topics/localai.html">AI</a>
+      <a href="cat/?c=apps">应用</a>
+      <a href="cat/?c=desktop">电脑软件</a>
+      <a href="cat/?c=closed">闭源免费</a>
+      <span class="tb-sep"></span>
+      <a href="cat/?c=dev">开发工具</a>
+      <a href="topics/toolchain.html">建站</a>
+      <span class="tb-sep"></span>
+      <a href="browse.html?tab=map">地图</a>
+      <a href="browse.html?tab=plats">平台</a>
+      <a href="browse.html?tab=tags">标签</a>
+      <div class="tb-more" id="tbMore">
+        <button class="tb-more-btn" id="tbMoreBtn" type="button" aria-haspopup="true" aria-expanded="false">更多<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="tb-menu" id="tbMenu" role="menu">
+          <div class="tb-menu-col">
+            <h5>精选专题</h5>
+            <a href="topics/localai.html">本地 AI 与编码</a>
+            <a href="topics/software.html">可安装的软件</a>
+            <a href="topics/toolchain.html">建站、服务器与开发</a>
+            <a href="topics/system.html">ROM、移植与跨系统</a>
+            <a href="topics/pissarro.html">MT6877 设备</a>
+          </div>
+          <div class="tb-menu-col">
+            <h5>常用分类</h5>
+            <a href="cat/?c=ai">AI 与大模型</a>
+            <a href="cat/?c=apps">手机应用</a>
+            <a href="cat/?c=desktop">电脑软件</a>
+            <a href="cat/?c=closed">闭源免费</a>
+            <a href="cat/?c=dev">开发工具与基础设施</a>
+          </div>
+          <div class="tb-menu-col">
+            <h5>索引</h5>
+            <a href="browse.html?tab=use">按用法找</a>
+            <a href="browse.html?tab=tags">标签索引</a>
+            <a href="browse.html?tab=map">分类地图</a>
+            <a href="browse.html?tab=plats">按平台</a>
+            <a href="browse.html?tab=projects">完整清单</a>
+            <a href="browse.html?tab=updates">最近更新</a>
+          </div>
+          <div class="tb-menu-col">
+            <h5>显示</h5>
+            <button type="button" class="tb-menu-act" id="btnCompact">紧凑</button>
+          </div>
+      </div>
+    </nav>
+    <div class="tb-tools">
+      <button class="tbtn tbtn-search" id="btnSearch" type="button" title="全站搜索 (/)"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14"/></svg><span>搜索</span></button>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero main-hero">
+      <div class="hero-l">
+        <div class="eyebrow">OPEN SOURCE · 开源项目收录</div>
+        <h1>个人开发者的<span class="hl">开源资源库</span></h1>
+        <p>收录开源项目与常用工具，按用途分类浏览。</p>
+        <div class="hero-actions">
+          <button class="btn-main" type="button" id="heroSearch">全站搜索</button>
+          <a class="btn-ghost" href="browse.html?tab=use">按用法找</a>
+          <a class="btn-ghost" href="browse.html?tab=updates">最近更新</a>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="blk" id="browseSec" style="scroll-margin-top:70px">
+      <div class="mini-nav">
+        <div class="mn-row"><span class="mn-k">领域</span><div class="mn-items" id="mnDomains"></div></div>
+        <div class="mn-row"><span class="mn-k">平台</span><div class="mn-items" id="mnPlats"></div></div>
+        <div class="mn-row"><span class="mn-k">专题</span><div class="mn-items" id="mnTopics"></div></div>
+      </div>
+    </section>
+
+    
+
+    <div class="toolbar" id="toolbar">
+      <div class="filters" id="filters" role="group" aria-label="快捷筛选">
+        <button class="chip on" data-f="usable" type="button">常用</button>
+        <button class="chip" data-f="all" type="button">全部</button>
+        <button class="chip" data-f="release" type="button">有发布页</button>
+        <button class="chip" data-f="active" type="button">未归档</button>
+        <button class="chip" data-f="recent" type="button">近 30 天更新</button>
+      </div>
+      <div class="sortbar" id="sortBar" role="group" aria-label="排序方式"><span class="sort-k">排序</span><button class="sbtn on" data-s="group" type="button">实用性</button><button class="sbtn" data-s="stars" type="button">星标最多</button><button class="sbtn" data-s="date" type="button">最近更新</button><button class="sbtn" data-s="name" type="button">按名称</button></div>
+    </div>
+    <div class="facet-bar" id="facetBar"></div>
+    <div id="main"></div>
+    <div class="empty" id="empty">没有匹配的项目。</div>
+    <div class="noscript-wrap"><noscript><div style="padding:24px;max-width:900px;margin:0 auto"><h2>fuchen365 · 开发资源库</h2>
+<h3>🤖 AI 与大模型（39）</h3>
+<p><a href="https://github.com/nomic-ai/gpt4all">GPT4All</a> — GPT4All：本地运行开源大模型的一站式桌面应用与运行时，内置模型下载与离线对话，支持本地文档 RAG、API 服务与 Python 绑定，Windows / macOS / L <small>[本地推理与运行时]</small></p>
+<p><a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> — llama.cpp：Georgi Gerganov 发起、ggml 维护的纯 C/C++ 大模型推理引擎，无依赖、支持 CPU/GPU 混合与 1.5~8 bit GGUF 量化， <small>[本地推理与运行时]</small></p>
+<p><a href="https://github.com/ollama/ollama">Ollama</a> — Ollama：把 GGUF / safetensors 模型下载、量化与运行封装成极简 CLI 与本地 API，支持 Llama、DeepSeek、Qwen、Gemma 等主流模型 <small>[本地推理与运行时]</small></p>
+<p><a href="https://github.com/vllm-project/semantic-router">vLLM Semantic Router</a> — vLLM Semantic Router（vLLM-SR）：放在应用与模型之间的开源语义路由决策层，按请求内容在多个模型与算力之间选择或组合，对客户端统一暴露 OpenAI / A <small>[本地推理与运行时]</small></p>
+<p><a href="https://github.com/ggml-org/whisper.cpp">whisper.cpp</a> — whisper.cpp：把 OpenAI Whisper 移植到纯 C/C++，无第三方依赖、支持量化与 CoreML / Vulkan / CUDA 加速，几 MB 的二进制就能 <small>[本地推理与运行时]</small></p>
+<p><a href="https://github.com/Aider-AI/aider">Aider</a> — Aider：终端里的 AI pair programming 工具，把仓库上下文送入模型后直接编辑多个文件、自动运行测试并生成规范的 Git commit，支持几乎全部主流模型与本 <small>[AI 编码 Agent]</small></p>
+<p><a href="https://github.com/anthropics/claude-plugins-official">Claude 官方插件库</a> — Anthropic 官方维护的高质量 Claude Code 插件目录，扩展编码 Agent 能力的第一站。 <small>[AI 编码 Agent]</small></p>
+<p><a href="https://github.com/cline/cline">Cline</a> — Cline：VS Code 扩展形态的自主编码 Agent，能把文件编辑、终端命令、浏览器与 MCP 工具串成任务链，每步操作可人工审批，支持任意 OpenAI 兼容模型与本地模型 <small>[AI 编码 Agent]</small></p>
+<p><a href="https://github.com/deepseek-ai/deepseek-harness">DeepSeek Harness</a> — DeepSeek 官方 Agent 框架：「一切皆插件」的编码智能体运行时，30 万星的现象级项目。 <small>[AI 编码 Agent]</small></p>
+<p><a href="https://github.com/ccch1mneyyy/dsh-Go">dsh-Go</a> — 把 DeepSeek Harness / Claude Code / Codex 等 Agent 装进口袋的手机本机客户端。 <small>[AI 编码 Agent]</small></p>
+<p><a href="https://github.com/dyad-sh/dyad">Dyad</a> — Dyad：本地开源 AI 应用构建器，桌面端直接用自然语言生成、运行和修改全栈应用，数据与密钥都留在本机，可接本地或云端模型，定位是开源版 Lovable / Bolt。 <small>[AI 编码 Agent]</small></p>
+<p><a href="https://github.com/anomalyco/opencode">OpenCode</a> — 开源终端编码 Agent，不绑定单一模型服务商，支持接入多家模型 API、会话管理与工具调用，社区活跃度高。 <small>[AI 编码 Agent]</small></p>
+<h3>📱 手机应用（123）</h3>
+<p><a href="https://github.com/termux/termux-app">Termux</a> — Termux：Android 上的终端模拟器与 Linux 包管理环境，自带 pkg / apt 生态，不用 root 就能装 Python、Node、GCC、Git、SSH 等常 <small>[Android 运行 Linux]</small></p>
+<p><a href="https://github.com/orgsonai/z2term">z2term</a> — Z2Term：无需 root、一个 APK 就能在手机上跑 Alpine / Ubuntu / Arch / Kali Linux，还能带 Linux GUI、SSH/SFTP，甚 <small>[终端与 Linux]</small></p>
+<p><a href="https://github.com/sdex/ActivityManager">ActivityManager</a> — 隐藏 Activity 启动器：发现已安装应用的所有 Activity 并启动它们，可为任意 Activity 创建自定义快捷方式和图标，还能用 Intent Builder 启动 <small>[应用管理与分析]</small></p>
+<p><a href="https://github.com/MuntashirAkon/AppManager">AppManager</a> — 功能最全的 Android 包管理器与应用分析器：可冻结/停用应用与组件、管理权限、查看签名与证书、分析追踪器和库依赖、批量备份 APK、导出应用数据，支持 root 与 Shiz <small>[应用管理与分析]</small></p>
+<p><a href="https://github.com/samolego/Canta">Canta</a> — Canta：借助 Shizuku 免 Root 卸载系统预装应用，支持去膨胀配置、批量卸载与卸载记录。 <small>[应用管理与分析]</small></p>
+<p><a href="https://github.com/aistra0528/Hail">Hail</a> — Hail（雹）：通过 Shizuku、Dhizuku 或 root 权限冻结、隐藏、停用与卸载应用，界面清爽无广告，适合压制后台常驻与预装应用。 <small>[应用管理与分析]</small></p>
+<p><a href="https://github.com/LibChecker/LibChecker">LibChecker</a> — 查看设备里每个 App 用了哪些原生库（.so）的工具：分析已装应用、APK、分包，展示库匹配规则、签名信息、权限、组件和版本变化。查隐私 SDK、看库依赖必备。 <small>[应用管理与分析]</small></p>
+<p><a href="https://github.com/ReVanced/revanced-manager">revanced-manager</a> — 在 Android 上管理 ReVanced 补丁与安装的应用，免电脑给常用 App 打去广告与功能补丁。 <small>[应用管理与分析]</small></p>
+<p><a href="https://github.com/d4rken-org/sdmaid-se">SD Maid SE</a> — SD Maid SE：Android 存储清理与维护工具，支持占用分析、残留清理、应用管理与定时任务。 <small>[应用管理与分析]</small></p>
+<p><a href="https://github.com/LawnchairLauncher/lawnchair">Lawnchair</a> — Lawnchair：基于 Launcher3 的类原生桌面，带 Pixel 风格与丰富的集成。 <small>[桌面与启动器]</small></p>
+<p><a href="https://github.com/NeoApplications/Neo-Launcher">Neo Launcher</a> — Neo Launcher：类原生风格的桌面，可搭配 Neo Store 使用。 <small>[桌面与启动器]</small></p>
+<p><a href="https://github.com/rumboalla/apkupdater">APKUpdater</a> — APKUpdater：老牌开源应用更新检查器，3.x 用 Jetpack Compose + Flow + WorkManager 重写；聚合 APKMirror、Aptoide、 <small>[类原生生态与工具]</small></p>
+<h3>💻 电脑软件（78）</h3>
+<p><a href="https://github.com/audacity/audacity">Audacity</a> — Audacity：多轨音频录制与编辑软件，支持降噪、剪切、混音、插件与批量导出，播客和配音常用。 <small>[影音播放与剪辑]</small></p>
+<p><a href="https://github.com/HandBrake/HandBrake">HandBrake</a> — HandBrake：开源视频转码工具，内置设备预设、批量队列与硬件加速，把大体积视频压到合适大小。 <small>[影音播放与剪辑]</small></p>
+<p><a href="https://github.com/iina/iina">IINA</a> — IINA：macOS 上的现代播放器，基于 mpv 内核，支持画中画、触控栏、在线字幕与原生界面。 <small>[影音播放与剪辑]</small></p>
+<p><a href="https://github.com/KDE/kdenlive">Kdenlive</a> — Kdenlive：KDE 出品的非线性视频编辑器，多轨时间线、特效、代理剪辑与批量渲染一应俱全。 <small>[影音播放与剪辑]</small></p>
+<p><a href="https://github.com/mifi/lossless-cut">LosslessCut</a> — LosslessCut：基于 FFmpeg 的无损音视频剪切工具，几秒完成切割与合并，不重新编码、不损失画质。 <small>[影音播放与剪辑]</small></p>
+<p><a href="https://github.com/lyswhut/lx-music-desktop">LX Music</a> — LX Music：洛雪音乐桌面版，支持多音源搜索播放、歌单管理与歌词下载，界面简洁无广告。 <small>[影音播放与剪辑]</small></p>
+<p><a href="https://github.com/mpv-player/mpv">mpv</a> — mpv：轻量高性能播放器，硬件解码、画质算法与脚本扩展齐全，适合替代重型播放器或配合前端使用。 <small>[影音播放与剪辑]</small></p>
+<p><a href="https://github.com/maotoumao/MusicFreeDesktop">MusicFree</a> — MusicFree：插件化音乐播放器，通过插件接入不同音源，支持歌词、歌单与本地音乐管理。 <small>[影音播放与剪辑]</small></p>
+<p><a href="https://github.com/obsproject/obs-studio">OBS Studio</a> — OBS Studio：直播与录屏工具，多场景切换、多来源叠加、滤镜与插件生态完善，可推流到各平台。 <small>[影音播放与剪辑]</small></p>
+<p><a href="https://github.com/ruffle-rs/ruffle">Ruffle</a> — Ruffle：Rust 写的 Flash Player 模拟器，浏览器里用 WASM、桌面用原生窗口直接跑老 SWF 动画与游戏，是 Flash 退役后的事实续命方案。 <small>[Rust 应用与系统]</small></p>
+<p><a href="https://github.com/mltframework/shotcut">Shotcut</a> — Shotcut：开源视频剪辑软件，支持多轨道、4K 代理剪辑、滤镜与字幕，界面直观、上手快。 <small>[影音播放与剪辑]</small></p>
+<p><a href="https://github.com/videolan/vlc">VLC</a> — VLC：几乎通吃所有音视频格式与网络串流的开源播放器，支持字幕、倍速、投屏与插件，Windows / macOS / Linux 均可用。 <small>[影音播放与剪辑]</small></p>
+<h3>🔒 闭源免费（41）</h3>
+<p><a href="https://cursor.com/">Cursor</a> — Cursor：基于 VS Code 分支打造的 AI 代码编辑器，主打 Tab 多行补全、Composer / Agent 跨文件改代码、代码库索引问答与 MCP 工具调用；闭源， <small>[AI 编码与开发]</small></p>
+<p><a href="https://www.trae.cn/">Trae</a> — Trae：字节跳动推出的 AI 原生 IDE，基于 VS Code 生态，支持 Builder 模式整项目生成、多文件编辑、终端与上下文引用，国内版可直连豆包等模型；桌面端闭源，个 <small>[AI 编码与开发]</small></p>
+<p><a href="https://windsurf.com/">Windsurf</a> — Windsurf：原 Codeium 团队打造的 AI 代码编辑器，以 Cascade 智能体为核心，支持跨文件重构、终端命令执行、上下文自动记忆与预览部署；闭源，提供免费档与付费 <small>[AI 编码与开发]</small></p>
+<p><a href="https://comate.baidu.com/">文心快码</a> — 文心快码（Comate）：百度的 AI 编码助手，支持 VS Code / JetBrains 插件与独立 IDE，提供代码补全、自然语言生成代码、单测与注释生成、代码审查和智能体 <small>[AI 编码与开发]</small></p>
+<p><a href="https://www.codebuddy.cn/">腾讯 CodeBuddy</a> — 腾讯 CodeBuddy：腾讯云推出的 AI 编程助手，提供 IDE 插件与独立 IDE，支持代码补全、对话、多文件修改、工程理解与 Craft 智能体，个人可免费使用基础额度，闭 <small>[AI 编码与开发]</small></p>
+<p><a href="https://lingma.aliyun.com/">通义灵码</a> — 通义灵码：阿里云的通义代码大模型编码助手，提供 VS Code / JetBrains 插件与独立 IDE，支持行间补全、智能问答、仓库级理解、单元测试生成与研发智能体，个人版免费 <small>[AI 编码与开发]</small></p>
+<p><a href="https://www.kimi.com/products/kimi-work">Kimi Work</a> — Kimi Work：月之暗面的 Kimi 桌面客户端 Work 模式，挂载本地文件夹读写文件、运行 Python / Shell 并自动操作网页，提供目标模式、插件中心与定时任务； <small>[桌面 AI 工作台]</small></p>
+<p><a href="https://www.workbuddy.cn/">WorkBuddy</a> — WorkBuddy：腾讯的桌面 AI 工作客户端，围绕本地文件夹执行任务，可读写文件、跑终端与浏览器，支持技能、MCP 与定时任务；Windows / macOS / Linux  <small>[桌面 AI 工作台]</small></p>
+<p><a href="https://qwenwork.cn/download">千问办公</a> — 千问办公（QwenWork）：阿里的桌面 AI 工作客户端，围绕本地文件与文件夹生成报告、演示稿与网页，带技能、连接器与定时任务，支持 Windows / macOS，提供免费额度 <small>[桌面 AI 工作台]</small></p>
+<p><a href="https://www.coze.cn/">扣子桌面端</a> — 扣子桌面端：字节跳动的扣子 PC 客户端，授权后让 Agent 处理本地文件与办公软件，也可分配云端服务器或云手机执行代码与移动流程，支持 Windows / macOS 免费使用 <small>[桌面 AI 工作台]</small></p>
+<p><a href="https://work.n.cn/">纳米 Work</a> — 纳米 Work：360 的 AI 智能体工作客户端，支持多模型调度与专家分工，覆盖文档、演示、数据分析与定时任务，提供 Windows / macOS 与信创版本；有免费体验额度。 <small>[桌面 AI 工作台]</small></p>
+<p><a href="https://www.doubao.com/download/desktop">豆包工作</a> — 豆包工作：字节跳动的豆包 PC 客户端工作模式，可在独立虚拟桌面操作电脑与浏览器，处理文档、表格、PPT 与网页搭建，支持技能与定时任务；基础功能免费，高阶能力按订阅。 <small>[桌面 AI 工作台]</small></p>
+<h3>🛠️ 开发工具与基础设施（105）</h3>
+<p><a href="https://github.com/alacritty/alacritty">Alacritty</a> — Alacritty：极简的 GPU 加速终端，OpenGL 渲染、启动快、配置简单，专注把终端本身做好。 <small>[Rust 应用与系统]</small></p>
+<p><a href="https://github.com/aria2/aria2">aria2</a> — 轻量多线程下载器，支持 HTTP/HTTPS、BT 与 Metalink，命令行或配合前端都能跑。 <small>[下载与传输]</small></p>
+<p><a href="https://github.com/atuinsh/atuin">atuin</a> — 本地优先的 Shell 历史记录与检索工具，可跨机器同步，按目录、退出码与时长回放命令。 <small>[命令行与终端效率]</small></p>
+<p><a href="https://github.com/imsnif/bandwhich">bandwhich</a> — 按进程实时查看网络带宽占用，找出哪个程序在跑流量，也能看到连接对端。 <small>[命令行与终端效率]</small></p>
+<p><a href="https://github.com/sharkdp/bat">bat</a> — cat 的替代：自动语法高亮、行号、Git 改动标记，还能直接接分页器，看代码和日志更省力。 <small>[命令行与终端效率]</small></p>
+<p><a href="https://github.com/ClementTsang/bottom">bottom</a> — 终端系统监控：CPU、内存、磁盘、网络与进程一屏看完，支持鼠标与自定义布局。 <small>[命令行与终端效率]</small></p>
+<p><a href="https://github.com/dandavison/delta">delta</a> — 给 git diff、blame、grep 输出加语法高亮与并排视图，长补丁读起来不再费眼。 <small>[命令行与终端效率]</small></p>
+<p><a href="https://github.com/bootandy/dust">dust</a> — du 的可视化替代：按占用大小排序的树状图，一眼看出哪个目录最占地。 <small>[命令行与终端效率]</small></p>
+<p><a href="https://github.com/eza-community/eza">eza</a> — ls 的现代替代，支持图标、树状目录、Git 状态列与超链接，输出比传统 ls 清楚。 <small>[命令行与终端效率]</small></p>
+<p><a href="https://github.com/sharkdp/fd">fd</a> — find 的简化替代：语法更短、默认忽略隐藏与 gitignore 条目，并行遍历速度快。 <small>[命令行与终端效率]</small></p>
+<p><a href="https://github.com/junegunn/fzf">fzf</a> — 命令行模糊查找器：把管道、文件、历史记录接进来，几键筛出目标，几乎能和任何命令行工具配合。 <small>[命令行与终端效率]</small></p>
+<p><a href="https://github.com/cli/cli">GitHub CLI</a> — GitHub 官方命令行：issue、PR、Release、Actions、仓库管理一条命令搞定，脚本化协作 GitHub 的标准工具。 <small>[命令行与终端效率]</small></p>
+<h3>🧩 Root 与系统模块（40）</h3>
+<p><a href="https://github.com/topjohnwu/Magisk">Magisk</a> — Magisk —— Android root 的标杆方案：MagiskSU 提供 root、Magisk 模块无侵入修改只读分区、MagiskBoot 解包重打包 boot 镜像、 <small>[Magisk]</small></p>
+<p><a href="https://github.com/Baka-SU/BakaSU">BakaSU</a> — BakaSU（原 ReSukiSU）：KernelSU 的下游分支，加入个人改动，支持非 GKI 和 GKI 1.0 内核，metamodule 模块系统与 App Profile <small>[KernelSU 及分支]</small></p>
+<p><a href="https://github.com/tiann/KernelSU">KernelSU</a> — KernelSU —— 内核级 root 方案：在内核层实现 su 和权限管理，基于 metamodule 的模块系统，不改动 ramdisk，对 GKI 内核友好。是 Magis <small>[KernelSU 及分支]</small></p>
+<p><a href="https://github.com/KOWX712/KernelSU">KernelSU (KOWX712)</a> — KernelSU 的 KOWX712 个人分支，随上游同步并提供定制构建。 <small>[KernelSU 及分支]</small></p>
+<p><a href="https://github.com/KernelSU-Next/KernelSU-Next">KernelSU-Next</a> — KernelSU 的分支续作：保留内核层 su 与权限管理，模块系统改为基于 metamodule 的可插拔架构，支持非 GKI 与 GKI 内核。 <small>[KernelSU 及分支]</small></p>
+<p><a href="https://github.com/SukiSU-Nova/SukiSU-Nova">SukiSU-Nova</a> — SukiSU Nova：从 KernelSU 演化而来的内核级 root 方案，加入 KPM 支持、内置 Zygisk（NyaZygisk，无需单独装）、App Profile 权 <small>[KernelSU 及分支]</small></p>
+<p><a href="https://github.com/bmax121/APatch">APatch</a> — 基于内核补丁的 root 方案：通过 KernelPatch 给内核打补丁拿到 root，不必依赖设备内核源码；支持类似 Magisk 的 APM 模块与可向内核注入代码的 KPM <small>[APatch]</small></p>
+<p><a href="https://github.com/LSPosed/LSPatch">LSPatch</a> — LSPatch：从 LSPosed 延伸的免 root Xposed 框架，通过重打包 APK 注入实现模块功能，适合没有 root 的设备。 <small>[Xposed 框架]</small></p>
+<p><a href="https://github.com/LSPosed/LSPosed">LSPosed</a> — LSPosed Framework：基于 LSPlant 的 ART Hook 框架，以 Riru/Zygisk 模块形式运行，提供与经典 Xposed 一致的 API。不改动 A <small>[Xposed 框架]</small></p>
+<p><a href="https://github.com/Xposed-Modules-Repo/com.luckyzyx.luckytool">LuckyTool</a> — LuckyTool：luckyzyx 开发的 ColorOS / 一加 Xposed 模块，扩展系统设置、通知与界面功能，免费提供。 <small>[Xposed 框架]</small></p>
+<p><a href="https://github.com/AnatolyJacobs/ReLSPosed_CLI">ReLSPosed_CLI</a> — ReLSPosed_CLI：为 ReLSPosed 补上命令行管理接口的分支。 <small>[Xposed 框架]</small></p>
+<p><a href="https://github.com/frknkrc44/HMA-OSS">HMA-OSS</a> — HMA-OSS：Hide My Applist 的 Zygisk 分支，隐藏应用列表、设置项与安装器特征，不依赖 LSPosed。 <small>[Zygisk 实现]</small></p>
+<h3>🪄 HyperOS / MIUI 魔改模块（21）</h3>
+<p><a href="https://github.com/ReChronoRain/HyperCeiler">HyperCeiler</a> — 澎湃 OS 的功能增强模块：在 LSPosed 中启用后开关状态栏、控制中心、桌面文件夹、手势与系统应用的众多定制项；当前基于 HyperOS 3（Android 16）适配，旧版 <small>[HyperOS 系统增强]</small></p>
+<p><a href="https://gitlab.com/mods-center/Apk-Protection-Patch">Apk-Protection-Patch</a> — APK 保护补丁：在 Android 13+ 上移除系统对修改版 / 未签名 APK 的签名校验，让它们能作为系统应用运行；AOSP、HyperOS、ColorOS 等 ROM 通 <small>[Kakashi · HyperOS 魔改]</small></p>
+<p><a href="https://gitlab.com/mods-center/Apk-Signature-Verification-Patch">Apk-Signature-Verification-Patch</a> — 彻底关闭 APK 签名校验：在设备上修改 framework.jar、services.jar 和可选的 miui-services.jar，让修改版应用可以直接安装，不必再装其他 <small>[Kakashi · HyperOS 魔改]</small></p>
+<p><a href="https://gitlab.com/mods-center/ColorOS_Control_Center">ColorOS_Control_Center</a> — ColorOS 风格控制中心：方形可调整大小的磁贴、自由拖拽布局，声音 / 耳机 / 咖啡因磁贴、可调模糊半径、iOS 风格音量面板与动态音乐岛设置；HyperOS 4 适配（Hy <small>[Kakashi · HyperOS 魔改]</small></p>
+<p><a href="https://gitlab.com/mods-center/Enhanced-keyboard-unlocker">Enhanced-keyboard-unlocker</a> — 解锁 MIUI/HyperOS 增强输入法工具栏，让 Gboard 等第三方输入法也能用：常用栏加入助手与笔记快捷，短语面板颜色跟随键盘，修复 Gboard 底栏颜色并减少 Glo <small>[Kakashi · HyperOS 魔改]</small></p>
+<p><a href="https://gitlab.com/mods-center/FPS-Limitation-Patcher">FPS-Limitation-Patcher</a> — FPS 限制解除补丁：安装时直接修改设备上的 PowerKeeper，去掉 MIUI/HyperOS 的帧率上限，让游戏更流畅；支持最高 Android 16。 <small>[Kakashi · HyperOS 魔改]</small></p>
+<p><a href="https://gitlab.com/mods-center/FreeStyle-Control-Center">FreeStyle-Control-Center</a> — 解锁 HyperOS FreeStyle 控制中心：任意磁贴可换成不同样式，媒体播放器可展开，扩展电源菜单（Xiaomi.eu 也可用），新增 5G 与重启 SystemUI 磁贴 <small>[Kakashi · HyperOS 魔改]</small></p>
+<p><a href="https://gitlab.com/mods-center/HyperOS-AOD">HyperOS-AOD</a> — HyperOS 息屏显示与锁屏编辑器魔改：全设备解锁杂志（景深）与动物风格、AI 动态壁纸、更多大号时钟、常亮 / 智能 AOD，并支持 IPS 屏幕。 <small>[Kakashi · HyperOS 魔改]</small></p>
+<p><a href="https://gitlab.com/mods-center/HyperOS-App-Vault">HyperOS-App-Vault</a> — HyperOS 负一屏（App Vault）魔改：解锁高端机小组件与功能，支持在线小组件实时翻译、小组件毛玻璃模糊与模糊强度调节，并扩展主屏小组件。 <small>[Kakashi · HyperOS 魔改]</small></p>
+<p><a href="https://gitlab.com/mods-center/HyperOS-Launcher">HyperOS-Launcher</a> — HyperOS 2/3 桌面魔改（V7.5 为最终版）：小组件堆叠、任意应用超级图标、iOS 风格应用打开动画、图标形状、自适应 Dock 背景、自定义应用名、应用抽屉直接搜索、堆 <small>[Kakashi · HyperOS 魔改]</small></p>
+<p><a href="https://gitlab.com/mods-center/HyperOS-launcher-mod-lite">HyperOS-launcher-mod-lite</a> — HyperOS 桌面魔改的轻量版：面向低端设备优化应用打开动画，支持自定义网格、隐藏应用、堆叠最近任务与选择小组件提供器，保留部分主版本的小组件和性能调整。 <small>[Kakashi · HyperOS 魔改]</small></p>
+<p><a href="https://gitlab.com/mods-center/HyperOS-Package-Installer">HyperOS-Package-Installer</a> — HyperOS 自带包安装器的魔改版：新 UI 展示更完整的应用信息，允许安装系统应用，去掉广告与弹窗，适配 HyperOS 4（5.5.4.0.0 底包）。 <small>[Kakashi · HyperOS 魔改]</small></p>
+<h3>🧰 刷机与系统工具（40）</h3>
+<p><a href="https://github.com/shomykohai/mtk-payloads">mtk-payloads</a> — 给 MTK 下载代理（DA）用的扩展与 payload 集合：包含 V5/XFlash 与 V6/XML 的 DA 扩展、extloader、brom_defuse 等，配合 pe <small>[MTK 刷写、解锁与救砖]</small></p>
+<p><a href="https://github.com/mfdl/MTKAuthBypassQT">MTKAuthBypassQT</a> — MTK BROM 鉴权绕过工具的 Qt C++ 源码：绕过 SLA / DAA 校验后让 mtkclient 等工具直连 BROM，漏洞利用与 payload 思路来自 Chaos <small>[MTK 刷写、解锁与救砖]</small></p>
+<p><a href="https://github.com/bkerler/mtkclient">mtkclient</a> — MTK 平台的底层读写与修复工具：进 BROM / Preloader 模式对分区做读写、备份与擦除，支持 Kamakiri 等漏洞利用与多种 DA 协议；V6 新协议芯片按 RE <small>[MTK 刷写、解锁与救砖]</small></p>
+<p><a href="https://github.com/Shocked-Cat/oppo-mtk-fastboot-unlock">oppo-mtk-fastboot-unlock</a> — OPPO / Realme 联发科机型的 fastboot 解锁思路：在原厂 preloader 基础上改掉锁标志，再用 mtkclient 写回，从而打开 fastboot 并解 <small>[MTK 刷写、解锁与救砖]</small></p>
+<p><a href="https://github.com/shomykohai/penumbra">penumbra</a> — Rust 写的 MTK 刷写与探索工具：支持 V5（XFlash）与 V6（XML）两代协议，可刷写、回读、擦除分区，支持 scatter 刷机与 CLI / TUI；对存在漏洞的 <small>[MTK 刷写、解锁与救砖]</small></p>
+<p><a href="https://github.com/progzone122/umbrage">umbrage</a> — 基于 penumbra v2 内核的跨平台 MTK 图形化工具：把解锁 bootloader、刷机、读分区这些步骤做成向导式界面，不用敲命令；配套的 umbrage-repo 按机 <small>[MTK 刷写、解锁与救砖]</small></p>
+<p><a href="https://github.com/Jz8Root/xiaomi-hyperos-bootloader-unlock">xiaomi-hyperos-bootloader-unlock</a> — 小米联发科机型不走 Mi Unlock、不等 168 小时的解锁整理：用 LK 扫描与 RPMB / seccfg 路径处理，记录 HyperOS 1/2/3 上十余台硬件的验证结 <small>[MTK 刷写、解锁与救砖]</small></p>
+<p><a href="https://gitee.com/geekflashtool/GeekFlashCore">GeekFlashCore</a> — GeekFlashTool 的 .NET 刷写核心库与 CLI：统一封装高通 EDL、MediaTek、SPRD、Fastboot 等芯片级协议，支持 ZIP/OZIP、OFP、O <small>[刷机匣（GeekFlashTool）]</small></p>
+<p><a href="https://gitee.com/geekflashtool/mtk-pt">MtkPt</a> — 一篇解析 MediaTek Legacy 设备 PMT / MPT 分区表的文档：说明 eMMC USER 区末尾 1 MiB 保留区中的主 PT 与镜像 MPT 布局、4 KiB <small>[刷机匣（GeekFlashTool）]</small></p>
+<p><a href="https://gitee.com/geekflashtool/OplusDigestUtils">OplusDigestUtils</a> — 针对 OPPO、realme、一加固件中 Oplus 自定义 Digest MBN/ELF 的 .NET 只读解析器：读取 Digest 头与分区记录，提取分区标签、文件名、权限、 <small>[刷机匣（GeekFlashTool）]</small></p>
+<p><a href="https://gitee.com/geekflashtool/package_mtk_edl">Package_MTK_EDL</a> — 刷机匣（GeekFlashTool）的联发科 EDL 资源包。Config.xml 按品牌与系列列出 MTK 机型对应的 DA1/DA2、Preloader 路径与 BROM 漏洞 <small>[刷机匣（GeekFlashTool）]</small></p>
+<p><a href="https://gitee.com/geekflashtool/package_qualcomm_edl">Package_Qualcomm_EDL</a> — 刷机匣（GeekFlashTool）使用的高通 EDL 资源包。Config.xml 维护品牌、系列、机型对应的 Firehose loader、Digest 与存储类型，打包为  <small>[刷机匣（GeekFlashTool）]</small></p>
+<h3>🔄 跨系统运行（22）</h3>
+<p><a href="https://github.com/AndronixApp/AndronixOrigin">Andronix</a> — Andronix：面向免 root 用户的 Linux on Android 方案，借助 Termux + proot 安装 Ubuntu / Debian / Arch / Ka <small>[Android 运行 Linux]</small></p>
+<p><a href="https://github.com/meefik/linuxdeploy">Linux Deploy</a> — Linux Deploy：在 Android 上一键安装并运行 GNU/Linux 发行版的经典工具，支持 chroot 与 proot、镜像文件或分区安装，可挂载桌面环境并通过  <small>[Android 运行 Linux]</small></p>
+<p><a href="https://github.com/termux/proot-distro">proot-distro</a> — proot-distro：Termux 官方发行的 proot 容器工具，一条命令安装 Ubuntu、Debian、Arch、Alpine、Fedora 等完整发行版，无需 roo <small>[Android 运行 Linux]</small></p>
+<p><a href="https://github.com/termux/termux-x11">Termux:X11</a> — Termux:X11：给 Termux 提供 X11 显示服务的扩展，可把 Xfce / KDE 等 Linux 桌面或单个 X11 应用显示在独立窗口里，配合 proot-dis <small>[Android 运行 Linux]</small></p>
+<p><a href="https://github.com/RoutineMiku/apkstart">apkstart</a> — apkstart：Windows 上的 Android 应用运行器，双击 APK 即安装，应用以独立窗口和桌面图标运行；内置自持的 QEMU 运行时，不依赖 Hyper-V 或 W <small>[电脑运行 Android]</small></p>
+<p><a href="https://github.com/waydroid/waydroid">Waydroid</a> — Waydroid：在 Linux 桌面用容器方式启动完整 Android 系统，基于 LXC 与 Wayland，应用以独立窗口显示，可共享剪贴板与文件，比传统模拟器更接近原生体验 <small>[电脑运行 Android]</small></p>
+<p><a href="https://github.com/The412Banner/Bannerlator">Bannerlator</a> — Bannerlator：面向 Android 8.0+ 的 Windows 应用与游戏运行器，组合 Wine、Box64 / Box86 与图形驱动，提供更轻量的启动器和游戏库管理 <small>[Android 运行 Windows]</small></p>
+<p><a href="https://github.com/Ilya114/Box64Droid">Box64Droid</a> — Box64Droid：一键在 Android 上装好 Box64 / Box86 + Wine + DXVK 的脚本与 rootfs，省去手动配环境，适合在骁龙 / 天玑设备上跑  <small>[Android 运行 Windows]</small></p>
+<p><a href="https://github.com/everettjf/PocketNT">PocketNT</a> — 在 Android 上免虚拟机运行 Windows 程序：ARM64 原生翻译层，把 NT 应用装进口袋。 <small>[Android 运行 Windows]</small></p>
+<p><a href="https://github.com/brunodev85/winlator">Winlator</a> — Winlator：Android 上运行 Windows 应用与游戏的开源方案，基于 Wine 与 Box86 / Box64 做指令翻译，内置 DXVK / Turnip 图形驱 <small>[Android 运行 Windows]</small></p>
+<p><a href="https://github.com/tiann/iDroid">iDroid</a> — 在普通 Android App 里原生运行未修改的 iOS / iPadOS / tvOS：不刷机、不 Root、不做 CPU 模拟，ikernel 通过 seccomp 接管 X <small>[Android 运行 iOS]</small></p>
+<p><a href="https://github.com/dipa-studio/ioswine">ioswine</a> — 在已 root 的 arm64 Android 上原生运行未修改 iOS 应用的兼容层：应用与 Apple 自带框架照常运行，只替换底层的 XNU 系统调用、Mach IPC 与系 <small>[Android 运行 iOS]</small></p>
+<h3>🧩 AOSP 与类原生（2）</h3>
+<p><a href="https://github.com/BiTGApps/BiTGApps">BiTGApps</a> — BiTGApps：给类原生系统准备的精简 GApps 包。 <small>[类原生生态组件]</small></p>
+<p><a href="https://github.com/opengapps/opengapps">Open GApps</a> — Open GApps：老牌 GApps 打包项目，按平台、架构与包体大小提供多个版本。 <small>[类原生生态组件]</small></p>
+<h3>🧪 设备内核与设备树（48）</h3>
+<p><a href="https://github.com/pissarro-development/android_kernel_xiaomi_pissarro-hydrogen">android_kernel_xiaomi_pissarro-hydrogen</a> — Hydrogen Kernel 在 pissarro（MT6877）上的内核源码仓库，用于编译自定义内核。 <small>[pissarro（天玑920）内核]</small></p>
+<p><a href="https://github.com/Rely-xcy/android_kernel_xiaomi_pissarro_rely">android_kernel_xiaomi_pissarro_rely</a> — 基于 Hydrogen 4.14.357 的 pissarro 定制内核：集成 BakaSU 内核侧 Root、SUSFS v2.4.0、Baseband-guard 防写入、BB <small>[pissarro（天玑920）内核]</small></p>
+<p><a href="https://github.com/Rely-xcy/android_kernel_xiaomi_pissarro_stock">android_kernel_xiaomi_pissarro_stock</a> — 小米官方 pissarro-s-oss 4.14.186 内核源码的未修改镜像，仅供构建参考；附带 CI 配置，适合作为 4.14 内核基线与差异对照。 <small>[pissarro（天玑920）内核]</small></p>
+<p><a href="https://github.com/wosnxn123/android_kernel_xiaomi_pissarro-hydrogen">Hydrogen-Kernel-Source</a> — Hydrogen 内核针对 MT6877（天玑920）的源码树。 <small>[pissarro（天玑920）内核]</small></p>
+<p><a href="https://github.com/MDYY1/kernel_xiaomi_mt6877">kernel_xiaomi_mt6877</a> — 包含 pissarro（MT6877 / 天玑920）与 agate / ares（MT6893）分支的内核源码；想在 4.14 基线上加功能或逐项对照，可以从 pissarro  <small>[pissarro（天玑920）内核]</small></p>
+<p><a href="https://github.com/pissarro-dev/kernel_xiaomi_mt6877">kernel_xiaomi_mt6877</a> — pissarro（天玑 920 / MT6877）的内核源码树，同时带 agate / ares 分支；是给本机编译自定义内核、打 KernelSU 与 SuSFS 补丁的基础参考 <small>[pissarro（天玑920）内核]</small></p>
+<p><a href="https://github.com/AbzRaider/kernel_xiaomi_pissarro">kernel_xiaomi_pissarro</a> — Azrael Kernel —— 针对 pissarro / pissarro-IN 的第三方自定义内核，主打性能优化与可调参数。 <small>[pissarro（天玑920）内核]</small></p>
+<p><a href="https://github.com/sujithmax/pissarro_kernel">pissarro_kernel</a> — 另一位开发者维护的 pissarro 内核开发仓库，用于实验和编译自定义内核。 <small>[pissarro（天玑920）内核]</small></p>
+<p><a href="https://github.com/AbzRaider/kernel_realme_mt6877">kernel_realme_mt6877</a> — 面向 realme MT6877 机型的 Azrael 自定义内核，基于 Android 13 RUI4。 <small>[天玑920 同级机型]</small></p>
+<p><a href="https://github.com/Kartik-91/realme-mt6877-4.14-to-4.19-changes">realme-mt6877-4.14-to-4.19-changes</a> — realme 9 Pro+ 5G（天玑920）从 Android 12 的 4.14 内核到 Android 13 的 4.19 内核的改动对照树；提交明确标注「Kernel Ch <small>[天玑920 同级机型]</small></p>
+<p><a href="https://github.com/realme-kernel-opensource/realme_9pro-plus_narzo50pro-5g-AndroidT-kernel-source">realme_9pro-plus_narzo50pro-5g-AndroidT-kernel-source</a> — realme 9 Pro+ / Narzo 50 Pro 5G（天玑920 / MT6877）的官方 Android T 内核源码。 <small>[天玑920 同级机型]</small></p>
+<p><a href="https://github.com/xiaomi-mediatek-devs/android_kernel_xiaomi_mt6877">android_kernel_xiaomi_mt6877</a> — ruby（Redmi Note 12 Pro 5G，天玑1080）的 4.19 内核源码，带 ruby_defconfig、屏幕驱动与 HWID 驱动。 <small>[ruby（天玑1080 / 7050）]</small></p>
+<h3>📦 设备 ROM 与固件（13）</h3>
+<p><a href="https://github.com/samrth012/aosp_pissarro">aosp_pissarro</a> — pissarro 的类原生卡刷包发布页：包含 SuperiorOS 13 / 14 的 GApps 与 Vanilla 版本，适合想换轻量原生系统的用户。 <small>[pissarro 类原生 ROM]</small></p>
+<p><a href="https://github.com/pissarro-development/AxionOS-Releases">AxionOS-Releases</a> — 由 z3rokwq 维护的 AxionOS 在 pissarro 上的非官方构建发布页。AxionOS 是一个较新的类原生 ROM，主打干净、流畅与现代 Material 设计。 <small>[pissarro 类原生 ROM]</small></p>
+<p><a href="https://github.com/pissarro-development/BlissROM-Releases">BlissROM-Releases</a> — 由 z3rokwq 维护的 BlissROM 在 pissarro 上的非官方构建发布页。BlissROM 以流畅动画、主题自定义和独特交互细节著称的类原生 ROM。 <small>[pissarro 类原生 ROM]</small></p>
+<p><a href="https://github.com/pissarro-development/crDroid-Releases">crDroid-Releases</a> — 由 z3rokwq 维护的功能丰富类原生 ROM crDroid 在 pissarro 上的非官方构建发布页。crDroid 在 LineageOS 基础上加入大量自定义选项，主打 <small>[pissarro 类原生 ROM]</small></p>
+<p><a href="https://github.com/pissarro-development/LineageOS-Releases">LineageOS-Releases</a> — 由 z3rokwq 维护的老牌类原生 ROM LineageOS 在 pissarro 上的非官方构建发布页。LineageOS 是公认最纯净、最稳定的类原生系统之一，默认不带谷歌 <small>[pissarro 类原生 ROM]</small></p>
+<p><a href="https://github.com/pissarro-development/PixelOS-Releases">PixelOS-Releases</a> — 由 z3rokwq 维护的 PixelOS 红米 Note 11 Pro（pissarro）非官方构建发布页，含 Releases 下载、问题追踪和 Telegram 推送。Pix <small>[pissarro 类原生 ROM]</small></p>
+<p><a href="https://github.com/pissarro-development/HydrogenKernel-Releases">HydrogenKernel-Releases</a> — 由 z3rokwq 维护的 Hydrogen Kernel 在 pissarro 上的编译发布页。Hydrogen 是这台机子上较活跃的自定义内核，常用来配合 root / KSU <small>[pissarro 自定义内核]</small></p>
+<p><a href="https://github.com/StabilityBrickOS/ofrp-pissarro">ofrp-pissarro</a> — pissarro（Redmi Note 11 Pro/Pro+ 5G、小米 11i / 11i HyperCharge）的 OrangeFox Recovery 设备树（fox_1 <small>[Recovery 与刷机]</small></p>
+<p><a href="https://github.com/as6l/pissarro-skyward">pissarro-skyward</a> — Skyward Recovery 的 pissarro 适配版（Rust 从零编写）：支持双系统、图案/密码解密 data、刷机包安装、在线更新、备份恢复、MTP/adb 与终端； <small>[Recovery 与刷机]</small></p>
+<p><a href="https://github.com/cherrybsd/Pissarro-TWRP">Pissarro-TWRP</a> — pissarro 的 TWRP 3.7.1_12 成品镜像发布页：提供去掉 AVB 与加密的 boot.img 和 TWRP ramdisk，适配 Android 13 的 MIU <small>[Recovery 与刷机]</small></p>
+<p><a href="https://github.com/pjgowtham/recovery_device_xiaomi_pissarro">recovery_device_xiaomi_pissarro</a> — pissarro / Redmi Note 11 Pro 系列的 TWRP Recovery 设备树，用来编译第三方 Recovery（刷机、备份、救砖用）。 <small>[Recovery 与刷机]</small></p>
+<p><a href="https://github.com/ShazuxD/recovery_releases-pissarro">recovery_releases-pissarro</a> — pissarro / 小米 11i 的第三方 Recovery 成品发布页：提供 OrangeFox R12.0 非官方镜像与卡刷包，覆盖 Android 13 至 Android <small>[Recovery 与刷机]</small></p>
+<p>启用 JavaScript 可获得搜索、筛选与排序体验。</p></div></noscript></div>
+
+    <footer>
+      <div>fuchen365 · 开发资源库 <span class="foot-contact">交流群 <a class="foot-qq" href="mqqwpa://im/chat?chat_type=group&uin=1138777066&version=1" title="点击加入 QQ 群">1138777066</a> <a class="foot-mail" href="mailto:fuchen365@qq.com" title="发送邮件">邮箱 fuchen365@qq.com</a></span></div>
+      <a class="gh-link" href="https://github.com/fuchen365" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2.01-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.43.88.09-.66.4-1.26.87-1.57-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.76.12 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
+        GitHub @fuchen365
+      </a>
+    </footer>
+  </main>
+</div>
+
+<div class="backtop" id="backtop" title="回到顶部">↑</div>
+
+<script src="data.js?v=5b9c0045"></script>
+<script src="assets/cards.js?v=4be95768"></script>
+<script>
+
+const SECTIONS=[
+  {id:"ai",key:"ai",ic:"🤖",title:"AI 与大模型",d:"本地推理、模型微调、Agent 框架、文档解析与 AI 客户端。"},
+  {id:"apps",key:"apps",ic:"📱",title:"手机应用",d:"Android 应用：输入法、通讯、浏览器、影音、阅读、文件、安全与系统工具。"},
+  {id:"desktop",key:"desktop",ic:"💻",title:"电脑软件",d:"Windows / macOS / Linux 桌面软件：影音、图形、办公、系统工具、下载、安全与装机维护。"},
+  {id:"closed",key:"closed",ic:"🔒",title:"闭源免费",d:"闭源但可免费使用的软件，与开源项目分开列示。"},
+  {id:"dev",key:"dev",ic:"🛠️",title:"开发工具与基础设施",d:"命令行与终端效率、构建与版本发布、前端与语言生态、逆向分析、容器与监控。"},
+  {id:"build",key:"build",ic:"🧱",title:"App 开发 · 建站 · 服务器",d:"App 与跨端开发、静态站点与文档框架、建站程序、后端框架与内容工具。"},
+  {id:"modules",key:"modules",ic:"🧩",title:"Root 与系统模块",d:"Magisk / KernelSU / APatch 等 root 方案、Zygisk / LSPosed 框架与功能模块。"},
+  {id:"mods",key:"mods",ic:"🪄",title:"HyperOS / MIUI 魔改模块",home:false,d:"HyperCeiler 等系统增强与 Kakashi 魔改模块合集。"},
+  {id:"tools",key:"tools",ic:"🧰",title:"刷机与系统工具",home:false,d:"MTK 刷写、解锁与救砖，镜像解包与重签名，内核编译与刷机匣。"},
+  {id:"crossos",key:"crossos",ic:"🔄",title:"跨系统运行",home:false,d:"Android 运行 Windows / Linux / iOS / HarmonyOS，iOS 运行 Android，电脑运行 Android。"},
+  {id:"aosp",key:"aosp",ic:"🧩",title:"AOSP 与类原生",home:false,d:"AOSP 生态：GApps 安装包与类原生配套组件。"},
+  {id:"kernel",key:"kernel",ic:"🧪",title:"设备内核与设备树",home:false,d:"同平台机型的 4.14 / 4.19 内核源码、6.x GKI、设备树、固件转储与主线 Linux 移植。"},
+  {id:"roms",key:"roms",ic:"📦",title:"设备 ROM 与固件",home:false,d:"pissarro 类原生 ROM、自定义内核与第三方 Recovery 发布。"}
+];
+/* 一级领域 → 二级分类 → 三级分组：让访客从「我要做什么」逐层往下走 */
+const DOMAINS=[
+  {id:"ai",ic:"🤖",name:"AI 与大模型",desc:"本地推理、模型微调、Agent、RAG 与 AI 客户端",cats:["ai"]},
+  {id:"app",ic:"🧩",name:"应用与生态",desc:"手机应用、电脑软件与闭源免费工具",cats:["apps", "desktop", "closed"]},
+  {id:"dev",ic:"🛠️",name:"开发与建站",desc:"命令行与开发工具、App 开发与建站框架",cats:["dev", "build"]}
+];
+// 固定锚点映射（基于包含跨分类收录后的子分类顺序）
+const SUB_ORDER={"ai":["本地推理与运行时","AI 编码 Agent","Agent 编排与自动化","自主 Agent 与浏览器执行","模型框架与微调","文档解析与 RAG","AI 工作台与客户端","语音与生成"],"dev":["命令行与终端效率","构建、版本与发布","开发工具链","前端框架与库","Python 生态","编程语言与运行时","库、框架与运行时","网页应用与可视化","逆向分析与调试","容器与构建","安全与密钥","数据与分析","监控与可观测","GitHub 工具","学习资料与开发者服务"],"build":["Android 开发与基础组件","跨平台 App 开发","静态站点与博客","文档站框架","建站程序与 CMS","后端框架与微服务","HTML / CSS 增强","内容创作与知识库"],"closed":["AI 编码与开发","桌面 AI 工作台","开发与 API 工具","AI 助手与客户端","桌面效率与工具","小众精品","Android 系统与工具","Android 应用与浏览"],"desktop":["影音播放与剪辑","图形与设计","办公与阅读","笔记与知识","系统与效率","截图与录屏","文件与磁盘","下载与传输","网络与安全","装机与维护","远程与串流","开发与数据库"],"apps":["终端与 Linux","应用管理与分析","桌面与启动器","应用安装与更新","输入法","浏览器","通讯与短信","日历","时钟","录音与语音","图库与相册","照片整理与智能相册","阅读与资讯","音乐播放","播客与音频","视频播放","天气","计算器","记账","健康与睡眠","地图与出行","知识管理与笔记","备份与同步","文件管理","文件传输","下载与传输","加密与隐写","安全与密码","网络与代理","链接清理","AI 助手与客户端","游戏与游戏空间","实用工具"],"tools":["MTK 刷写、解锁与救砖","刷机匣（GeekFlashTool）","内核构建与 root 工具","镜像解包、打包与签名","Recovery 与刷机","刷机与调试"],"crossos":["Android 运行 Linux","电脑运行 Android","Android 运行 Windows","Android 运行 iOS","iOS 运行 Android","Android 运行 HarmonyOS"],"aosp":["AOSP 源码与参考实现","类原生 ROM 源码清单","系统应用源码","类原生生态组件"],"mods":["HyperOS 系统增强","Kakashi · HyperOS 魔改","Kakashi · MIUI 旧版 Mod"],"modules":["Magisk","KernelSU 及分支","APatch","Xposed 框架","Zygisk 实现","内核级隐藏（SuSFS）","VFS 路径重定向","性能与频率调节","安装器模块","桌面与系统界面","多任务与侧边栏","系统动画美化","来电与通知","小米推送","小米云服务","小米 AI 适配","钱包与登录适配"],"kernel":["pissarro（天玑920）内核","天玑920 同级机型","ruby（天玑1080 / 7050）","6.x GKI 与设备树","MT6877 官方内核源","MT6877 设备树与恢复","MT6877 固件与转储","主线 Linux 与底层固件","其他平台内核源码"],"roms":["pissarro 类原生 ROM","pissarro 自定义内核","Recovery 与刷机"]};
+const subRank=(key,sub)=>{const o=SUB_ORDER[key];const i=o?o.indexOf(sub):-1;return i<0?999:i};
+const SUB_ANCHORS={};
+SECTIONS.forEach(sec=>{
+  const subs=[]; itemsFor(sec.key).forEach(a=>{const sb=subOf(a,sec.key);if(!subs.includes(sb))subs.push(sb)});
+  subs.sort((a,b)=>subRank(sec.key,a)-subRank(sec.key,b));
+  SUB_ANCHORS[sec.key]={};
+  subs.forEach((sub,i)=>SUB_ANCHORS[sec.key][sub]=`sub-${sec.key}-${i}`);
+});
+
+let FILTER=(typeof ONLY!=='undefined'&&ONLY)?'all':'usable';
+function matchFilter(a){
+  if(FILTER==='usable')return ['phone','pc','web','read'].includes(a.use);
+  if(FILTER==='release')return !a.no_release;
+  if(FILTER==='fdroid')return !!a.fdroid;
+  if(FILTER==='active')return !a.archived;
+  if(FILTER==='recent')return (a.update||'')>=new Date(Date.now()-30*864e5).toISOString().slice(0,10);
+  return true;
+}
+document.getElementById('filters').addEventListener('click',e=>{
+  const b=e.target.closest('.chip'); if(!b)return;
+  FILTER=b.dataset.f;
+  document.querySelectorAll('#filters .chip').forEach(c=>c.classList.toggle('on',c===b));
+  render(searchEl.value);
+});
+document.querySelectorAll('#filters .chip').forEach(c=>c.classList.toggle('on',c.dataset.f===FILTER));
+let SORT_MODE=['group','stars','date','name'].includes(localStorage.getItem('fc_sort'))?localStorage.getItem('fc_sort'):'group';
+const SORT_LIMIT=36;
+let sortShown=SORT_LIMIT;
+const SORT_TITLES={stars:'按星标排序',date:'按更新时间排序',name:'按名称排序'};
+const SORT_HINTS={stars:'星标从高到低',date:'更新从新到旧',name:'名称 A → Z'};
+const SORT_ICONS={stars:'★',date:'◷',name:'Aa'};
+const byStars=(a,b)=>((b.stars||0)-(a.stars||0))||(b.update||'').localeCompare(a.update||'')||byDev(a,b);
+const byDate=(a,b)=>(b.update||'').localeCompare(a.update||'')||((b.stars||0)-(a.stars||0))||byDev(a,b);
+const byName=(a,b)=>String(a.name||'').localeCompare(String(b.name||''),'zh-Hans-CN');
+const SORTERS={stars:byStars,date:byDate,name:byName};
+const USE_RANK={phone:0,pc:1,web:2,read:3,setup:4,flash:5,code:6};
+const byUseful=(a,b)=>((USE_RANK[a.use]===undefined?9:USE_RANK[a.use])-(USE_RANK[b.use]===undefined?9:USE_RANK[b.use]))
+  ||((b.stars||0)-(a.stars||0))||(b.update||'').localeCompare(a.update||'')||byDev(a,b);
+/* devRank / byDev 由 cards.js 全局提供 */
+const CURATED_LIMIT=8;
+const EXPANDED=new Set(JSON.parse(localStorage.getItem('fc_expanded')||'[]'));
+const saveExpanded=()=>localStorage.setItem('fc_expanded',JSON.stringify([...EXPANDED]));
+const curatedOrder=byUseful;
+
+function render(q=''){
+  q=q.trim().toLowerCase();
+  const main=document.getElementById('main');
+  const isCat=typeof ONLY!=='undefined'&&!!ONLY;
+  let shown=0, html='';
+  if(SORT_MODE!=='group'&&!isCat){
+    const seen=new Set(), list=[];
+    SECTIONS.filter(sec=>sec.home!==false).forEach(sec=>{
+      itemsFor(sec.key).forEach(a=>{
+        if(seen.has(a.full))return;
+        if((q||matchFilter(a))&&matchFacets(a)&&(!q||a.dataText.includes(q))){seen.add(a.full);list.push(a)}
+      });
+    });
+    list.sort(SORTERS[SORT_MODE]||byDev);
+    shown=list.length;
+    const slice=list.slice(0,sortShown);
+    main.innerHTML=`<section id="sorted" class="sec">
+      <div class="sec-head"><div class="ic">${SORT_ICONS[SORT_MODE]}</div><h2>${SORT_TITLES[SORT_MODE]}<small class="sort-hint"> · ${SORT_HINTS[SORT_MODE]}</small></h2></div>
+      <p class="sec-desc">按当前筛选条件统一排序。</p>
+      ${slice.length?`<div class="cards">${slice.map(a=>cardHTML(a,'')).join('')}</div>`:'<div class="empty" style="display:block;padding:24px">没有匹配的项目</div>'}
+      ${list.length>sortShown?'<div class="sec-more"><button class="more-btn" id="sortMore" type="button">显示更多</button></div>':''}
+    </section>`;
+    document.body.classList.add('by-sort');
+    document.getElementById('empty').style.display=(q&&shown===0)?'block':'none';
+    requestAnimationFrame(updateSpy);
+    return;
+  }
+  document.body.classList.remove('by-sort');
+  SECTIONS.filter(sec=>isCat||sec.home!==false).forEach(sec=>{
+    const all=itemsFor(sec.key).filter(a=>(q||matchFilter(a))&&matchFacets(a)&&(!q||a.dataText.includes(q)));
+    shown+=all.length;
+    if((q||facetActive()||FILTER!=='all')&&!all.length)return;
+    const expanded=isCat||!!q||facetActive()||EXPANDED.has(sec.id);
+    let bodyHTML='';
+    if(expanded&&SORT_MODE!=='group'){
+      bodyHTML=`<div class="cards">${all.slice().sort(SORTERS[SORT_MODE]).map(a=>cardHTML(a,sec.key)).join('')}</div>`;
+    }else if(expanded){
+      const groups={};
+      all.forEach(a=>{const sb=subOf(a,sec.key);(groups[sb]=groups[sb]||[]).push(a)});
+      Object.keys(groups).sort((a,b)=>subRank(sec.key,a)-subRank(sec.key,b)).forEach(sub=>{
+        const cards=groups[sub].slice().sort(byUseful).map(a=>cardHTML(a,sec.key)).join('');
+        const anchor=SUB_ANCHORS[sec.key][sub]||`sub-${sec.key}-${sub}`;
+        const n=groups[sub].length;
+        bodyHTML+=`<div class="subgroup" id="${anchor}">
+          <div class="sub-head"><h3>${esc(sub)}</h3><span class="line"></span></div>
+          <div class="cards">${cards}</div>
+        </div>`;
+      });
+    }else{
+      const pick=all.slice().sort(curatedOrder).slice(0,CURATED_LIMIT);
+      bodyHTML=`<div class="cards">${pick.map(a=>cardHTML(a,sec.key)).join('')}</div>`;
+    }
+    let more='';
+    if(!q&&!isCat&&all.length>CURATED_LIMIT){
+      more=expanded
+        ? `<div class="sec-more"><button class="more-btn" data-sec="${sec.id}" data-act="collapse" type="button">收起</button></div>`
+        : `<div class="sec-more"><button class="more-btn" data-sec="${sec.id}" data-act="expand" type="button">展开全部</button></div>`;
+    }
+    const icon=ICONS[sec.id]||'';
+    html+=`<section id="${sec.id}" class="sec">
+      <div class="sec-head"><div class="ic">${icon}</div><h2>${esc(sec.title)}<small class="sort-hint"> · ${SORT_MODE==='group'?'按实用性排序':SORT_HINTS[SORT_MODE]}</small></h2><span class="sec-count"></span><a class="sec-link" href="${ROOT_PREFIX}cat/?c=${sec.id}" title="打开该分类页">分类页</a></div>
+      <p class="sec-desc">${esc(sec.d)}</p>
+      ${bodyHTML||'<div class="empty" style="display:block;padding:24px">该分区下没有匹配项目</div>'}
+      ${more}
+    </section>`;
+  });
+  main.innerHTML=html;
+  document.getElementById('empty').style.display=(q&&shown===0)?'block':'none';
+  requestAnimationFrame(updateSpy);
+}
+document.getElementById('main').addEventListener('click',e=>{
+  const b=e.target.closest('.more-btn'); if(!b)return;
+  if(b.id==='sortMore'){sortShown+=SORT_LIMIT;render(searchEl.value);return;}
+  const id=b.dataset.sec;
+  if(b.dataset.act==='expand')EXPANDED.add(id); else EXPANDED.delete(id);
+  saveExpanded(); render(searchEl.value);
+});
+
+const D=SITE_DATA||{};
+const setTxt=(id,v)=>{const e=document.getElementById(id); if(e)e.textContent=v};
+
+// ===== 侧边栏分类树（先领域与分类，再按关联性分组的专题） =====
+window.NAV_TOPICS=[
+  ['专题',[['topics/localai.html','本地 AI 与编码','localai'],['topics/software.html','可安装的软件','software'],['topics/toolchain.html','建站、服务器与开发','toolchain'],['topics/system.html','ROM、移植与跨系统','system'],['topics/pissarro.html','MT6877 设备','pissarro']]],
+  ['索引',[['browse.html?tab=use','按用法找','use'],['browse.html?tab=map','分类地图','map'],['browse.html?tab=projects','完整清单','projects']]]
+];
+(function(){
+  const onCat=typeof ONLY!=='undefined'&&!!ONLY;
+  const pre=ROOT_PREFIX;
+  const caret='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
+  let h='<div class="nav-label">导航</div><div class="nav-topics"><a class="nav-topic'+(onCat?'':' on')+'" href="'+pre+'index.html" title="返回首页"><span class="nl">首页</span></a></div>';
+  DOMAINS.forEach(dom=>{
+   const cats=dom.cats.map(k=>SECTIONS.find(sec=>sec.key===k)).filter(Boolean);
+   if(!cats.length)return;
+   if(!(cats.length===1&&cats[0].title===dom.name))h+=`<div class="nav-label dom-label">${esc(dom.name)}</div>`;
+   cats.forEach(sec=>{
+    const items=itemsFor(sec.key);
+    const subs=Object.keys(SUB_ANCHORS[sec.key]);
+    h+=`<div class="nav-group${(onCat&&ONLY===sec.key)?' open':''}" data-sec="${sec.id}">
+      <div class="nav-cat-row">
+        <a class="nav-cat" href="${onCat?'?c='+sec.key:'#'+sec.id}" data-sec="${sec.id}" title="${esc(sec.title)}"><span class="nl">${esc(sec.title)}</span></a>
+        <button class="nav-caret" type="button" aria-label="展开或收起 ${esc(sec.title)} 的分组" aria-expanded="${(onCat&&ONLY===sec.key)}">${caret}</button>
+      </div>
+      <div class="nav-subs">`+subs.map(sub=>{
+        const n=items.filter(a=>subOf(a,sec.key)===sub).length;
+        const aid=SUB_ANCHORS[sec.key][sub];
+        const href=onCat?'#'+aid:pre+'cat/?c='+sec.key+'#'+aid;
+        return `<a class="nav-sub" href="${href}" data-sub="${aid}" title="${esc(sub)}"><span>${esc(sub)}</span></a>`;
+      }).join('')+`</div></div>`;
+   });
+  });
+  NAV_TOPICS.forEach(([label,rows])=>{
+    h+=`<div class="nav-sublabel">${esc(label)}</div><div class="nav-topics">`;
+    rows.forEach(([url,name,key])=>{
+      const badge=esc({use:'按用途',map:'三级',plats:'终端',tags:'交叉',projects:'清单',updates:'时间线'}[key]||'查看');
+      h+=`<a class="nav-topic" href="${pre}${url}" title="打开${esc(name)}"><span class="nl">${esc(name)}</span><span class="nc">${badge}</span></a>`;
+    });
+    h+='</div>';
+  });
+  document.getElementById('sbNav').innerHTML=h;
+  const groups=[...document.querySelectorAll('.nav-group')];
+  const closeOthers=g=>groups.forEach(x=>{if(x!==g){x.classList.remove('open');const b=x.querySelector('.nav-caret');if(b)b.setAttribute('aria-expanded','false')}});
+  document.querySelectorAll('.nav-caret').forEach(btn=>btn.addEventListener('click',e=>{
+    e.preventDefault();e.stopPropagation();
+    const g=btn.closest('.nav-group');const willOpen=!g.classList.contains('open');
+    closeOthers(g);g.classList.toggle('open',willOpen);btn.setAttribute('aria-expanded',String(willOpen));
+  }));
+  document.querySelectorAll('.nav-cat').forEach(a=>a.addEventListener('click',()=>{
+    const g=a.closest('.nav-group');if(!g)return;closeOthers(g);g.classList.add('open');
+    const b=g.querySelector('.nav-caret');if(b)b.setAttribute('aria-expanded','true');
+  }));
+  window.openNavGroup=function(id){
+    const g=document.querySelector('.nav-group[data-sec="'+id+'"]');if(!g||g.classList.contains('open'))return;
+    closeOthers(g);g.classList.add('open');const b=g.querySelector('.nav-caret');if(b)b.setAttribute('aria-expanded','true');
+  };
+})();
+
+// ===== 导览计数（领域 / 平台 / 专题三行） =====
+(function(){
+  const _os=new Set();DATA_KEYS.forEach(k=>{if(k==='closed')return;(SITE_DATA[k]||[]).forEach(a=>_os.add(a.full))});
+  const seen=new Set();DATA_KEYS.forEach(k=>(SITE_DATA[k]||[]).forEach(a=>{if(a.fdroid)seen.add(a.full)}));
+  const pc={},us=new Set();
+  DATA_KEYS.forEach(k=>(SITE_DATA[k]||[]).forEach(a=>{if(us.has(a.full))return;us.add(a.full);(a.platforms||[]).forEach(x=>pc[x]=(pc[x]||0)+1)}));
+  const md=document.getElementById('mnDomains');
+  if(md)md.innerHTML=DOMAINS.map(dom=>{
+    const tot=dom.cats.reduce((n,k)=>n+itemsFor(k).length,0);
+    return `<a class="mn-chip" href="browse.html?tab=map#d-${dom.id}" title="${esc(dom.desc)}">${esc(dom.name)}</a>`;
+  }).join('');
+  const PIDS=[['android','Android'],['ios','iOS'],['linux','Linux'],['windows','Windows'],['macos','macOS'],['cross','跨平台'],['web','Web'],['server','服务端'],['common','通用']];
+  const mp=document.getElementById('mnPlats');
+  if(mp)mp.innerHTML=PIDS.filter(([,n])=>pc[n]).map(([k,n])=>`<a class="mn-chip" href="browse.html?tab=plats#p-${k}" title="按 ${esc(n)} 平台浏览项目">${esc(n)}</a>`).join('');
+  const mt=document.getElementById('mnTopics');
+  if(mt)mt.innerHTML=Object.keys(TOPIC_META).map(key=>{
+    const t=TOPIC_META[key];
+    return `<a class="mn-chip" href="${ROOT_PREFIX}${t.url}" title="打开${esc(t.name)}专题">${esc(t.name)}</a>`;
+  }).join('');
+})();
+
+// ===== 滚动高亮 & 顶栏路径 =====
+let spyRaf=0;
+function updateSpy(){
+  spyRaf=0;
+  const line=118;
+  let curSec=null;
+  document.querySelectorAll('#main section.sec').forEach(sec=>{if(sec.getBoundingClientRect().top<=line)curSec=sec;});
+  let curSub=null;
+  document.querySelectorAll('#main .subgroup').forEach(sg=>{if(sg.getBoundingClientRect().top<=line)curSub=sg;});
+  if(curSub&&curSec&&!curSec.contains(curSub))curSub=null;
+  document.querySelectorAll('.nav-cat').forEach(a=>a.classList.toggle('active', !!curSec&&a.dataset.sec===curSec.id));
+  if(curSec&&window.openNavGroup)window.openNavGroup(curSec.id);
+  if(curSub){
+    document.querySelectorAll('.nav-sub').forEach(a=>a.classList.toggle('active', a.dataset.sub===curSub.id));
+    const act=document.querySelector('.nav-sub.active');
+    if(act){const nav=document.getElementById('sbNav');const r=act.getBoundingClientRect();const nr=nav.getBoundingClientRect();
+      if(r.top<nr.top+10||r.bottom>nr.bottom-10)act.scrollIntoView({block:'nearest'});}
+  }else{
+    document.querySelectorAll('.nav-sub').forEach(a=>a.classList.remove('active'));
+  }
+  const p=document.getElementById('tbPath');
+  const HOME=(typeof ONLY!=='undefined'&&ONLY)?'../index.html#top':'#top';
+  const FALLBACK=(typeof ONLY!=='undefined'&&ONLY)?((SECTIONS.find(s=>s.id===ONLY)||{}).title||'全部项目'):'全部项目';
+  if(curSec){
+    const sec=SECTIONS.find(s=>s.id===curSec.id);
+    let h='<a class="tb-home" href="'+HOME+'">fuchen365</a><i>/</i><b>'+esc(sec?sec.title:FALLBACK)+'</b>';
+    if(curSub){const h3=curSub.querySelector('h3'); if(h3)h+='<i>/</i><span>'+esc(h3.textContent)+'</span>';}
+    p.innerHTML=h;
+  }else{
+    p.innerHTML='<a class="tb-home" href="'+HOME+'">fuchen365</a><i>/</i><b>'+esc(FALLBACK)+'</b>';
+  }
+}
+window.addEventListener('scroll',()=>{if(!spyRaf)spyRaf=requestAnimationFrame(updateSpy)},{passive:true});
+
+// ===== 搜索 =====
+const searchEl=document.getElementById('search');
+let timer;
+searchEl.addEventListener('input',()=>{
+  clearTimeout(timer);timer=setTimeout(()=>render(searchEl.value),120);
+});
+document.addEventListener('click',e=>{
+  const a=e.target.closest('.tb-home'); if(!a)return;
+  if(typeof ONLY==='undefined'||!ONLY){
+    e.preventDefault();
+    if(typeof searchEl!=='undefined')searchEl.value='';
+    if(typeof FILTER!=='undefined'){
+      FILTER='usable';
+      document.querySelectorAll('#filters .chip').forEach(c=>c.classList.toggle('on',c.dataset.f==='usable'));
+    }
+    if(typeof render==='function')render('');
+    window.scrollTo({top:0,behavior:'smooth'});
+    if(location.protocol!=='file:'&&location.protocol!=='about:')history.replaceState(null,'',location.pathname+location.search);
+  }
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='/'&&!/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)){e.preventDefault();searchEl.focus();}
+});
+
+// ===== 抽屉 / 折叠 / 紧凑 =====
+const body=document.body;
+if(localStorage.getItem('fc_sb_collapsed')==='1')body.classList.add('collapsed');
+document.getElementById('sbCollapse').addEventListener('click',()=>{
+  body.classList.toggle('collapsed');
+  localStorage.setItem('fc_sb_collapsed',body.classList.contains('collapsed')?'1':'0');
+});
+document.getElementById('ham').addEventListener('click',()=>body.classList.toggle('sb-open'));
+document.getElementById('scrim').addEventListener('click',()=>body.classList.remove('sb-open'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')body.classList.remove('sb-open');});
+
+const closeMore=()=>{const m=document.getElementById('tbMore');if(m){m.classList.remove('open');const b=document.getElementById('tbMoreBtn');if(b)b.setAttribute('aria-expanded','false');}};
+const sortBar=document.getElementById('sortBar');
+function syncSort(){
+  document.body.classList.toggle('by-date',SORT_MODE==='date');
+  sortBar.querySelectorAll('.sbtn').forEach(b=>b.classList.toggle('on',b.dataset.s===SORT_MODE));
+}
+syncSort();
+sortBar.addEventListener('click',e=>{
+  const b=e.target.closest('.sbtn'); if(!b)return;
+  closeMore();
+  SORT_MODE=b.dataset.s;
+  sortShown=SORT_LIMIT;
+  localStorage.setItem('fc_sort',SORT_MODE);
+  syncSort(); render(searchEl.value);
+});
+
+const cbtn=document.getElementById('btnCompact');
+if(localStorage.getItem('fc_compact')==='1')body.classList.add('compact');
+const syncCompact=()=>{cbtn.textContent=body.classList.contains('compact')?'舒适':'紧凑';};
+syncCompact();
+cbtn.addEventListener('click',()=>{
+  closeMore();
+  body.classList.toggle('compact');
+  localStorage.setItem('fc_compact',body.classList.contains('compact')?'1':'0');
+  syncCompact();
+});
+
+// 侧栏链接：先关闭抽屉；若正在搜索则清空过滤后再跳转
+document.getElementById('sidebar').addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]'); if(!a)return;
+  const id=a.getAttribute('href').slice(1); if(!id)return;
+  e.preventDefault();
+  body.classList.remove('sb-open');
+  const go=()=>{const t=document.getElementById(id);if(t){t.scrollIntoView({behavior:'smooth',block:'start'});history.replaceState(null,'','#'+id);}};
+  if(searchEl.value.trim()){searchEl.value='';render('');requestAnimationFrame(()=>requestAnimationFrame(go));}
+  else go();
+});
+
+// 返回顶部
+const bt=document.getElementById('backtop');
+window.addEventListener('scroll',()=>bt.classList.toggle('show',window.scrollY>400),{passive:true});
+bt.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+render();
+(function(){const all=(typeof ONLY!=='undefined'&&ONLY)?itemsFor(ONLY):(()=>{const o=[],s2=new Set();DATA_KEYS.forEach(k=>(SITE_DATA[k]||[]).forEach(a=>{if(!s2.has(a.full)){s2.add(a.full);o.push(a)}}));return o})();initFacetBar(all,()=>render(searchEl.value));})();
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+(function(){
+  var h=document.getElementById('heroSearch');
+  if(h)h.addEventListener('click',function(){var b=document.getElementById('btnSearch');if(b)b.click();});
+})();
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- SITE_SEARCH:START -->
+<link rel="stylesheet" href="assets/search.css?v=560c791c">
+<div class="ss-overlay" id="ssOverlay" hidden>
+  <div class="ss-panel" role="dialog" aria-modal="true" aria-label="全站搜索">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14"/></svg>
+      <input id="ssInput" type="text" placeholder="搜索全站项目、内核、机型或分类…" autocomplete="off" aria-label="全站搜索">
+      <span class="ss-count" id="ssCount"></span>
+      <button class="ss-close" id="ssClose" type="button" aria-label="关闭搜索">Esc</button>
+    </div>
+    <div class="ss-hint" id="ssHint"></div>
+    <div class="ss-results" id="ssResults"></div>
+  </div>
+</div>
+<script src="assets/site-search.js?v=23ae232b"></script>
+<!-- SITE_SEARCH:END -->
+</body>
+</html>

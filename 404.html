@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>fuchen365 · 开发资源库</title>
+<meta name="description" content="fuchen365 · 开发资源库：面向个人开发者的开源项目索引，覆盖 AI 与大模型、开发与建站、服务与自托管、应用与生态、设备与系统等方向，可按分类、专题、平台与标签交叉查找。">
+<meta name="keywords" content="fuchen365,开源项目,个人开发者,开发工具,开源App,F-Droid,自托管,AI工具,建站,Android ROM,类原生ROM">
+<meta name="robots" content="index,follow">
+<meta name="author" content="fuchen365">
+<link rel="canonical" href="https://fuchen365.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="fuchen365 更新订阅" href="feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="fuchen365 · 开发资源库">
+<meta property="og:description" content="面向个人开发者的开源资源库：开发工具、开源 App、建站与自托管、AI 与大模型，以及类原生 ROM 与内核；按分类、专题、平台与标签交叉查找。">
+<meta property="og:url" content="https://fuchen365.github.io/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="fuchen365 · 开发资源库">
+<meta name="twitter:description" content="面向个人开发者的开源资源库：开发工具、开源 App、建站与自托管、AI 与大模型，以及类原生 ROM 与内核；按分类、专题、平台与标签交叉查找。">
+<link rel="stylesheet" href="assets/site.css?v=402e21b9">
+<!-- THEME:START --><script src="assets/theme.js?v=5cdd2737"></script><!-- THEME:END --></head>
+<body>
+<script>
+(function(){
+  var p=location.pathname, h=location.hash||'', m;
+  if((m=p.match(/^\/cat\/([a-z0-9-]+)\.html$/))){location.replace('/cat/?c='+m[1]+h);return;}
+  if((m=p.match(/^\/([a-z0-9-]+)\.html$/))){
+    var topicMap={picks:'software',fdroid:'software',device:'pissarro',mt6877:'pissarro',
+      aosp:'system',port:'system',mods:'system',crossos:'system',
+      web:'toolchain',server:'toolchain',reverse:'toolchain',rust:'toolchain',localai:'localai'};
+    if(topicMap[m[1]]){location.replace('/topics/'+topicMap[m[1]]+'.html'+h);return;}
+    if(m[1]==='ram24'){location.replace('/standalone/ram24.html'+h);return;}
+    var tabs={map:'map',plats:'plats',tags:'tags',projects:'projects',updates:'updates'};
+    if(tabs[m[1]]){location.replace('/browse.html?tab='+tabs[m[1]]+h);return;}
+  }
+})();
+</script>
+  <header class="topbar">
+    <button class="ham" id="ham" type="button" aria-label="打开分类导航">☰</button>
+    <div class="tb-path" id="tbPath"><b>404</b><span>页面不存在</span></div>
+    <nav class="tb-nav" aria-label="频道">
+      <a href="index.html" >首页</a>
+      <span class="tb-sep"></span>
+      <a href="topics/localai.html">AI</a>
+      <a href="cat/?c=apps">应用</a>
+      <a href="cat/?c=desktop">电脑软件</a>
+      <a href="cat/?c=closed">闭源免费</a>
+      <span class="tb-sep"></span>
+      <a href="cat/?c=dev">开发工具</a>
+      <a href="topics/toolchain.html">建站</a>
+      <span class="tb-sep"></span>
+      <a href="browse.html?tab=map">地图</a>
+      <a href="browse.html?tab=plats">平台</a>
+      <a href="browse.html?tab=tags">标签</a>
+      <div class="tb-more" id="tbMore">
+        <button class="tb-more-btn" id="tbMoreBtn" type="button" aria-haspopup="true" aria-expanded="false">更多<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="tb-menu" id="tbMenu" role="menu">
+          <div class="tb-menu-col">
+            <h5>精选专题</h5>
+            <a href="topics/localai.html">本地 AI 与编码</a>
+            <a href="topics/software.html">可安装的软件</a>
+            <a href="topics/toolchain.html">建站、服务器与开发</a>
+            <a href="topics/system.html">ROM、移植与跨系统</a>
+            <a href="topics/pissarro.html">MT6877 设备</a>
+          </div>
+          <div class="tb-menu-col">
+            <h5>常用分类</h5>
+            <a href="cat/?c=ai">AI 与大模型</a>
+            <a href="cat/?c=apps">手机应用</a>
+            <a href="cat/?c=desktop">电脑软件</a>
+            <a href="cat/?c=closed">闭源免费</a>
+            <a href="cat/?c=dev">开发工具与基础设施</a>
+          </div>
+          <div class="tb-menu-col">
+            <h5>索引</h5>
+            <a href="browse.html?tab=use">按用法找</a>
+            <a href="browse.html?tab=tags">标签索引</a>
+            <a href="browse.html?tab=map">分类地图</a>
+            <a href="browse.html?tab=plats">按平台</a>
+            <a href="browse.html?tab=projects">完整清单</a>
+            <a href="browse.html?tab=updates">最近更新</a>
+          </div>
+          <div class="tb-menu-col">
+            <h5>显示</h5>
+            <button type="button" class="tb-menu-act" id="btnCompact">紧凑</button>
+          </div>
+      </div>
+    </nav>
+    <div class="tb-tools">
+      <button class="tbtn tbtn-search" id="btnSearch" type="button" title="全站搜索 (/)"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14"/></svg><span>搜索</span></button>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+  </header>
+  <main class="wrap" style="min-height:62vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:14px;padding:60px 16px">
+    <div style="font-size:64px;font-weight:700;letter-spacing:-2px;color:var(--primary)">404</div>
+    <h1 style="font-size:20px;margin:0">页面不存在或已移动</h1>
+    <p style="color:var(--text-3);margin:0;max-width:420px">链接可能已过期。从下面的入口重新出发，或按 <kbd>/</kbd> 呼起全站搜索。</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px">
+      <a class="mn-chip" href="/">回到首页</a>
+      <a class="mn-chip" href="browse.html?tab=map">分类地图</a>
+      <a class="mn-chip" href="browse.html?tab=tags">标签索引</a>
+      <a class="mn-chip" href="browse.html?tab=plats">按平台浏览</a>
+      <a class="mn-chip" href="browse.html?tab=projects">完整清单</a>
+    </div>
+  </main>
+  <footer>
+      <div>fuchen365 · 开发资源库 <span class="foot-contact">交流群 <a class="foot-qq" href="mqqwpa://im/chat?chat_type=group&uin=1138777066&version=1" title="点击加入 QQ 群">1138777066</a> <a class="foot-mail" href="mailto:fuchen365@qq.com" title="发送邮件">邮箱 fuchen365@qq.com</a></span></div>
+      <a class="gh-link" href="https://github.com/fuchen365" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2.01-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.43.88.09-.66.4-1.26.87-1.57-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.76.12 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
+        GitHub @fuchen365
+      </a>
+    </footer>
+
+<!-- SITE_SEARCH:START -->
+<link rel="stylesheet" href="assets/search.css?v=560c791c">
+<div class="ss-overlay" id="ssOverlay" hidden>
+  <div class="ss-panel" role="dialog" aria-modal="true" aria-label="全站搜索">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14"/></svg>
+      <input id="ssInput" type="text" placeholder="搜索全站项目、内核、机型或分类…" autocomplete="off" aria-label="全站搜索">
+      <span class="ss-count" id="ssCount"></span>
+      <button class="ss-close" id="ssClose" type="button" aria-label="关闭搜索">Esc</button>
+    </div>
+    <div class="ss-hint" id="ssHint"></div>
+    <div class="ss-results" id="ssResults"></div>
+  </div>
+</div>
+<script src="assets/site-search.js?v=23ae232b"></script>
+<!-- SITE_SEARCH:END -->
+</body>
+</html>
+
+</body>
+</html>

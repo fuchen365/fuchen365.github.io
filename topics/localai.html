@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>fuchen365 · 本地 AI 与编码</title>
+<meta name="description" content="fuchen365 专题：本地 AI 与编码。本地推理、微调与编码工具：本地推理运行时、模型框架、工作台客户端、AI 编码 Agent、Agent 自动化、向量检索与生成工具。">
+<meta property="og:title" content="fuchen365 · 本地 AI 与编码">
+<meta property="og:url" content="https://fuchen365.github.io/topics/localai.html">
+<link rel="canonical" href="https://fuchen365.github.io/topics/localai.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="fuchen365 更新订阅" href="../feed.xml">
+<link rel="stylesheet" href="../assets/site.css?v=402e21b9">
+<style>
+  /* ---- 专题页 ---- */
+  .topic-hero .specs{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px}
+  .specs span{font-size:11px;font-weight:600;color:var(--text-2);background:var(--surface-1);
+    border:1px solid var(--line);border-radius:5px;padding:3px 8px}
+  .topic-hero{grid-template-columns:1fr}
+  .topic-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+  .topic-nav a{display:flex;align-items:center;gap:11px;background:var(--surface);border:1px solid var(--line);
+    border-radius:6px;padding:12px 14px;text-decoration:none;transition:.15s;min-width:0}
+  .topic-nav a:hover{border-color:var(--primary-line);box-shadow:var(--e2)}
+  .topic-nav .ti{width:36px;height:36px;border-radius:9px;background:var(--primary-soft);border:1px solid var(--primary-line);
+    color:var(--primary);display:grid;place-items:center;flex-shrink:0}
+  .topic-nav .ti svg{width:19px;height:19px}
+  .topic-nav .tt{flex:1;min-width:0}
+  .topic-nav .tt b{display:block;font-size:13px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .topic-nav .tt small{display:-webkit-box;font-size:11px;color:var(--text-3);margin-top:2px;line-height:1.45;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .topic-nav .tn{font-size:19px;font-weight:600;color:var(--text);flex-shrink:0;font-variant-numeric:tabular-nums}
+  .topic-nav a:hover .tn{color:var(--primary)}
+  .nav-back{display:flex;align-items:center;gap:8px;padding:6px 8px;margin-bottom:1px;border-radius:6px;
+    font-size:13px;font-weight:500;color:var(--text-2);text-decoration:none;transition:.12s;min-width:0}
+  .nav-back:hover{background:var(--surface-2);color:var(--text)}
+  .nav-back span:last-child{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nav-tier{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;font-size:13px;
+    font-weight:500;color:var(--text-2);text-decoration:none;transition:.12s;min-width:0}
+  .nav-tier:hover{background:var(--surface-2);color:var(--text)}
+  .nav-tier.active{background:var(--surface-2);color:var(--text);font-weight:600}
+  .nav-tier .ni{width:18px;height:18px;display:grid;place-items:center;flex-shrink:0;color:currentColor}
+  .nav-tier .ni svg{width:16px;height:16px}
+  .nav-tier .nl{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nav-tier .nc{font-size:11px;font-weight:500;color:var(--text-3);flex-shrink:0;font-variant-numeric:tabular-nums}
+  .nav-tier.active .nc{color:var(--text-2)}
+  body.collapsed .nav-back,body.collapsed .nav-tier{justify-content:center;padding:8px 0}
+  body.collapsed .nav-back span:last-child,body.collapsed .nav-tier .nl,body.collapsed .nav-tier .nc{display:none}
+  @media(max-width:900px){.topic-hero{grid-template-columns:1fr}.topic-stats{grid-template-columns:repeat(4,1fr)}}
+  @media(max-width:680px){
+    .topic-nav{grid-template-columns:1fr;gap:7px}
+    .topic-stats{display:none}
+    .topic-hero .specs{margin-top:10px;gap:5px}
+    .specs span{font-size:10.5px;padding:2px 7px}
+    .topic-hero .hero-actions{margin-top:10px}
+  }
+
+  /* ---- 决策表 ---- */
+  .decision .blk-head{display:flex;align-items:baseline;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+  .decision .blk-head b{font-size:15px;color:var(--text)}
+  .decision .blk-head small{font-size:12px;color:var(--text-3)}
+  .d-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--e1)}
+  .d-table{width:100%;min-width:720px;border-collapse:collapse;font-size:12.5px}
+  .d-table th{text-align:left;font-size:11.5px;font-weight:600;color:var(--text-3);padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--surface-1)}
+  .d-table td{padding:9px 12px;border-bottom:1px solid var(--line);color:var(--text-2);line-height:1.55;vertical-align:top}
+  .d-table tr:last-child td{border-bottom:0}
+  .d-table td.dg{color:var(--text);font-weight:650;white-space:nowrap}
+  .d-table td.df{color:var(--primary);font-weight:600}
+  .d-table a.dl{color:var(--primary);font-weight:600;border-bottom:1px solid var(--primary-line);transition:.13s}
+  .d-table a.dl:hover{color:var(--primary-hov);border-bottom-color:var(--primary)}
+  .d-table td.da a.dl{font-weight:500}
+  @media(max-width:680px){
+    .d-table{min-width:0}
+    .d-table th:nth-child(3),.d-table td:nth-child(3){display:none}
+    .d-table td.dg{white-space:normal}
+    .d-table th,.d-table td{padding:8px 9px;font-size:12px}
+  }
+</style>
+</head>
+<body id="top">
+<div class="scrim" id="scrim"></div>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sb-top">
+    <a class="brand" href="https://github.com/fuchen365" target="_blank" rel="noopener" title="打开 GitHub 主页">
+      <img class="logo" src="https://github.com/fuchen365.png?size=80" alt="fuchen365">
+      <span class="bt"><b>fuchen365</b><small>开源资源库 · 个人开发者</small></span>
+    </a>
+    <button class="sb-min" id="sbCollapse" type="button" title="收起 / 展开侧边栏" aria-label="收起或展开侧边栏">‹</button>
+  </div>
+  <div class="sb-search">
+    <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14"/></svg>
+    <input id="search" type="text" placeholder="搜索本地 AI 与编码项目" autocomplete="off" aria-label="搜索专题项目">
+  </div>
+  <nav class="sb-nav" id="sbNav" aria-label="专题导航"></nav>
+  <div class="sb-foot">
+    <a href="mqqwpa://im/chat?chat_type=group&uin=1138777066&version=1" title="点击加入 QQ 群"><span class="f-label">QQ 群</span><b>1138777066</b></a>
+    <a href="https://github.com/fuchen365" target="_blank" rel="noopener">GitHub @fuchen365</a>
+  </div>
+</aside>
+
+<div class="layout">
+    <header class="topbar">
+    <button class="ham" id="ham" type="button" aria-label="打开分类导航">☰</button>
+    <div class="tb-path" id="tbPath"><a class="tb-home" href="../index.html#top" title="返回首页">fuchen365</a><i>/</i><b>本地 AI 与编码</b></div>
+    <nav class="tb-nav" aria-label="频道">
+      <a href="../index.html" >首页</a>
+      <span class="tb-sep"></span>
+      <a href="localai.html">AI</a>
+      <a href="../cat/?c=apps">应用</a>
+      <a href="../cat/?c=desktop">电脑软件</a>
+      <a href="../cat/?c=closed">闭源免费</a>
+      <span class="tb-sep"></span>
+      <a href="../cat/?c=dev">开发工具</a>
+      <a href="toolchain.html">建站</a>
+      <span class="tb-sep"></span>
+      <a href="../browse.html?tab=map">地图</a>
+      <a href="../browse.html?tab=plats">平台</a>
+      <a href="../browse.html?tab=tags">标签</a>
+      <div class="tb-more" id="tbMore">
+        <button class="tb-more-btn" id="tbMoreBtn" type="button" aria-haspopup="true" aria-expanded="false">更多<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="tb-menu" id="tbMenu" role="menu">
+          <div class="tb-menu-col">
+            <h5>精选专题</h5>
+            <a href="localai.html">本地 AI 与编码</a>
+            <a href="software.html">可安装的软件</a>
+            <a href="toolchain.html">建站、服务器与开发</a>
+            <a href="system.html">ROM、移植与跨系统</a>
+            <a href="pissarro.html">MT6877 设备</a>
+          </div>
+          <div class="tb-menu-col">
+            <h5>常用分类</h5>
+            <a href="../cat/?c=ai">AI 与大模型</a>
+            <a href="../cat/?c=apps">手机应用</a>
+            <a href="../cat/?c=desktop">电脑软件</a>
+            <a href="../cat/?c=closed">闭源免费</a>
+            <a href="../cat/?c=dev">开发工具与基础设施</a>
+          </div>
+          <div class="tb-menu-col">
+            <h5>索引</h5>
+            <a href="../browse.html?tab=use">按用法找</a>
+            <a href="../browse.html?tab=tags">标签索引</a>
+            <a href="../browse.html?tab=map">分类地图</a>
+            <a href="../browse.html?tab=plats">按平台</a>
+            <a href="../browse.html?tab=projects">完整清单</a>
+            <a href="../browse.html?tab=updates">最近更新</a>
+          </div>
+          <div class="tb-menu-col">
+            <h5>显示</h5>
+            <button type="button" class="tb-menu-act" id="btnCompact">紧凑</button>
+          </div>
+      </div>
+    </nav>
+    <div class="tb-tools">
+      <button class="tbtn tbtn-search" id="btnSearch" type="button" title="全站搜索 (/)"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14"/></svg><span>搜索</span></button>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero topic-hero">
+      <div class="hero-l">
+        <div class="eyebrow">专题 · 独立合集</div>
+        <h1>本地 AI 与编码</h1>
+        <p>本地推理、微调与编码工具：本地推理运行时、模型框架、工作台客户端、AI 编码 Agent、Agent 自动化、向量检索与生成工具。</p>
+        <div class="specs"><span>本地推理</span><span>模型微调</span><span>AI 编码 Agent</span><span>Agent 自动化</span><span>向量检索</span><span>语音与生成</span></div>
+        <div class="hero-actions">
+          
+        </div>
+      </div>
+    </section>
+
+    <section class="blk">
+      <div class="topic-nav" id="topicNav"><a href="#runtime"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5-9 5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></span><span class="tt"><b>本地推理与运行时</b><small>Ollama、llama.cpp、whisper.cpp 与 MLX：在本地 CPU / GPU / Apple Silicon 上跑语言、语音模型。</small></span></a><a href="#model"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 16l9 5 9-5"/></svg></span><span class="tt"><b>模型框架与微调</b><small>Transformers 加载模型、PEFT 做 LoRA / QLoRA 微调、Diffusers 做图像视频生成、Unsloth 提升微调效率。</small></span></a><a href="#client"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></span><span class="tt"><b>工作台与客户端</b><small>Cherry Studio、Chatbox、Jan、LobeHub、Witsy、DeepChat、5ire、AingDesk、Big-AGI：电脑端的 AI 工作台与客户端，全部有安装包；PocketPal AI、ChatterUI 把本地模型对话搬到手机。</small></span></a><a href="#coding"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 005.4-5.4l-2.5 2.5-2.2-2.2z"/></svg></span><span class="tt"><b>AI 编码 Agent</b><small>Cline（IDE）、OpenCode、Aider、Qwen Code：让模型直接读写仓库、跑命令并提交改动。</small></span></a><a href="#agent"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.9.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.9l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.9.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.9-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.9V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></span><span class="tt"><b>Agent 与自动化</b><small>Playwright MCP 让模型操作浏览器与调用工具，Qwen Code、Cline、OpenCode、Aider 覆盖终端与编辑器里的 AI 编码。</small></span></a><a href="#rag"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></span><span class="tt"><b>向量检索与 RAG</b><small>Qdrant 向量库、FAISS 检索库、MinerU 文档解析，搭本地知识库检索。</small></span></a><a href="#gen"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/></svg></span><span class="tt"><b>语音与生成</b><small>ComfyUI：节点式本地图像与视频生成工作流。</small></span></a></div>
+    </section>
+
+    
+    <section class="blk decision"><div class="blk-head"><b>按目标选本地 AI 工具</b><small>运行时、微调、客户端与编码工具对照。</small></div><div class="d-wrap"><table class="d-table"><thead><tr><th>目标</th><th>首选</th><th>也可看</th><th>说明</th></tr></thead><tbody><tr><td class="dg">一行命令跑本地模型</td><td class="df"><a class="dl" href="https://github.com/ollama/ollama" target="_blank" rel="noopener" title="打开项目仓库">Ollama</a></td><td class="da"><a class="dl" href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener" title="打开项目仓库">llama.cpp</a>、<a class="dl" href="https://github.com/nomic-ai/gpt4all" target="_blank" rel="noopener" title="打开项目仓库">GPT4All</a></td><td class="dw">Ollama 管模型拉取与 API，llama.cpp 更底层，GPT4All 带现成桌面界面。</td></tr><tr><td class="dg">自己微调模型</td><td class="df">Unsloth</td><td class="da">PEFT、Transformers</td><td class="dw">Unsloth 省显存，PEFT 做 LoRA，Transformers 是通用底座。</td></tr><tr><td class="dg">本地聊天界面</td><td class="df"><a class="dl" href="https://github.com/janhq/jan" target="_blank" rel="noopener" title="打开项目仓库">Jan</a></td><td class="da"><a class="dl" href="https://github.com/CherryHQ/cherry-studio" target="_blank" rel="noopener" title="打开项目仓库">Cherry Studio</a>、<a class="dl" href="https://github.com/chatboxai/chatbox" target="_blank" rel="noopener" title="打开项目仓库">Chatbox</a></td><td class="dw">Jan 完全离线本地跑，Cherry Studio 偏桌面多模型聚合。</td></tr><tr><td class="dg">在编辑器里写代码</td><td class="df"><a class="dl" href="https://github.com/cline/cline" target="_blank" rel="noopener" title="打开项目仓库">Cline</a></td><td class="da"><a class="dl" href="https://github.com/anomalyco/opencode" target="_blank" rel="noopener" title="打开项目仓库">OpenCode</a>、<a class="dl" href="https://github.com/Aider-AI/aider" target="_blank" rel="noopener" title="打开项目仓库">Aider</a></td><td class="dw">Cline 集成于 VS Code，OpenCode 在终端，Aider 直接提交改动。</td></tr><tr><td class="dg">本地知识库与检索</td><td class="df"><a class="dl" href="https://github.com/qdrant/qdrant" target="_blank" rel="noopener" title="打开项目仓库">Qdrant</a></td><td class="da"><a class="dl" href="https://github.com/opendatalab/MinerU" target="_blank" rel="noopener" title="打开项目仓库">MinerU</a>、<a class="dl" href="https://github.com/Mintplex-Labs/anything-llm" target="_blank" rel="noopener" title="打开项目仓库">AnythingLLM</a></td><td class="dw">Qdrant 做向量库，MinerU 解析 PDF，AnythingLLM 拼成问答。</td></tr><tr><td class="dg">离线转写录音与字幕</td><td class="df"><a class="dl" href="https://github.com/ggml-org/whisper.cpp" target="_blank" rel="noopener" title="打开项目仓库">whisper.cpp</a></td><td class="da">MLX</td><td class="dw">whisper.cpp 纯 C/C++ 可 CPU 跑，MLX 在 Apple 芯片上更快。</td></tr></tbody></table></div></section>
+
+    <div class="toolbar">
+      <div class="filters" id="filters" role="group" aria-label="快捷筛选">
+        <button class="chip on" data-f="all" type="button">全部</button>
+        <button class="chip" data-f="release" type="button">有发布页</button>
+        <button class="chip" data-f="active" type="button">未归档</button>
+        <button class="chip" data-f="recent" type="button">近 30 天更新</button>
+      </div>
+    </div>
+    <div class="facet-bar" id="facetBar"></div>
+    <div id="main"></div>
+    <div class="empty" id="empty">没有匹配的项目。</div>
+
+    <footer>
+      <div>fuchen365 · 本地 AI 与编码 · <a href="../index.html#top">返回首页</a> <span class="foot-contact">交流群 <a class="foot-qq" href="mqqwpa://im/chat?chat_type=group&uin=1138777066&version=1" title="点击加入 QQ 群">1138777066</a> <a class="foot-mail" href="mailto:fuchen365@qq.com" title="发送邮件">邮箱 fuchen365@qq.com</a></span></div>
+      <a class="gh-link" href="https://github.com/fuchen365" target="_blank" rel="noopener">GitHub @fuchen365</a>
+    </footer>
+  </main>
+</div>
+
+<div class="backtop" id="backtop" title="回到顶部">↑</div>
+
+<script src="../data.js?v=ba5046e1"></script>
+<script src="../assets/cards.js?v=4be95768"></script>
+<script>
+
+const TOPIC='localai';
+const GROUPS=[{"id": "runtime", "ic": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 8l9-5 9 5-9 5z\"/><path d=\"M3 8v8l9 5 9-5V8\"/><path d=\"M12 13v8\"/></svg>", "title": "本地推理与运行时", "desc": "Ollama、llama.cpp、whisper.cpp 与 MLX：在本地 CPU / GPU / Apple Silicon 上跑语言、语音模型。", "subs": ["本地推理与运行时"]}, {"id": "model", "ic": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l9 5-9 5-9-5z\"/><path d=\"M3 12l9 5 9-5\"/><path d=\"M3 16l9 5 9-5\"/></svg>", "title": "模型框架与微调", "desc": "Transformers 加载模型、PEFT 做 LoRA / QLoRA 微调、Diffusers 做图像视频生成、Unsloth 提升微调效率。", "subs": ["模型框架与微调"]}, {"id": "client", "ic": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"4\" width=\"6.5\" height=\"6.5\" rx=\"1.5\"/><rect x=\"13.5\" y=\"4\" width=\"6.5\" height=\"6.5\" rx=\"1.5\"/><rect x=\"4\" y=\"13.5\" width=\"6.5\" height=\"6.5\" rx=\"1.5\"/><rect x=\"13.5\" y=\"13.5\" width=\"6.5\" height=\"6.5\" rx=\"1.5\"/></svg>", "title": "工作台与客户端", "desc": "Cherry Studio、Chatbox、Jan、LobeHub、Witsy、DeepChat、5ire、AingDesk、Big-AGI：电脑端的 AI 工作台与客户端，全部有安装包；PocketPal AI、ChatterUI 把本地模型对话搬到手机。", "subs": ["工作台与客户端"]}, {"id": "coding", "ic": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14.7 6.3a4 4 0 00-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 005.4-5.4l-2.5 2.5-2.2-2.2z\"/></svg>", "title": "AI 编码 Agent", "desc": "Cline（IDE）、OpenCode、Aider、Qwen Code：让模型直接读写仓库、跑命令并提交改动。", "subs": ["AI 编码 Agent"]}, {"id": "agent", "ic": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 00.3 1.9l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.9.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.9l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.9.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.9-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.9V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z\"/></svg>", "title": "Agent 与自动化", "desc": "Playwright MCP 让模型操作浏览器与调用工具，Qwen Code、Cline、OpenCode、Aider 覆盖终端与编辑器里的 AI 编码。", "subs": ["Agent 与自动化"]}, {"id": "rag", "ic": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 7h10M18 7h2M4 17h2M10 17h10\"/><circle cx=\"16\" cy=\"7\" r=\"2\"/><circle cx=\"8\" cy=\"17\" r=\"2\"/></svg>", "title": "向量检索与 RAG", "desc": "Qdrant 向量库、FAISS 检索库、MinerU 文档解析，搭本地知识库检索。", "subs": ["向量检索与 RAG"]}, {"id": "gen", "ic": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z\"/></svg>", "title": "语音与生成", "desc": "ComfyUI：节点式本地图像与视频生成工作流。", "subs": ["语音与生成"]}];
+const ITEMS_ALL=[];
+DATA_KEYS.forEach(k=>(SITE_DATA[k]||[]).forEach(a=>{if((a.also||[]).includes(TOPIC)||k===TOPIC)ITEMS_ALL.push(a)}));
+const ITEMS_BY_GROUP={};
+GROUPS.forEach(g=>{
+  ITEMS_BY_GROUP[g.id]=ITEMS_ALL.filter(a=>g.dev?a.dev===g.dev:(g.names?g.names.includes(a.name):(g.subs||[]).includes((a.subs&&a.subs[g.topic||TOPIC])||a.sub)));
+  if(g.names&&!g.dev)ITEMS_BY_GROUP[g.id].sort((a,b)=>g.names.indexOf(a.name)-g.names.indexOf(b.name));
+});
+const SUB_ANCHORS={};
+GROUPS.forEach(g=>SUB_ANCHORS[g.id]=g.id);
+
+let FILTER='all';
+function matchFilter(a){
+  if(FILTER==='release')return !a.no_release;
+  if(FILTER==='active')return !a.archived;
+  if(FILTER==='recent')return (a.update||'')>=new Date(Date.now()-30*864e5).toISOString().slice(0,10);
+  return true;
+}
+document.getElementById('filters').addEventListener('click',e=>{
+  const b=e.target.closest('.chip'); if(!b)return;
+  FILTER=b.dataset.f;
+  document.querySelectorAll('#filters .chip').forEach(c=>c.classList.toggle('on',c===b));
+  render(searchEl.value);
+});
+
+function render(q=''){
+  q=q.trim().toLowerCase();
+  const main=document.getElementById('main');
+  let shown=0, html='';
+  GROUPS.forEach(g=>{
+    const items=ITEMS_BY_GROUP[g.id].filter(a=>matchFilter(a)&&matchFacets(a)&&(!q||a.dataText.includes(q)));
+    shown+=items.length;
+    if((q||facetActive())&&!items.length)return;
+    const cards=items.map(a=>cardHTML(a,TOPIC)).join('');
+    html+=`<section id="${g.id}" class="sec">
+      <div class="sec-head"><div class="ic">${g.ic}</div><h2>${esc(g.title)}</h2><a class="sec-link" href="https://fuchen365.github.io/cat/ai.html" title="打开该类目的全部收录">AI 与大模型</a></div>
+      <p class="sec-desc">${esc(g.desc)}</p>
+      ${cards?`<div class="cards">${cards}</div>`:'<div class="empty" style="display:block;padding:24px">该分组下没有匹配项目</div>'}
+    </section>`;
+  });
+  main.innerHTML=html;
+  document.getElementById('empty').style.display=(q&&shown===0)?'block':'none';
+  requestAnimationFrame(updateSpy);
+}
+
+// ===== 侧边栏 =====
+(function(){
+  let h='<div class="nav-label">专题</div><a class="nav-back" href="../index.html" title="返回首页"><span>首页</span></a><a class="nav-back" href="software.html" title="打开可安装的软件"><span>可安装的软件</span></a><a class="nav-back" href="toolchain.html" title="打开建站、服务器与开发"><span>建站、服务器与开发</span></a><a class="nav-back" href="system.html" title="打开ROM、移植与跨系统"><span>ROM、移植与跨系统</span></a><a class="nav-back" href="pissarro.html" title="打开MT6877 设备"><span>MT6877 设备</span></a><div class="nav-label">本页分组</div>';
+  GROUPS.forEach(g=>{
+      h+=`<div class="nav-group">
+      <a class="nav-tier" href="#${g.id}" data-sec="${g.id}" title="${esc(g.title)}"><span class="ni">${g.ic}</span><span class="nl">${esc(g.title)}</span></a>
+    </div>`;
+  });
+  document.getElementById('sbNav').innerHTML=h;
+})();
+
+// ===== 统计 =====
+(function(){
+  GROUPS.forEach(g=>{
+    const n=ITEMS_BY_GROUP[g.id].length;
+  });
+})();
+
+// ===== 滚动高亮 & 顶栏路径 =====
+let spyRaf=0;
+function updateSpy(){
+  spyRaf=0;
+  const line=108;
+  let curSec=null;
+  document.querySelectorAll('#main section.sec').forEach(sec=>{if(sec.getBoundingClientRect().top<=line)curSec=sec;});
+  document.querySelectorAll('.nav-tier').forEach(a=>a.classList.toggle('active', !!curSec&&a.dataset.sec===curSec.id));
+  const p=document.getElementById('tbPath');
+  const TITLE='本地 AI 与编码';
+  let h='<a class="tb-home" href="../index.html#top" title="返回首页">fuchen365</a><i>/</i><b>'+TITLE+'</b>';
+  if(curSec){
+    const g=GROUPS.find(x=>x.id===curSec.id);
+    if(g)h+='<i>/</i><span>'+esc(g.title)+'</span>';
+  }
+  p.innerHTML=h;
+}
+window.addEventListener('scroll',()=>{if(!spyRaf)spyRaf=requestAnimationFrame(updateSpy)},{passive:true});
+
+// ===== 搜索 =====
+const searchEl=document.getElementById('search');
+let timer;
+searchEl.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(()=>render(searchEl.value),120)});
+document.addEventListener('keydown',e=>{
+  if(e.key==='/'&&!/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)){e.preventDefault();searchEl.focus();}
+});
+
+// ===== 抽屉 / 折叠 / 紧凑 =====
+const body=document.body;
+if(localStorage.getItem('fc_sb_collapsed')==='1')body.classList.add('collapsed');
+document.getElementById('sbCollapse').addEventListener('click',()=>{
+  body.classList.toggle('collapsed');
+  localStorage.setItem('fc_sb_collapsed',body.classList.contains('collapsed')?'1':'0');
+});
+document.getElementById('ham').addEventListener('click',()=>body.classList.toggle('sb-open'));
+document.getElementById('scrim').addEventListener('click',()=>body.classList.remove('sb-open'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')body.classList.remove('sb-open');});
+
+const closeMore=()=>{const m=document.getElementById('tbMore');if(m){m.classList.remove('open');const b=document.getElementById('tbMoreBtn');if(b)b.setAttribute('aria-expanded','false');}};
+const cbtn=document.getElementById('btnCompact');
+if(localStorage.getItem('fc_compact')==='1')body.classList.add('compact');
+const syncCompact=()=>{cbtn.textContent=body.classList.contains('compact')?'舒适':'紧凑';};
+syncCompact();
+cbtn.addEventListener('click',()=>{
+  closeMore();
+  body.classList.toggle('compact');
+  localStorage.setItem('fc_compact',body.classList.contains('compact')?'1':'0');
+  syncCompact();
+});
+
+document.getElementById('sidebar').addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]'); if(!a)return;
+  const id=a.getAttribute('href').slice(1); if(!id)return;
+  e.preventDefault();
+  body.classList.remove('sb-open');
+  const go=()=>{const t=document.getElementById(id);if(t){t.scrollIntoView({behavior:'smooth',block:'start'});history.replaceState(null,'','#'+id);}};
+  if(searchEl.value.trim()){searchEl.value='';render('');requestAnimationFrame(()=>requestAnimationFrame(go));}
+  else go();
+});
+
+const bt=document.getElementById('backtop');
+window.addEventListener('scroll',()=>bt.classList.toggle('show',window.scrollY>400),{passive:true});
+bt.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+
+render();
+initFacetBar(ITEMS_ALL,()=>render(searchEl.value));
+
+</script>
+</body>
+</html>
